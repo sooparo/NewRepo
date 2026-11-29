@@ -1,0 +1,487 @@
+<title>숫자 놀이터 100</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+/* Layout: one-screen playground — header strip (stage + progress), one big question card, 2x2 chunky answer buttons. Single bright look by choice. */
+:root {
+  --sky: #CFE9FF;
+  --sky-deep: #8CC8F5;
+  --ink: #1F3550;
+  --ink-soft: #4F6683;
+  --paper: #FFFFFF;
+  --sun: #FFC93C;
+  --sun-deep: #E9A800;
+  --coral: #FF6F61;
+  --coral-deep: #D94B3E;
+  --mint: #3CC98B;
+  --mint-deep: #23A06C;
+  --line: #E3EEF8;
+  --f-display: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --f-body: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  color-scheme: light;
+}
+html, body { height: 100%; }
+body {
+  background: var(--sky);
+  background-image: radial-gradient(circle at 12% 8%, #E8F5FF 0 18%, transparent 19%),
+                    radial-gradient(circle at 92% 88%, #E8F5FF 0 14%, transparent 15%);
+  color: var(--ink);
+  font-family: var(--f-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+* { box-sizing: border-box; }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
+
+.app { max-width: 720px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; gap: 14px; padding-block: 14px 20px; }
+
+/* ---------- top bar ---------- */
+.bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.stage-tag { font-family: var(--f-display); font-size: 1.05rem; background: var(--paper); border-radius: 999px; padding: 6px 14px; box-shadow: 0 3px 0 var(--sky-deep); }
+.qnum { font-family: var(--f-display); font-size: 1.05rem; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.spacer { flex: 1; }
+.stars { font-family: var(--f-display); font-size: 1.15rem; display: flex; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
+.icon-btn { border: 0; background: var(--paper); border-radius: 12px; width: 44px; height: 44px; font-size: 1.3rem; box-shadow: 0 3px 0 var(--sky-deep); }
+.icon-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--sky-deep); }
+.progress { height: 14px; background: var(--paper); border-radius: 999px; overflow: hidden; box-shadow: inset 0 2px 0 var(--line); }
+.progress > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--sun), var(--mint)); border-radius: 999px; transition: width .4s ease; }
+
+/* ---------- card ---------- */
+.card { background: var(--paper); border-radius: 28px; padding: 22px 18px; box-shadow: 0 6px 0 var(--sky-deep); display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; position: relative; }
+.prompt { font-family: var(--f-display); font-size: clamp(1.35rem, 4.6vw, 1.9rem); line-height: 1.35; text-wrap: balance; margin: 0; max-width: 32ch; }
+.visual { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px; min-height: 40px; max-width: 100%; }
+.group { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 10px; border-radius: 18px; background: #F4FAFF; border: 3px dashed var(--line); }
+.group.small { grid-template-columns: repeat(5, 1fr); }
+.obj { font-size: clamp(1.7rem, 6vw, 2.4rem); line-height: 1.15; position: relative; display: grid; place-items: center; }
+.obj.gone { opacity: .35; }
+.obj.gone::after { content: "✕"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--coral); font-family: var(--f-display); font-size: 1.1em; opacity: 1; }
+.op { font-family: var(--f-display); font-size: 2.4rem; color: var(--ink-soft); }
+.eq { font-family: var(--f-display); font-size: clamp(2.6rem, 11vw, 4rem); letter-spacing: .04em; font-variant-numeric: tabular-nums; line-height: 1; display: flex; align-items: center; gap: .25em; flex-wrap: wrap; justify-content: center; }
+.blank { display: inline-grid; place-items: center; min-width: 1.3em; height: 1.2em; border-radius: 14px; border: 4px dashed var(--sun-deep); color: var(--sun-deep); font-size: .85em; }
+.seq { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.seq span { font-family: var(--f-display); font-size: clamp(1.8rem, 7vw, 2.6rem); width: 1.9em; height: 1.9em; display: grid; place-items: center; border-radius: 50%; background: #F4FAFF; border: 3px solid var(--line); font-variant-numeric: tabular-nums; }
+.seq span.q { border: 4px dashed var(--sun-deep); color: var(--sun-deep); background: #FFF8E1; }
+.say-btn { border: 0; background: #FFF4CC; color: var(--ink); border-radius: 999px; padding: 8px 16px; font-family: var(--f-display); font-size: 1rem; box-shadow: 0 3px 0 var(--sun-deep); }
+.say-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--sun-deep); }
+
+/* ---------- choices ---------- */
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.choice { border: 0; border-radius: 24px; background: var(--paper); font-family: var(--f-display); font-size: clamp(2.2rem, 9vw, 3rem); padding: 14px 8px; min-height: 92px; box-shadow: 0 6px 0 var(--sky-deep); transition: transform .08s, background .2s; font-variant-numeric: tabular-nums; }
+.choice:hover { background: #FFFDF2; }
+.choice:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--sky-deep); }
+.choice.right { background: var(--mint); color: #fff; box-shadow: 0 6px 0 var(--mint-deep); }
+.choice.wrong { background: var(--coral); color: #fff; box-shadow: 0 6px 0 var(--coral-deep); animation: shake .4s; }
+.choice.dim { opacity: .45; }
+.choice:disabled { cursor: default; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+
+.feedback { min-height: 64px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; text-align: center; }
+.msg { font-family: var(--f-display); font-size: 1.4rem; }
+.msg.good { color: var(--mint-deep); }
+.msg.oops { color: var(--coral-deep); }
+.next { border: 0; border-radius: 999px; background: var(--sun); font-family: var(--f-display); font-size: 1.3rem; padding: 12px 26px; box-shadow: 0 5px 0 var(--sun-deep); }
+.next:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--sun-deep); }
+
+/* ---------- start / end screens ---------- */
+.screen { display: flex; flex-direction: column; gap: 18px; align-items: stretch; }
+.hero { text-align: center; display: flex; flex-direction: column; gap: 8px; align-items: center; padding-top: 8px; }
+.hero h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(2.4rem, 10vw, 3.6rem); margin: 0; line-height: 1.05; text-wrap: balance; }
+.hero h1 b { color: var(--coral); font-weight: 400; }
+.hero p { margin: 0; font-size: 1.1rem; color: var(--ink-soft); max-width: 34ch; line-height: 1.5; }
+.big-btn { border: 0; border-radius: 24px; background: var(--sun); font-family: var(--f-display); font-size: 1.7rem; padding: 18px; box-shadow: 0 7px 0 var(--sun-deep); }
+.big-btn:active { transform: translateY(4px); box-shadow: 0 3px 0 var(--sun-deep); }
+.sec-title { font-family: var(--f-display); font-size: 1.2rem; margin: 4px 0 0; }
+.stages { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.stage { border: 0; border-radius: 18px; background: var(--paper); padding: 12px 12px 10px; text-align: left; box-shadow: 0 4px 0 var(--sky-deep); display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.stage:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--sky-deep); }
+.stage .n { font-family: var(--f-display); font-size: .9rem; color: var(--ink-soft); }
+.stage .t { font-family: var(--f-display); font-size: 1.15rem; display: flex; gap: 6px; align-items: center; }
+.stage .r { font-size: .9rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.stage .r.done { color: var(--mint-deep); }
+.row-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.ghost { border: 0; border-radius: 999px; background: var(--paper); font-family: var(--f-display); font-size: 1.05rem; padding: 10px 18px; box-shadow: 0 4px 0 var(--sky-deep); }
+.ghost:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--sky-deep); }
+.score-big { font-family: var(--f-display); font-size: clamp(3.6rem, 16vw, 5.5rem); line-height: 1; font-variant-numeric: tabular-nums; }
+.score-big small { font-size: .4em; color: var(--ink-soft); }
+.medal { font-size: 4rem; line-height: 1; }
+.result-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.result-list div { background: var(--paper); border-radius: 14px; padding: 8px 12px; display: flex; justify-content: space-between; gap: 8px; font-variant-numeric: tabular-nums; }
+.result-list b { font-family: var(--f-display); font-weight: 400; }
+.note { font-size: .95rem; color: var(--ink-soft); text-align: center; line-height: 1.5; margin: 0; }
+
+.burst { position: fixed; pointer-events: none; font-size: 2rem; animation: fly 900ms ease-out forwards; z-index: 50; }
+@keyframes fly { from { transform: translate(0,0) scale(.6); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(1.2); opacity: 0; } }
+.pop { animation: pop .35s ease; }
+@keyframes pop { 0%{transform:scale(.92)} 60%{transform:scale(1.03)} 100%{transform:scale(1)} }
+
+@media (prefers-reduced-motion: reduce) {
+  .burst, .pop, .choice.wrong { animation: none; }
+  .progress > i { transition: none; }
+}
+@media (max-width: 420px) {
+  .choice { min-height: 80px; }
+  .card { padding: 18px 12px; }
+}
+</style>
+
+<div class="app" id="app"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ---------- seeded random ---------- */
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  let R = mulberry32(1);
+  const ri = (a, b) => a + Math.floor(R() * (b - a + 1));
+  const pick = arr => arr[Math.floor(R() * arr.length)];
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  function opts(ans, lo, hi, n = 4) {
+    const set = new Set([ans]);
+    const near = [ans - 1, ans + 1, ans - 2, ans + 2, ans + 3, ans - 3];
+    for (const v of shuffle(near)) { if (set.size >= n) break; if (v >= lo && v <= hi) set.add(v); }
+    let guard = 0;
+    while (set.size < n && guard++ < 50) { const v = ri(lo, hi); set.add(v); }
+    return shuffle([...set]);
+  }
+
+  const OBJ = [
+    ["🍎", "사과", "개"], ["🍓", "딸기", "개"], ["🐥", "병아리", "마리"], ["⭐", "별", "개"], ["🎈", "풍선", "개"],
+    ["🐟", "물고기", "마리"], ["🌼", "꽃", "송이"], ["🍪", "쿠키", "개"], ["🚗", "자동차", "대"], ["🐶", "강아지", "마리"],
+    ["🦋", "나비", "마리"], ["🍩", "도넛", "개"]
+  ];
+  const josa = (word, a, b) => { const c = word.charCodeAt(word.length - 1) - 0xAC00; return (c >= 0 && c % 28 !== 0) ? word + a : word + b; };
+
+  /* ---------- 10 stages × 10 questions ---------- */
+  const STAGES = [
+    { name: "몇 개일까?", icon: "🔢", gen: () => {
+        const [e, w, u] = pick(OBJ); const n = ri(1, 10);
+        return { key: "c" + n + e, prompt: `${josa(w, "은", "는")} 몇 ${u}일까요?`, visual: { type: "objs", groups: [{ e, n }] }, ans: n, choices: opts(n, 1, 10), say: `${josa(w, "은", "는")} 몇 ${u}일까요?` };
+      } },
+    { name: "다음 숫자", icon: "➡️", gen: () => {
+        const after = R() < 0.6; const n = after ? ri(1, 19) : ri(2, 20); const ans = after ? n + 1 : n - 1;
+        const p = after ? `${n} 바로 다음에 오는 수는?` : `${n} 바로 앞에 오는 수는?`;
+        return { key: (after ? "a" : "b") + n, prompt: p, visual: { type: "seq", items: after ? [n, "?"] : ["?", n] }, ans, choices: opts(ans, 0, 20), say: p };
+      } },
+    { name: "누가 더 클까?", icon: "⚖️", gen: () => {
+        let a = ri(1, 20), b = ri(1, 20); while (b === a) b = ri(1, 20);
+        const big = R() < 0.65; const ans = big ? Math.max(a, b) : Math.min(a, b);
+        const p = big ? "더 큰 수를 골라요" : "더 작은 수를 골라요";
+        return { key: (big ? "g" : "l") + Math.min(a, b) + "-" + Math.max(a, b), prompt: p, visual: null, ans, choices: [a, b], say: p };
+      } },
+    { name: "그림 더하기", icon: "🍎", gen: () => {
+        const [e, w, u] = pick(OBJ); const a = ri(1, 5), b = ri(1, 5); const ans = a + b;
+        const p = `${w} ${a}${u}와 ${b}${u}, 모두 몇 ${u}일까요?`;
+        return { key: "pa" + a + "+" + b, prompt: `모두 몇 ${u}일까요?`, visual: { type: "objs", groups: [{ e, n: a }, { e, n: b }], op: "+" }, ans, choices: opts(ans, 1, 10), say: p };
+      } },
+    { name: "더하기 (10까지)", icon: "➕", gen: () => {
+        const a = ri(0, 9); const b = ri(a === 0 ? 1 : 0, 10 - a); const ans = a + b;
+        return { key: "a" + a + "+" + b, prompt: "얼마일까요?", visual: { type: "eq", parts: [a, "+", b, "=", "?"] }, ans, choices: opts(ans, 0, 10), say: `${a} 더하기 ${b}는 얼마일까요?` };
+      } },
+    { name: "그림 빼기", icon: "✖️", gen: () => {
+        const [e, w, u] = pick(OBJ); const a = ri(3, 10), b = ri(1, a - 1); const ans = a - b;
+        return { key: "ps" + a + "-" + b, prompt: `${b}${u}가 사라졌어요. 몇 ${u} 남았을까요?`, visual: { type: "objs", groups: [{ e, n: a, gone: b }] }, ans, choices: opts(ans, 0, 10), say: `${w} ${a}${u} 중에서 ${b}${u}가 사라졌어요. 몇 ${u} 남았을까요?` };
+      } },
+    { name: "빼기 (10까지)", icon: "➖", gen: () => {
+        const a = ri(2, 10), b = ri(1, a); const ans = a - b;
+        return { key: "s" + a + "-" + b, prompt: "얼마일까요?", visual: { type: "eq", parts: [a, "−", b, "=", "?"] }, ans, choices: opts(ans, 0, 10), say: `${a} 빼기 ${b}는 얼마일까요?` };
+      } },
+    { name: "빈칸 채우기", icon: "🧩", gen: () => {
+        const kind = ri(0, 2);
+        if (kind === 0) { // number pattern
+          const step = pick([1, 2, 2, 5]); const start = step === 5 ? 5 * ri(0, 1) : ri(1, step === 2 ? 6 : 12);
+          const items = [0, 1, 2, 3].map(i => start + i * step); const hole = ri(1, 3); const ans = items[hole];
+          const shown = items.map((v, i) => i === hole ? "?" : v);
+          return { key: "p" + start + "s" + step + "h" + hole, prompt: "빈칸에 들어갈 수는?", visual: { type: "seq", items: shown }, ans, choices: opts(ans, 0, 25), say: `${step}씩 커져요. 빈칸에 들어갈 수는 무엇일까요?` };
+        }
+        if (kind === 1) { // a + ? = c
+          const c = ri(3, 10), a = ri(1, c - 1); const ans = c - a;
+          return { key: "m" + a + "+?=" + c, prompt: "빈칸에 들어갈 수는?", visual: { type: "eq", parts: [a, "+", "?", "=", c] }, ans, choices: opts(ans, 0, 10), say: `${a} 더하기 몇은 ${c}일까요?` };
+        }
+        const a = ri(4, 10), ans = ri(1, a - 1); const c = a - ans; // a - ? = c
+        return { key: "m" + a + "-?=" + c, prompt: "빈칸에 들어갈 수는?", visual: { type: "eq", parts: [a, "−", "?", "=", c] }, ans, choices: opts(ans, 0, 10), say: `${a} 빼기 몇은 ${c}일까요?` };
+      } },
+    { name: "더하기 (20까지)", icon: "🚀", gen: () => {
+        const a = ri(4, 10), b = ri(Math.max(1, 11 - a), Math.min(9, 20 - a)); const ans = a + b;
+        return { key: "A" + a + "+" + b, prompt: "얼마일까요?", visual: { type: "eq", parts: [a, "+", b, "=", "?"] }, ans, choices: opts(ans, 5, 20), say: `${a} 더하기 ${b}는 얼마일까요?` };
+      } },
+    { name: "이야기 문제", icon: "📖", gen: () => {
+        const t = ri(0, 5);
+        if (t === 0) { const a = ri(2, 7), b = ri(1, 3); return story("st" + t + a + b, `나무에 새가 ${a}마리 있어요. ${b}마리가 더 날아왔어요. 새는 모두 몇 마리일까요?`, "🐦", a + b); }
+        if (t === 1) { const a = ri(4, 10), b = ri(1, a - 1); return story("st" + t + a + b, `사탕이 ${a}개 있어요. ${b}개를 먹었어요. 사탕은 몇 개 남았을까요?`, "🍬", a - b); }
+        if (t === 2) { const a = ri(1, 6), b = ri(1, 6); return story("st" + t + a + b, `빨간 풍선 ${a}개와 파란 풍선 ${b}개가 있어요. 풍선은 모두 몇 개일까요?`, "🎈", a + b); }
+        if (t === 3) { const a = ri(3, 9), b = ri(1, a - 1); return story("st" + t + a + b, `연필 ${a}자루 중에서 ${b}자루를 친구에게 줬어요. 연필은 몇 자루 남았을까요?`, "✏️", a - b); }
+        if (t === 4) { const a = ri(5, 10), b = ri(1, 4); return story("st" + t + a + b, `개구리 ${a}마리 중에서 ${b}마리가 연못으로 퐁당 뛰어들었어요. 밖에 남은 개구리는 몇 마리일까요?`, "🐸", a - b); }
+        const a = ri(2, 5); return story("st" + t + a, `강아지 ${a}마리가 있어요. 강아지 다리는 모두 몇 개일까요? (강아지 한 마리는 다리가 4개예요)`, "🐶", a * 4, 4, 20);
+      } }
+  ];
+  function story(key, text, icon, ans, lo = 0, hi = 12) {
+    return { key, prompt: text, visual: { type: "icon", e: icon }, ans, choices: opts(ans, lo, Math.max(hi, ans + 2)), say: text, long: true };
+  }
+
+  function buildQuestions(seed) {
+    R = mulberry32(seed);
+    const all = [];
+    STAGES.forEach((st, si) => {
+      const seen = new Set(); let tries = 0;
+      while (seen.size < 10 && tries++ < 400) {
+        const q = st.gen();
+        if (seen.has(q.key)) continue;
+        seen.add(q.key); q.stage = si; all.push(q);
+      }
+    });
+    return all;
+  }
+
+  /* ---------- state ---------- */
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  let S = Object.assign({
+    seed: 1, view: "home", idx: 0, results: Array(100).fill(null), stageOnly: null, muted: false
+  }, store.get("mq100", {}), (window.claude && window.claude.hot && window.claude.hot.data) || {});
+  if (!Array.isArray(S.results) || S.results.length !== 100) S.results = Array(100).fill(null);
+  let Q = buildQuestions(S.seed);
+  let answered = false;
+  const save = () => store.set("mq100", S);
+  try { window.claude?.hot?.snapshot?.(() => S); } catch (e) {}
+
+  /* ---------- sound + speech ---------- */
+  let ctx = null;
+  function tone(freqs, dur = 0.14, type = "sine") {
+    if (S.muted) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      freqs.forEach((f, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain(); const t = ctx.currentTime + i * dur;
+        o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur + 0.02);
+      });
+    } catch (e) {}
+  }
+  function speak(text) {
+    if (S.muted) return;
+    try {
+      const s = window.speechSynthesis; if (!s) return; s.cancel();
+      const u = new SpeechSynthesisUtterance(text); u.lang = "ko-KR"; u.rate = 0.9; u.pitch = 1.15; s.speak(u);
+    } catch (e) {}
+  }
+
+  /* ---------- render helpers ---------- */
+  const app = document.getElementById("app");
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const firstTry = () => S.results.filter(r => r === true).length;
+  const stageScore = si => S.results.slice(si * 10, si * 10 + 10);
+
+  function visualHTML(v) {
+    if (!v) return "";
+    if (v.type === "objs") {
+      return v.groups.map((g, gi) => {
+        let cells = ""; for (let i = 0; i < g.n; i++) cells += `<span class="obj${g.gone && i >= g.n - g.gone ? " gone" : ""}">${g.e}</span>`;
+        const cols = Math.min(5, g.n);
+        return (gi > 0 ? `<span class="op">${v.op || "+"}</span>` : "") + `<div class="group" style="grid-template-columns:repeat(${cols},1fr)">${cells}</div>`;
+      }).join("");
+    }
+    if (v.type === "eq") return `<div class="eq">${v.parts.map(p => p === "?" ? `<span class="blank">?</span>` : `<span>${p}</span>`).join("")}</div>`;
+    if (v.type === "seq") return `<div class="seq">${v.items.map(p => p === "?" ? `<span class="q">?</span>` : `<span>${p}</span>`).join("")}</div>`;
+    if (v.type === "icon") return `<div class="obj" style="font-size:3.4rem">${v.e}</div>`;
+    return "";
+  }
+
+  function topBar() {
+    const q = Q[S.idx]; const st = STAGES[q.stage];
+    const done = S.results.filter(r => r !== null).length;
+    return `
+      <div class="bar">
+        <button class="icon-btn" id="home" aria-label="처음 화면으로">🏠</button>
+        <span class="stage-tag">${st.icon} ${q.stage + 1}단계 · ${esc(st.name)}</span>
+        <span class="spacer"></span>
+        <span class="qnum">${S.idx + 1} / 100</span>
+        <span class="stars" title="한 번에 맞힌 문제">⭐ ${firstTry()}</span>
+        <button class="icon-btn" id="mute" aria-label="소리 켜고 끄기">${S.muted ? "🔇" : "🔊"}</button>
+      </div>
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${done}"><i style="width:${done}%"></i></div>`;
+  }
+
+  /* ---------- views ---------- */
+  function renderHome() {
+    const done = S.results.filter(r => r !== null).length;
+    const resume = done > 0 && done < 100;
+    app.innerHTML = `
+      <div class="screen">
+        <div class="hero">
+          <div class="medal" aria-hidden="true">🧮</div>
+          <h1>숫자 놀이터 <b>100</b></h1>
+          <p>만 6세 친구를 위한 수학 퀴즈예요. 10단계 100문제를 풀면서 세기, 더하기, 빼기를 연습해요.</p>
+        </div>
+        <button class="big-btn" id="go">${resume ? `이어서 풀기 (${S.idx + 1}번부터)` : "100문제 시작!"}</button>
+        ${resume ? `<div class="row-btns"><button class="ghost" id="restart">처음부터 다시</button></div>` : ""}
+        <h2 class="sec-title">단계 골라서 풀기</h2>
+        <div class="stages">
+          ${STAGES.map((st, i) => {
+            const r = stageScore(i); const ok = r.filter(x => x === true).length; const fin = r.every(x => x !== null);
+            return `<button class="stage" data-stage="${i}">
+              <span class="n">${i + 1}단계 · ${i * 10 + 1}~${i * 10 + 10}번</span>
+              <span class="t">${st.icon} ${esc(st.name)}</span>
+              <span class="r${fin ? " done" : ""}">${fin ? `⭐ ${ok} / 10` : r.some(x => x !== null) ? `푸는 중 · ⭐ ${ok}` : "아직 안 풀었어요"}</span>
+            </button>`;
+          }).join("")}
+        </div>
+        <div class="row-btns">
+          <button class="ghost" id="newset">🎲 새로운 문제로 바꾸기</button>
+          <button class="ghost" id="mute2">${S.muted ? "🔇 소리 꺼짐" : "🔊 소리 켜짐"}</button>
+        </div>
+        <p class="note">문제를 소리로 들으려면 🔈 읽어주기를 눌러요. 처음에 맞힌 문제만 별 ⭐을 받아요.<br>어른과 함께: 틀린 문제는 정답을 보여 주니 손가락이나 물건으로 다시 세어 보게 해 주세요.</p>
+      </div>`;
+    app.querySelector("#go").onclick = () => { S.stageOnly = null; if (!resume) { S.results = Array(100).fill(null); S.idx = 0; } go("quiz"); };
+    const rs = app.querySelector("#restart"); if (rs) rs.onclick = () => { S.results = Array(100).fill(null); S.idx = 0; S.stageOnly = null; go("quiz"); };
+    app.querySelectorAll(".stage").forEach(b => b.onclick = () => {
+      const si = +b.dataset.stage; S.stageOnly = si; S.idx = si * 10;
+      for (let i = si * 10; i < si * 10 + 10; i++) S.results[i] = null;
+      go("quiz");
+    });
+    app.querySelector("#newset").onclick = () => { S.seed = Math.floor(Math.random() * 1e9) + 2; Q = buildQuestions(S.seed); S.results = Array(100).fill(null); S.idx = 0; save(); renderHome(); toastHome("새로운 100문제가 준비됐어요!"); };
+    app.querySelector("#mute2").onclick = () => { S.muted = !S.muted; save(); renderHome(); };
+  }
+  function toastHome(t) {
+    const p = document.createElement("p"); p.className = "msg good pop"; p.style.textAlign = "center"; p.style.margin = "0"; p.textContent = t;
+    app.querySelector(".hero").appendChild(p);
+  }
+
+  function renderQuiz() {
+    answered = false;
+    const q = Q[S.idx];
+    app.innerHTML = `
+      ${topBar()}
+      <section class="card pop" aria-live="polite">
+        <p class="prompt" style="${q.long ? "font-size:clamp(1.2rem,4.2vw,1.6rem)" : ""}">${esc(q.prompt)}</p>
+        <div class="visual">${visualHTML(q.visual)}</div>
+        <button class="say-btn" id="say">🔈 읽어주기</button>
+      </section>
+      <div class="choices" style="${q.choices.length === 2 ? "grid-template-columns:1fr 1fr" : ""}">
+        ${q.choices.map(c => `<button class="choice" data-v="${c}" ${q.choices.length === 2 ? 'style="min-height:130px;font-size:clamp(3rem,13vw,4.2rem)"' : ""}>${c}</button>`).join("")}
+      </div>
+      <div class="feedback" id="fb"></div>`;
+    app.querySelector("#home").onclick = () => go("home");
+    app.querySelector("#mute").onclick = () => { S.muted = !S.muted; save(); app.querySelector("#mute").textContent = S.muted ? "🔇" : "🔊"; };
+    app.querySelector("#say").onclick = () => speak(q.say);
+    app.querySelectorAll(".choice").forEach(b => b.onclick = () => choose(b, q));
+  }
+
+  const PRAISE = ["정답이에요! 🎉", "최고예요! 👍", "와, 잘했어요! 🌟", "딩동댕! 🔔", "멋져요! 💯", "똑똑해요! 🧠"];
+  const CHEER = ["괜찮아요, 다시 세어 볼까요?", "아깝다! 다음엔 맞힐 수 있어요", "천천히 해도 괜찮아요"];
+
+  function choose(btn, q) {
+    if (answered) return;
+    const v = +btn.dataset.v; const fb = app.querySelector("#fb");
+    const buttons = app.querySelectorAll(".choice");
+    if (v === q.ans) {
+      answered = true;
+      if (S.results[S.idx] === null) S.results[S.idx] = true;
+      btn.classList.add("right"); buttons.forEach(b => { b.disabled = true; if (b !== btn) b.classList.add("dim"); });
+      fb.innerHTML = `<span class="msg good pop">${pick(PRAISE)}</span>`;
+      tone([660, 880, 1175], 0.11); burst(btn); save();
+      const st = app.querySelector(".stars"); if (st) st.textContent = "⭐ " + firstTry();
+      setTimeout(next, 1100);
+    } else {
+      if (S.results[S.idx] === null) S.results[S.idx] = false;
+      btn.classList.add("wrong"); btn.disabled = true;
+      tone([300, 220], 0.16, "triangle"); save();
+      const wrongs = app.querySelectorAll(".choice.wrong").length;
+      if (wrongs >= (q.choices.length === 2 ? 1 : 2)) {
+        answered = true;
+        buttons.forEach(b => { b.disabled = true; if (+b.dataset.v === q.ans) b.classList.add("right"); else if (!b.classList.contains("wrong")) b.classList.add("dim"); });
+        fb.innerHTML = `<span class="msg oops">정답은 <b>${q.ans}</b> 이에요!</span><button class="next" id="nx">다음 문제 ▶</button>`;
+        app.querySelector("#nx").onclick = next; app.querySelector("#nx").focus();
+      } else {
+        fb.innerHTML = `<span class="msg oops">${pick(CHEER)}</span>`;
+      }
+    }
+  }
+
+  function next() {
+    const end = S.stageOnly !== null ? S.stageOnly * 10 + 9 : 99;
+    if (S.idx >= end) { go("end"); return; }
+    S.idx++; save(); renderQuiz();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderEnd() {
+    const stageMode = S.stageOnly !== null;
+    const range = stageMode ? [S.stageOnly] : STAGES.map((_, i) => i);
+    const total = range.length * 10;
+    const ok = range.reduce((s, i) => s + stageScore(i).filter(x => x === true).length, 0);
+    const pct = ok / total;
+    const medal = pct >= 0.9 ? "🏆" : pct >= 0.7 ? "🥇" : pct >= 0.5 ? "🥈" : "🌱";
+    const words = pct >= 0.9 ? "수학 박사님이에요!" : pct >= 0.7 ? "정말 잘했어요!" : pct >= 0.5 ? "열심히 했어요! 조금만 더 연습해요" : "끝까지 푼 것만으로도 멋져요!";
+    tone([523, 659, 784, 1047], 0.15);
+    app.innerHTML = `
+      <div class="screen">
+        <div class="hero pop">
+          <div class="medal" aria-hidden="true">${medal}</div>
+          <h1>${stageMode ? `${S.stageOnly + 1}단계 끝!` : "100문제 완주!"}</h1>
+          <div class="score-big">${ok}<small> / ${total}</small></div>
+          <p>${words}<br>처음에 맞힌 문제가 ${ok}개예요.</p>
+        </div>
+        <div class="result-list">
+          ${range.map(i => `<div><span>${STAGES[i].icon} ${esc(STAGES[i].name)}</span><b>⭐ ${stageScore(i).filter(x => x === true).length}</b></div>`).join("")}
+        </div>
+        ${retryList(range)}
+        <div class="row-btns">
+          <button class="ghost" id="again">${stageMode ? "이 단계 다시 하기" : "처음부터 다시 하기"}</button>
+          <button class="ghost" id="newset">🎲 새로운 문제로</button>
+          <button class="big-btn" id="home" style="font-size:1.3rem;padding:12px 24px">🏠 처음 화면</button>
+        </div>
+      </div>`;
+    for (let k = 0; k < 14; k++) setTimeout(() => burst(app.querySelector(".medal")), k * 90);
+    app.querySelector("#home").onclick = () => { S.stageOnly = null; go("home"); };
+    app.querySelector("#again").onclick = () => {
+      const s = stageMode ? S.stageOnly * 10 : 0, e = stageMode ? s + 10 : 100;
+      for (let i = s; i < e; i++) S.results[i] = null; S.idx = s; go("quiz");
+    };
+    app.querySelector("#newset").onclick = () => { S.seed = Math.floor(Math.random() * 1e9) + 2; Q = buildQuestions(S.seed); S.results = Array(100).fill(null); S.idx = 0; S.stageOnly = null; go("quiz"); };
+  }
+  function retryList(range) {
+    const miss = [];
+    range.forEach(si => { for (let i = si * 10; i < si * 10 + 10; i++) if (S.results[i] === false) miss.push(i); });
+    if (!miss.length) return `<p class="note">틀린 문제가 하나도 없어요! 👏</p>`;
+    return `<h2 class="sec-title">다시 보면 좋은 문제</h2><div class="result-list">${miss.slice(0, 12).map(i => {
+      const q = Q[i]; let t = q.prompt;
+      if (q.visual && q.visual.type === "eq") t = q.visual.parts.join(" ");
+      if (q.visual && q.visual.type === "seq") t = q.visual.items.join(", ");
+      return `<div><span>${i + 1}번 · ${esc(t.length > 22 ? t.slice(0, 22) + "…" : t)}</span><b>${q.ans}</b></div>`;
+    }).join("")}</div>`;
+  }
+
+  function burst(el) {
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const r = el.getBoundingClientRect();
+    const icons = ["⭐", "✨", "🎉", "💛", "🌟"];
+    for (let i = 0; i < 6; i++) {
+      const s = document.createElement("span"); s.className = "burst"; s.textContent = icons[i % icons.length];
+      s.style.left = (r.left + r.width / 2 - 16) + "px"; s.style.top = (r.top + r.height / 2 - 16) + "px";
+      const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 70;
+      s.style.setProperty("--dx", Math.cos(a) * d + "px"); s.style.setProperty("--dy", Math.sin(a) * d - 30 + "px");
+      document.body.appendChild(s); setTimeout(() => s.remove(), 950);
+    }
+  }
+
+  function go(view) { S.view = view; save(); render(); }
+  function render() { if (S.view === "quiz") renderQuiz(); else if (S.view === "end") renderEnd(); else renderHome(); }
+
+  // keyboard: 1-4 to answer, Enter for next
+  document.addEventListener("keydown", e => {
+    if (S.view !== "quiz") return;
+    const n = parseInt(e.key, 10); const bs = app.querySelectorAll(".choice");
+    if (n >= 1 && n <= bs.length && !bs[n - 1].disabled) bs[n - 1].click();
+  });
+
+  render();
+})();
+</script>
