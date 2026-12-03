@@ -80,6 +80,13 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
 @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
 
 .feedback { min-height: 64px; display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; text-align: center; }
+.feedback { flex-direction: column; }
+.explain { width: 100%; background: var(--paper); border-radius: 22px; padding: 14px 16px 16px; text-align: left; box-shadow: 0 4px 0 var(--sky-deep); }
+.ex-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-family: var(--f-display); font-size: 1.2rem; margin-bottom: 10px; }
+.explain ol { margin: 0; padding-left: 1.6em; display: flex; flex-direction: column; gap: 8px; font-size: 1.12rem; line-height: 1.55; }
+.explain li { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.explain li::marker { font-family: var(--f-display); color: var(--sun-deep); }
+.explain b { font-family: var(--f-display); font-weight: 400; color: var(--mint-deep); font-size: 1.15em; }
 .msg { font-family: var(--f-display); font-size: 1.4rem; }
 .msg.good { color: var(--mint-deep); }
 .msg.oops { color: var(--coral-deep); }
@@ -157,67 +164,101 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
   ];
   const josa = (word, a, b) => { const c = word.charCodeAt(word.length - 1) - 0xAC00; return (c >= 0 && c % 28 !== 0) ? word + a : word + b; };
 
+  /* ---------- explanation helpers ---------- */
+  // 숫자 뒤 조사: 마지막 글자(숫자는 읽는 소리)에 받침이 있으면 a, 없으면 b
+  const J = (v, a, b) => { const s = String(v); const ch = s[s.length - 1]; let bat;
+    if (/[0-9]/.test(ch)) { const n = parseInt(s.replace(/[^0-9]/g, ""), 10); const d = n % 10; bat = n === 0 || d === 0 || [1, 3, 6, 7, 8].includes(d); }
+    else { const c = ch.charCodeAt(0) - 0xAC00; bat = c >= 0 && c % 28 !== 0; }
+    return s + (bat ? a : b); };
+  const JR = v => { const d = Number(v) % 10; return v + ((d === 0 || d === 3 || d === 6) ? "으로" : "로"); };
+  const hop = (from, n, dir) => { const a = [from]; for (let i = 1; i <= n; i++) a.push(from + dir * i); return a.join(" → "); };
+  const countList = n => Array.from({ length: n }, (_, i) => i + 1).join(", ");
+  const withEx = (q, ex) => (q.ex = ex, q);
+  const B = v => `<b>${v}</b>`;
+
   /* ---------- 10 stages × 10 questions ---------- */
   const STAGES = [
     { name: "몇 개일까?", icon: "🔢", gen: () => {
         const [e, w, u] = pick(OBJ); const n = ri(1, 10);
-        return { key: "c" + n + e, prompt: `${josa(w, "은", "는")} 몇 ${u}일까요?`, visual: { type: "objs", groups: [{ e, n }] }, ans: n, choices: opts(n, 1, 10), say: `${josa(w, "은", "는")} 몇 ${u}일까요?` };
+        return { key: "c" + n + e, prompt: `${josa(w, "은", "는")} 몇 ${u}일까요?`, visual: { type: "objs", groups: [{ e, n }] }, ans: n, choices: opts(n, 1, 10), say: `${josa(w, "은", "는")} 몇 ${u}일까요?`,
+          ex: [`${e} 하나에 손가락을 하나씩 짚으면서 세어 봐요.`, `${countList(n)}`, `마지막에 센 수가 ${J(n, "이니까", "니까")} ${B(n + u)}예요.`] };
       } },
     { name: "다음 숫자", icon: "➡️", gen: () => {
         const after = R() < 0.6; const n = after ? ri(1, 19) : ri(2, 20); const ans = after ? n + 1 : n - 1;
         const p = after ? `${n} 바로 다음에 오는 수는?` : `${n} 바로 앞에 오는 수는?`;
-        return { key: (after ? "a" : "b") + n, prompt: p, visual: { type: "seq", items: after ? [n, "?"] : ["?", n] }, ans, choices: opts(ans, 0, 20), say: p };
+        const line = [n - 2, n - 1, n, n + 1, n + 2].filter(v => v >= 0 && v <= 21).join(", ");
+        return { key: (after ? "a" : "b") + n, prompt: p, visual: { type: "seq", items: after ? [n, "?"] : ["?", n] }, ans, choices: opts(ans, 0, 20), say: p,
+          ex: [`수는 하나씩 커지면서 차례로 와요.`, line, after ? `${n} 바로 다음은 1 큰 수 ${B(J(ans, "이에요", "예요"))}` : `${n} 바로 앞은 1 작은 수 ${B(J(ans, "이에요", "예요"))}`] };
       } },
     { name: "누가 더 클까?", icon: "⚖️", gen: () => {
         let a = ri(1, 20), b = ri(1, 20); while (b === a) b = ri(1, 20);
         const big = R() < 0.65; const ans = big ? Math.max(a, b) : Math.min(a, b);
+        const lo = Math.min(a, b), hi = Math.max(a, b);
         const p = big ? "더 큰 수를 골라요" : "더 작은 수를 골라요";
-        return { key: (big ? "g" : "l") + Math.min(a, b) + "-" + Math.max(a, b), prompt: p, visual: null, ans, choices: [a, b], say: p };
+        return { key: (big ? "g" : "l") + lo + "-" + hi, prompt: p, visual: null, ans, choices: [a, b], say: p,
+          ex: [`1부터 차례로 세어 볼 때 ${J(lo, "이", "가")} 먼저 나오고 ${J(hi, "이", "가")} 나중에 나와요.`, `나중에 나오는 수가 더 커요. 그래서 ${J(hi, "이", "가")} ${lo}보다 커요.`, big ? `더 큰 수는 ${B(J(hi, "이에요", "예요"))}` : `더 작은 수는 ${B(J(lo, "이에요", "예요"))}`] };
       } },
     { name: "그림 더하기", icon: "🍎", gen: () => {
         const [e, w, u] = pick(OBJ); const a = ri(1, 5), b = ri(1, 5); const ans = a + b;
         const p = `${w} ${a}${u}와 ${b}${u}, 모두 몇 ${u}일까요?`;
-        return { key: "pa" + a + "+" + b, prompt: `모두 몇 ${u}일까요?`, visual: { type: "objs", groups: [{ e, n: a }, { e, n: b }], op: "+" }, ans, choices: opts(ans, 1, 10), say: p };
+        return { key: "pa" + a + "+" + b, prompt: `모두 몇 ${u}일까요?`, visual: { type: "objs", groups: [{ e, n: a }, { e, n: b }], op: "+" }, ans, choices: opts(ans, 1, 10), say: p,
+          ex: [`왼쪽에 ${a}${u}가 있어요. 그다음부터 오른쪽 ${b}${u}를 이어서 세어요.`, hop(a, b, 1), `${a} + ${b} = ${B(ans)}, 모두 ${ans}${u}예요.`] };
       } },
     { name: "더하기 (10까지)", icon: "➕", gen: () => {
         const a = ri(0, 9); const b = ri(a === 0 ? 1 : 0, 10 - a); const ans = a + b;
-        return { key: "a" + a + "+" + b, prompt: "얼마일까요?", visual: { type: "eq", parts: [a, "+", b, "=", "?"] }, ans, choices: opts(ans, 0, 10), say: `${a} 더하기 ${b}는 얼마일까요?` };
+        const ex = b === 0 ? [`0은 아무것도 없다는 뜻이에요.`, `${a}에 아무것도 더하지 않으면 그대로 ${B(J(a, "이에요", "예요"))}`]
+          : [`${a}에서 시작해서 ${b}칸 앞으로 뛰어요.`, hop(a, b, 1), `${a} + ${b} = ${B(ans)}`];
+        return { key: "a" + a + "+" + b, prompt: "얼마일까요?", visual: { type: "eq", parts: [a, "+", b, "=", "?"] }, ans, choices: opts(ans, 0, 10), say: `${a} 더하기 ${b}는 얼마일까요?`, ex };
       } },
     { name: "그림 빼기", icon: "✖️", gen: () => {
         const [e, w, u] = pick(OBJ); const a = ri(3, 10), b = ri(1, a - 1); const ans = a - b;
-        return { key: "ps" + a + "-" + b, prompt: `${b}${u}가 사라졌어요. 몇 ${u} 남았을까요?`, visual: { type: "objs", groups: [{ e, n: a, gone: b }] }, ans, choices: opts(ans, 0, 10), say: `${w} ${a}${u} 중에서 ${b}${u}가 사라졌어요. 몇 ${u} 남았을까요?` };
+        return { key: "ps" + a + "-" + b, prompt: `${b}${u}가 사라졌어요. 몇 ${u} 남았을까요?`, visual: { type: "objs", groups: [{ e, n: a, gone: b }] }, ans, choices: opts(ans, 0, 10), say: `${w} ${a}${u} 중에서 ${b}${u}가 사라졌어요. 몇 ${u} 남았을까요?`,
+          ex: [`처음에는 ${a}${u}가 있었어요.`, `✕ 표시가 된 ${b}${u}는 빼고, 남은 것만 세어요: ${countList(ans)}`, `${a} − ${b} = ${B(ans)}, ${ans}${u}가 남았어요.`] };
       } },
     { name: "빼기 (10까지)", icon: "➖", gen: () => {
         const a = ri(2, 10), b = ri(1, a); const ans = a - b;
-        return { key: "s" + a + "-" + b, prompt: "얼마일까요?", visual: { type: "eq", parts: [a, "−", b, "=", "?"] }, ans, choices: opts(ans, 0, 10), say: `${a} 빼기 ${b}는 얼마일까요?` };
+        const ex = ans === 0 ? [`${a}개에서 ${a}개를 모두 빼면 하나도 남지 않아요.`, `${a} − ${b} = ${B(0)}`]
+          : [`${a}에서 시작해서 ${b}칸 뒤로 뛰어요.`, hop(a, b, -1), `${a} − ${b} = ${B(ans)}`];
+        return { key: "s" + a + "-" + b, prompt: "얼마일까요?", visual: { type: "eq", parts: [a, "−", b, "=", "?"] }, ans, choices: opts(ans, 0, 10), say: `${a} 빼기 ${b}는 얼마일까요?`, ex };
       } },
     { name: "빈칸 채우기", icon: "🧩", gen: () => {
         const kind = ri(0, 2);
-        if (kind === 0) { // number pattern
+        if (kind === 0) {
           const step = pick([1, 2, 2, 5]); const start = step === 5 ? 5 * ri(0, 1) : ri(1, step === 2 ? 6 : 12);
           const items = [0, 1, 2, 3].map(i => start + i * step); const hole = ri(1, 3); const ans = items[hole];
           const shown = items.map((v, i) => i === hole ? "?" : v);
-          return { key: "p" + start + "s" + step + "h" + hole, prompt: "빈칸에 들어갈 수는?", visual: { type: "seq", items: shown }, ans, choices: opts(ans, 0, 25), say: `${step}씩 커져요. 빈칸에 들어갈 수는 무엇일까요?` };
+          return { key: "p" + start + "s" + step + "h" + hole, prompt: "빈칸에 들어갈 수는?", visual: { type: "seq", items: shown }, ans, choices: opts(ans, 0, 25), say: `${step}씩 커져요. 빈칸에 들어갈 수는 무엇일까요?`,
+            ex: [`옆에 있는 수끼리 비교하면 ${step}씩 커지고 있어요.`, `빈칸 바로 앞의 수는 ${J(items[hole - 1], "이에요", "예요")}.`, `${items[hole - 1]} + ${step} = ${B(ans)}`] };
         }
-        if (kind === 1) { // a + ? = c
+        if (kind === 1) {
           const c = ri(3, 10), a = ri(1, c - 1); const ans = c - a;
-          return { key: "m" + a + "+?=" + c, prompt: "빈칸에 들어갈 수는?", visual: { type: "eq", parts: [a, "+", "?", "=", c] }, ans, choices: opts(ans, 0, 10), say: `${a} 더하기 몇은 ${c}일까요?` };
+          return { key: "m" + a + "+?=" + c, prompt: "빈칸에 들어갈 수는?", visual: { type: "eq", parts: [a, "+", "?", "=", c] }, ans, choices: opts(ans, 0, 10), say: `${a} 더하기 몇은 ${c}일까요?`,
+            ex: [`${a}에서 ${c}까지 몇 칸 뛰어야 하는지 세어요.`, hop(a, ans, 1), `${ans}칸 뛰었으니 빈칸은 ${B(J(ans, "이에요", "예요"))} (${a} + ${ans} = ${c})`] };
         }
-        const a = ri(4, 10), ans = ri(1, a - 1); const c = a - ans; // a - ? = c
-        return { key: "m" + a + "-?=" + c, prompt: "빈칸에 들어갈 수는?", visual: { type: "eq", parts: [a, "−", "?", "=", c] }, ans, choices: opts(ans, 0, 10), say: `${a} 빼기 몇은 ${c}일까요?` };
+        const a = ri(4, 10), ans = ri(1, a - 1); const c = a - ans;
+        return { key: "m" + a + "-?=" + c, prompt: "빈칸에 들어갈 수는?", visual: { type: "eq", parts: [a, "−", "?", "=", c] }, ans, choices: opts(ans, 0, 10), say: `${a} 빼기 몇은 ${c}일까요?`,
+          ex: [`${a}에서 ${c}까지 몇 칸 뒤로 뛰어야 하는지 세어요.`, hop(a, ans, -1), `${ans}칸 뛰었으니 빈칸은 ${B(J(ans, "이에요", "예요"))} (${a} − ${ans} = ${c})`] };
       } },
     { name: "더하기 (20까지)", icon: "🚀", gen: () => {
         const a = ri(4, 10), b = ri(Math.max(1, 11 - a), Math.min(9, 20 - a)); const ans = a + b;
-        return { key: "A" + a + "+" + b, prompt: "얼마일까요?", visual: { type: "eq", parts: [a, "+", b, "=", "?"] }, ans, choices: opts(ans, 5, 20), say: `${a} 더하기 ${b}는 얼마일까요?` };
+        const need = 10 - a;
+        const ex = a === 10 ? [`10에 ${J(b, "을", "를")} 더하면 십 몇이 돼요.`, `10 + ${b} = ${B(ans)}`]
+          : [`먼저 10을 만들어요. ${J(a, "은", "는")} ${need}만 더 있으면 10이 돼요.`, `${J(b, "을", "를")} ${J(need, "과", "와")} ${JR(b - need)} 나눠요.`, `${a} + ${need} = 10`, `10 + ${b - need} = ${B(ans)}`];
+        return { key: "A" + a + "+" + b, prompt: "얼마일까요?", visual: { type: "eq", parts: [a, "+", b, "=", "?"] }, ans, choices: opts(ans, 5, 20), say: `${a} 더하기 ${b}는 얼마일까요?`, ex };
       } },
     { name: "이야기 문제", icon: "📖", gen: () => {
         const t = ri(0, 5);
-        if (t === 0) { const a = ri(2, 7), b = ri(1, 3); return story("st" + t + a + b, `나무에 새가 ${a}마리 있어요. ${b}마리가 더 날아왔어요. 새는 모두 몇 마리일까요?`, "🐦", a + b); }
-        if (t === 1) { const a = ri(4, 10), b = ri(1, a - 1); return story("st" + t + a + b, `사탕이 ${a}개 있어요. ${b}개를 먹었어요. 사탕은 몇 개 남았을까요?`, "🍬", a - b); }
-        if (t === 2) { const a = ri(1, 6), b = ri(1, 6); return story("st" + t + a + b, `빨간 풍선 ${a}개와 파란 풍선 ${b}개가 있어요. 풍선은 모두 몇 개일까요?`, "🎈", a + b); }
-        if (t === 3) { const a = ri(3, 9), b = ri(1, a - 1); return story("st" + t + a + b, `연필 ${a}자루 중에서 ${b}자루를 친구에게 줬어요. 연필은 몇 자루 남았을까요?`, "✏️", a - b); }
-        if (t === 4) { const a = ri(5, 10), b = ri(1, 4); return story("st" + t + a + b, `개구리 ${a}마리 중에서 ${b}마리가 연못으로 퐁당 뛰어들었어요. 밖에 남은 개구리는 몇 마리일까요?`, "🐸", a - b); }
-        const a = ri(2, 5); return story("st" + t + a, `강아지 ${a}마리가 있어요. 강아지 다리는 모두 몇 개일까요? (강아지 한 마리는 다리가 4개예요)`, "🐶", a * 4, 4, 20);
+        const addEx = (a, b, s, u) => [`처음 ${a}${u}에 ${s} ${b}${u}를 더해요.`, `${a} + ${b} = ${B(a + b)}`, `답은 ${a + b}${u}예요.`];
+        const subEx = (a, b, s, u) => [`처음 ${a}${u}에서 ${s} ${b}${u}를 빼요.`, `${a} − ${b} = ${B(a - b)}`, `답은 ${a - b}${u}예요.`];
+        if (t === 0) { const a = ri(2, 7), b = ri(1, 3); return withEx(story("st" + t + a + b, `나무에 새가 ${a}마리 있어요. ${b}마리가 더 날아왔어요. 새는 모두 몇 마리일까요?`, "🐦", a + b), addEx(a, b, "더 날아온", "마리")); }
+        if (t === 1) { const a = ri(4, 10), b = ri(1, a - 1); return withEx(story("st" + t + a + b, `사탕이 ${a}개 있어요. ${b}개를 먹었어요. 사탕은 몇 개 남았을까요?`, "🍬", a - b), subEx(a, b, "먹은", "개")); }
+        if (t === 2) { const a = ri(1, 6), b = ri(1, 6); return withEx(story("st" + t + a + b, `빨간 풍선 ${a}개와 파란 풍선 ${b}개가 있어요. 풍선은 모두 몇 개일까요?`, "🎈", a + b), [`빨간 풍선과 파란 풍선을 모두 합쳐요.`, `${a} + ${b} = ${B(a + b)}`, `답은 ${a + b}개예요.`]); }
+        if (t === 3) { const a = ri(3, 9), b = ri(1, a - 1); return withEx(story("st" + t + a + b, `연필 ${a}자루 중에서 ${b}자루를 친구에게 줬어요. 연필은 몇 자루 남았을까요?`, "✏️", a - b), subEx(a, b, "친구에게 준", "자루")); }
+        if (t === 4) { const a = ri(5, 10), b = ri(1, 4); return withEx(story("st" + t + a + b, `개구리 ${a}마리 중에서 ${b}마리가 연못으로 퐁당 뛰어들었어요. 밖에 남은 개구리는 몇 마리일까요?`, "🐸", a - b), subEx(a, b, "연못에 들어간", "마리")); }
+        const a = ri(2, 5);
+        const sums = []; for (let i = 1; i <= a; i++) sums.push(4 * i);
+        return withEx(story("st" + t + a, `강아지 ${a}마리가 있어요. 강아지 다리는 모두 몇 개일까요? (강아지 한 마리는 다리가 4개예요)`, "🐶", a * 4, 4, 20),
+          [`강아지 한 마리마다 다리가 4개씩 있어요.`, `강아지 수만큼 4씩 세어요: ${sums.join(", ")}`, `${Array(a).fill(4).join(" + ")} = ${B(a * 4)}`]);
       } }
   ];
   function story(key, text, icon, ans, lo = 0, hi = 12) {
@@ -377,6 +418,22 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
   const PRAISE = ["정답이에요! 🎉", "최고예요! 👍", "와, 잘했어요! 🌟", "딩동댕! 🔔", "멋져요! 💯", "똑똑해요! 🧠"];
   const CHEER = ["괜찮아요, 다시 세어 볼까요?", "아깝다! 다음엔 맞힐 수 있어요", "천천히 해도 괜찮아요"];
 
+  function exSpeech(q) {
+    return q.ex.map(s => s.replace(/<[^>]+>/g, "")).join(". ")
+      .replace(/→/g, ", ").replace(/×/g, " 곱하기 ").replace(/\+/g, " 더하기 ").replace(/−/g, " 빼기 ")
+      .replace(/=/g, " 은 ").replace(/[✔①②]/g, "");
+  }
+  function showEx(fb, msg, q) {
+    const end = S.stageOnly !== null ? S.stageOnly * 10 + 9 : 99;
+    fb.innerHTML = msg
+      + (q.ex ? `<div class="explain pop"><div class="ex-head"><span>💡 이렇게 풀어요</span><button class="say-btn" id="exsay">🔈 풀이 듣기</button></div><ol>${q.ex.map(s => `<li>${s}</li>`).join("")}</ol></div>` : "")
+      + `<button class="next" id="nx">${S.idx >= end ? "결과 보기 🏁" : "다음 문제 ▶"}</button>`;
+    const nx = fb.querySelector("#nx"); nx.onclick = next;
+    const es = fb.querySelector("#exsay"); if (es) es.onclick = () => speak(exSpeech(q));
+    try { nx.focus({ preventScroll: true }); } catch (e) {}
+    setTimeout(() => { try { fb.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {} }, 60);
+  }
+
   function choose(btn, q) {
     if (answered) return;
     const v = +btn.dataset.v; const fb = app.querySelector("#fb");
@@ -385,10 +442,9 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
       answered = true;
       if (S.results[S.idx] === null) S.results[S.idx] = true;
       btn.classList.add("right"); buttons.forEach(b => { b.disabled = true; if (b !== btn) b.classList.add("dim"); });
-      fb.innerHTML = `<span class="msg good pop">${pick(PRAISE)}</span>`;
+      showEx(fb, `<span class="msg good pop">${pick(PRAISE)}</span>`, q);
       tone([660, 880, 1175], 0.11); burst(btn); save();
       const st = app.querySelector(".stars"); if (st) st.textContent = "⭐ " + firstTry();
-      setTimeout(next, 1100);
     } else {
       if (S.results[S.idx] === null) S.results[S.idx] = false;
       btn.classList.add("wrong"); btn.disabled = true;
@@ -397,8 +453,7 @@ button:focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; }
       if (wrongs >= (q.choices.length === 2 ? 1 : 2)) {
         answered = true;
         buttons.forEach(b => { b.disabled = true; if (+b.dataset.v === q.ans) b.classList.add("right"); else if (!b.classList.contains("wrong")) b.classList.add("dim"); });
-        fb.innerHTML = `<span class="msg oops">정답은 <b>${q.ans}</b> 이에요!</span><button class="next" id="nx">다음 문제 ▶</button>`;
-        app.querySelector("#nx").onclick = next; app.querySelector("#nx").focus();
+        showEx(fb, `<span class="msg oops">정답은 <b>${esc(q.ans)}</b> 이에요!</span>`, q);
       } else {
         fb.innerHTML = `<span class="msg oops">${pick(CHEER)}</span>`;
       }
