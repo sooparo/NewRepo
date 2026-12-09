@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>제우스 번개 퀴즈</title>
+<meta name="claude:search" content="어린이를 위한 그리스 신화 제우스 그림 이야기책과 그림 퀴즈입니다. 넘기면서 보는 이야기 카드 8장으로 제우스와 번개, 독수리, 올림포스 산, 형제 포세이돈과 하데스, 아테나를 배우고, 그림을 골라 답하는 10문제 퀴즈로 번개 별을 모읍니다. 파란 하늘과 금색 번개, 큰 글씨, 소리로 읽어주기 버튼이 있습니다. 유아용 신화 학습 게임, 그림 카드 퀴즈.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a picture book and game for a six-year-old, bright and friendly
+   IDEA a storybook page of the sky over Mount Olympus, where Zeus's lightning is the reward
+   PICTURE big drawn cards (Zeus, eagle, mountain, trident...) on story pages and quiz answer tiles
+   COLOUR sky blue ground, white cloud cards, lightning gold accent, night sky in dark theme
+   TYPE Jua (rounded Korean display) for everything, large sizes
+   LAYOUT tabs on top, then one big card that fills the screen; answers 3 across, stacked on narrow phones */
+:root{color-scheme:light dark;--bg:light-dark(#2f62dc,#0c1842);--bg2:light-dark(#2453c4,#091233);--card:light-dark(#ffffff,#17265e);--ink:light-dark(#15204a,#f1f4ff);--soft:light-dark(#e8efff,#22357a);--gold:#ffc93c;--gold2:#e0a000;--ok:#1f9d55;--no:#e2493b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{word-break:keep-all;background:linear-gradient(180deg,var(--bg),var(--bg2));min-height:100svh;color:#fff;font:18px/1.5 "Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:18px max(16px,4vw) 40px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0;font-weight:400;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+h1 svg{width:44px;height:44px;flex:none}
+.tabs{display:flex;gap:8px;background:rgba(0,0,0,.18);padding:6px;border-radius:999px}
+.tab{border:0;background:transparent;padding:10px 20px;border-radius:999px;font-size:20px;min-height:48px}
+.tab[aria-selected=true]{background:var(--gold);color:#2b1d00}
+.card{background:var(--card);color:var(--ink);border-radius:28px;margin-top:18px;padding:clamp(16px,3vw,28px);box-shadow:0 10px 0 rgba(0,0,0,.15)}
+.hidden{display:none}
+/* story */
+.book{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none}
+.book::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.art{background:var(--soft);border-radius:22px;aspect-ratio:1;display:grid;place-items:center;padding:8%}
+.art svg{width:100%;height:100%}
+.page h2{font-size:clamp(28px,4.4vw,38px);line-height:1.1;margin:0 0 10px;font-weight:400}
+.page p{font-size:clamp(20px,2.8vw,24px);margin:0 0 16px;line-height:1.5}
+.say{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;border:0;background:var(--gold);color:#2b1d00;border-radius:999px;padding:10px 20px;font-size:20px;min-height:48px}
+.say svg{width:24px;height:24px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.arrow{width:60px;height:60px;border-radius:50%;border:0;background:var(--bg);color:#fff;font-size:30px;display:grid;place-items:center}
+.arrow:disabled{opacity:.3;cursor:default}
+.dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--soft);border:0;padding:0}
+.dot.on{background:var(--gold2)}
+.go{display:block;margin:20px auto 0;border:0;background:var(--gold);color:#2b1d00;border-radius:20px;padding:14px 28px;font-size:24px;min-height:56px}
+/* quiz */
+.stars{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.stars svg{width:30px;height:30px}
+.qtop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.qnum{font-size:18px;color:var(--gold2)}
+.q{font-size:clamp(26px,4.4vw,36px);line-height:1.2;margin:4px 0 18px;font-weight:400;text-wrap:balance}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.opt{border:4px solid transparent;background:var(--soft);border-radius:22px;padding:12px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(18px,2.6vw,22px);transition:transform .15s}
+.opt svg{width:100%;max-width:150px;aspect-ratio:1}
+.opt:hover:not(:disabled){transform:translateY(-4px)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--soft))}
+.opt.wrong{border-color:var(--no);opacity:.75}
+.fb{min-height:64px;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fb p{margin:0;font-size:clamp(20px,3vw,26px)}
+.fb .yes{color:var(--ok)}.fb .nope{color:var(--no)}
+.next{border:0;background:var(--bg);color:#fff;border-radius:18px;padding:12px 26px;font-size:22px;min-height:56px}
+.end{text-align:center}
+.end svg.big{width:min(260px,70%);height:auto}
+.end h2{font-size:clamp(32px,6vw,48px);margin:6px 0;font-weight:400}
+.end p{font-size:22px;margin:0 0 6px}
+.qcard{position:relative;overflow:hidden}
+.spark{position:absolute;width:40px;height:40px;pointer-events:none;animation:fly .9s ease-out forwards}
+@keyframes fly{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(30deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.spark{display:none}.opt{transition:none}.book{scroll-behavior:auto}}
+.note{font-size:14px;opacity:.8;text-align:center;margin-top:18px}
+@media(max-width:600px){
+.page{grid-template-columns:minmax(0,1fr);gap:14px}
+.art{aspect-ratio:4/3;padding:5%}
+.opts{grid-template-columns:minmax(0,1fr)}
+.opt{flex-direction:row;justify-content:flex-start;gap:16px;padding:8px 14px}
+.opt svg{width:76px;flex:none}
+.tab{padding:8px 14px;font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="58,6 22,56 46,56 36,94 80,38 54,38 66,6" fill="#ffc93c" stroke="#b7791f" stroke-width="4" stroke-linejoin="round"/></svg>제우스 번개 퀴즈</h1>
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tab-story" role="tab" aria-selected="true">이야기 보기</button>
+    <button class="tab" id="tab-quiz" role="tab" aria-selected="false">퀴즈 하기</button>
+  </div>
+</header>
+
+<section id="story" class="card" aria-label="제우스 이야기">
+  <div class="book" id="book"></div>
+  <div class="nav">
+    <button class="arrow" id="prev" aria-label="앞 장">&#8249;</button>
+    <div class="dots" id="dots"></div>
+    <button class="arrow" id="next" aria-label="다음 장">&#8250;</button>
+  </div>
+  <button class="go hidden" id="toQuiz">이제 퀴즈 풀어 볼까?</button>
+</section>
+
+<section id="quiz" class="card qcard hidden" aria-label="퀴즈"></section>
+
+<p class="note">소리 버튼을 누르면 기기에 있는 한국어 목소리로 읽어 줘요. 그리스 신화를 아이 눈높이에 맞게 순하게 바꿔 썼어요.</p>
+</div>
+
+<script>
+{
+let uid=0;
+const P={
+bolt:()=>`<polygon points="58,6 22,56 46,56 36,94 80,38 54,38 66,6" fill="#ffc93c" stroke="#b7791f" stroke-width="3" stroke-linejoin="round"/><polygon points="58,6 22,56 34,56 62,10" fill="#fff3c4" opacity=".7"/>`,
+zeus:()=>`<path d="M14,98 C16,76 30,68 50,68 C70,68 84,76 86,98Z" fill="#f4f6ff" stroke="#b9c3e6" stroke-width="2"/>
+<path d="M18,98 C22,82 30,76 38,74 L30,98Z" fill="#3d6fe0"/>
+<circle cx="50" cy="42" r="21" fill="#f2c79b"/>
+<g fill="#fff" stroke="#c9d2ee" stroke-width="1.5"><circle cx="31" cy="36" r="8"/><circle cx="69" cy="36" r="8"/><circle cx="32" cy="50" r="8"/><circle cx="68" cy="50" r="8"/><circle cx="36" cy="62" r="9"/><circle cx="64" cy="62" r="9"/><circle cx="50" cy="68" r="11"/><circle cx="43" cy="60" r="8"/><circle cx="57" cy="60" r="8"/></g>
+<path d="M41,54 Q50,49 59,54 Q50,58 41,54Z" fill="#fff" stroke="#c9d2ee" stroke-width="1.5"/>
+<path d="M44,59 Q50,63 56,59" fill="none" stroke="#a24a3a" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="42" cy="42" r="2.8" fill="#15204a"/><circle cx="58" cy="42" r="2.8" fill="#15204a"/>
+<path d="M36,36 L46,34 M54,34 L64,36" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<path d="M30,26 L34,10 L42,20 L50,6 L58,20 L66,10 L70,26Z" fill="#ffc93c" stroke="#b7791f" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="50" cy="20" r="3" fill="#e2493b"/>
+<g transform="translate(70,50) scale(.36)"><polygon points="58,6 22,56 46,56 36,94 80,38 54,38 66,6" fill="#ffc93c" stroke="#b7791f" stroke-width="5" stroke-linejoin="round"/></g>`,
+mountain:()=>`<path d="M2,96 L36,34 L48,50 L62,22 L98,96Z" fill="#7a8fbf"/><path d="M62,22 L98,96 L70,96 L58,40Z" fill="#5d72a6"/><path d="M36,34 L43,47 L36,45 L30,46Z M62,22 L69,36 L62,34 L55,37Z" fill="#fff"/>
+<g fill="#fff"><ellipse cx="24" cy="70" rx="20" ry="8"/><ellipse cx="44" cy="74" rx="18" ry="8"/><ellipse cx="76" cy="68" rx="20" ry="8"/></g>
+<g transform="translate(51,4)" fill="#ffc93c" stroke="#b7791f" stroke-width="1.5"><polygon points="0,9 11,2 22,9"/><rect x="2" y="9" width="18" height="2.5"/><rect x="3" y="12" width="2.5" height="8"/><rect x="9.8" y="12" width="2.5" height="8"/><rect x="16.5" y="12" width="2.5" height="8"/><rect x="1" y="20" width="20" height="3"/></g>`,
+cloud:()=>`<g fill="#fff" stroke="#9fb3d9" stroke-width="2"><circle cx="32" cy="44" r="16"/><circle cx="54" cy="34" r="20"/><circle cx="74" cy="46" r="14"/><rect x="18" y="42" width="66" height="18" rx="9"/></g><rect x="20" y="44" width="62" height="14" fill="#fff"/>
+<g transform="translate(34,52) scale(.42)"><polygon points="58,6 22,56 46,56 36,94 80,38 54,38 66,6" fill="#ffc93c" stroke="#b7791f" stroke-width="5" stroke-linejoin="round"/></g>
+<g stroke="#5aa0ff" stroke-width="3" stroke-linecap="round"><path d="M26,68 l-3,9"/><path d="M70,68 l-3,9"/><path d="M80,66 l-3,9"/></g>`,
+eagle:()=>`<path d="M48,46 C34,22 14,22 2,34 C12,36 16,40 18,44 C10,44 6,48 4,52 C20,50 32,54 44,60Z" fill="#6b3f1d"/>
+<path d="M52,46 C66,22 86,22 98,34 C88,36 84,40 82,44 C90,44 94,48 96,52 C80,50 68,54 56,60Z" fill="#6b3f1d"/>
+<path d="M14,40 C24,34 34,36 42,46" fill="none" stroke="#8d5a2e" stroke-width="3"/><path d="M86,40 C76,34 66,36 58,46" fill="none" stroke="#8d5a2e" stroke-width="3"/>
+<ellipse cx="50" cy="62" rx="12" ry="20" fill="#7b4a22"/><path d="M42,80 L50,94 L58,80Z" fill="#fff"/>
+<circle cx="50" cy="38" r="11" fill="#fff"/><path d="M57,36 L68,40 L58,45Z" fill="#ffc93c" stroke="#b7791f" stroke-width="1.5"/><circle cx="53" cy="35" r="2.2" fill="#15204a"/>
+<path d="M44,82 l-3,8 M56,82 l3,8" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/>`,
+owl:()=>`<path d="M28,30 L32,14 L42,26Z M72,30 L68,14 L58,26Z" fill="#8a7458"/><ellipse cx="50" cy="58" rx="28" ry="34" fill="#8a7458"/><ellipse cx="50" cy="68" rx="17" ry="20" fill="#d9c8a6"/>
+<g fill="#b9a27f"><path d="M42,62 q3,4 6,0"/><path d="M52,62 q3,4 6,0"/><path d="M46,72 q3,4 6,0"/></g>
+<circle cx="38" cy="42" r="12" fill="#fff"/><circle cx="62" cy="42" r="12" fill="#fff"/><circle cx="38" cy="43" r="6" fill="#15204a"/><circle cx="62" cy="43" r="6" fill="#15204a"/><circle cx="40" cy="41" r="2" fill="#fff"/><circle cx="64" cy="41" r="2" fill="#fff"/>
+<path d="M46,50 L54,50 L50,58Z" fill="#f2992e"/><path d="M38,92 l4,-5 l4,5 M54,92 l4,-5 l4,5" stroke="#f2992e" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+peacock:()=>{let s='';for(let i=0;i<9;i++){const a=(-160+i*17.5)*Math.PI/180,x=50+Math.cos(a)*40,y=62+Math.sin(a)*40;s+=`<line x1="50" y1="62" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#1d8a6b" stroke-width="3"/><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="8" ry="10" fill="#21a07a"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="#1d4fd6"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2" fill="#ffc93c"/>`}
+return s+`<ellipse cx="50" cy="72" rx="12" ry="18" fill="#1f5fd8"/><path d="M50,56 C46,46 46,38 50,34" stroke="#1f5fd8" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="51" cy="32" r="7" fill="#1f5fd8"/><path d="M57,32 L63,34 L57,36Z" fill="#f2992e"/><circle cx="53" cy="31" r="1.8" fill="#fff"/><g stroke="#1f5fd8" stroke-width="1.5"><line x1="50" y1="25" x2="46" y2="17"/><line x1="51" y1="25" x2="51" y2="16"/><line x1="52" y1="25" x2="56" y2="17"/></g><g fill="#ffc93c"><circle cx="46" cy="17" r="2"/><circle cx="51" cy="16" r="2"/><circle cx="56" cy="17" r="2"/></g><path d="M45,90 l-2,6 M55,90 l2,6" stroke="#8a6a3a" stroke-width="3" stroke-linecap="round"/>`},
+trident:()=>`<path d="M2,82 q12,-10 24,0 t24,0 t24,0 t24,0 V100 H2Z" fill="#3aa0d8"/><path d="M2,90 q12,-10 24,0 t24,0 t24,0 t24,0 V100 H2Z" fill="#1d79b5"/>
+<rect x="46" y="30" width="8" height="58" rx="3" fill="#1b8fa6"/><path d="M26,10 L26,30 Q26,40 50,40 Q74,40 74,30 L74,10" fill="none" stroke="#1b8fa6" stroke-width="7" stroke-linecap="round"/><rect x="46" y="6" width="8" height="34" fill="#1b8fa6"/>
+<g fill="#1b8fa6"><polygon points="20,12 26,0 32,12"/><polygon points="44,8 50,-4 56,8"/><polygon points="68,12 74,0 80,12"/></g><rect x="42" y="38" width="16" height="6" rx="2" fill="#ffc93c"/>`,
+helmet:()=>`<path d="M50,8 C40,4 34,14 40,22 C30,18 28,8 22,10 C28,16 32,24 44,26Z" fill="#7a3fb5"/><path d="M50,8 C60,4 66,14 60,22 C70,18 72,8 78,10 C72,16 68,24 56,26Z" fill="#7a3fb5"/>
+<path d="M18,62 C18,36 32,24 50,24 C68,24 82,36 82,62 L82,90 L64,90 L62,64 L56,58 L56,86 L44,86 L44,58 L38,64 L36,90 L18,90Z" fill="#3a3f55"/>
+<path d="M24,58 C24,40 34,30 50,30" fill="none" stroke="#6a7090" stroke-width="4" stroke-linecap="round"/><path d="M44,40 L56,40 L56,58 L44,58Z" fill="#3a3f55"/><rect x="44" y="40" width="12" height="4" fill="#ffc93c"/>`,
+planet:()=>{const id='pl'+(uid++);return `<defs><clipPath id="${id}"><circle cx="50" cy="50" r="40"/></clipPath></defs><circle cx="50" cy="50" r="40" fill="#e9c79a"/><g clip-path="url(#${id})"><rect x="0" y="18" width="100" height="9" fill="#c98a52"/><rect x="0" y="34" width="100" height="6" fill="#f3dcbc"/><rect x="0" y="46" width="100" height="10" fill="#b9733f"/><rect x="0" y="62" width="100" height="6" fill="#d9a46d"/><rect x="0" y="74" width="100" height="9" fill="#c98a52"/><ellipse cx="64" cy="58" rx="9" ry="5" fill="#d2523a"/><circle cx="36" cy="40" r="40" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="10"/></g><g fill="#fff"><circle cx="8" cy="12" r="2"/><circle cx="92" cy="20" r="1.6"/><circle cx="88" cy="90" r="2"/><circle cx="12" cy="86" r="1.4"/></g>`},
+sun:()=>{let s='';for(let i=0;i<12;i++){const a=i*30*Math.PI/180;s+=`<line x1="${(50+Math.cos(a)*30).toFixed(1)}" y1="${(50+Math.sin(a)*30).toFixed(1)}" x2="${(50+Math.cos(a)*44).toFixed(1)}" y2="${(50+Math.sin(a)*44).toFixed(1)}" stroke="#f2a20c" stroke-width="6" stroke-linecap="round"/>`}return s+`<circle cx="50" cy="50" r="25" fill="#ffc93c"/><circle cx="42" cy="46" r="3" fill="#8a5a00"/><circle cx="58" cy="46" r="3" fill="#8a5a00"/><path d="M41,57 Q50,64 59,57" fill="none" stroke="#8a5a00" stroke-width="3" stroke-linecap="round"/>`},
+moon:()=>`<path d="M62,10 A40,40 0 1 0 90,64 A32,32 0 1 1 62,10Z" fill="#f6e7a8" stroke="#d4b955" stroke-width="2"/><g fill="#fff"><circle cx="80" cy="22" r="3"/><circle cx="88" cy="40" r="2"/><circle cx="70" cy="86" r="2"/></g><circle cx="38" cy="54" r="5" fill="#e9d48a"/><circle cx="30" cy="36" r="3" fill="#e9d48a"/>`,
+bow:()=>`<path d="M30,8 C70,22 70,78 30,92" fill="none" stroke="#9a6a2e" stroke-width="7" stroke-linecap="round"/><line x1="30" y1="8" x2="30" y2="92" stroke="#cfd6ee" stroke-width="2"/><line x1="14" y1="50" x2="86" y2="50" stroke="#6b4a1f" stroke-width="4"/><polygon points="86,42 98,50 86,58" fill="#c0c8dd"/><path d="M14,50 l-8,-7 M14,50 l-8,7 M20,50 l-8,-7 M20,50 l-8,7" stroke="#e2493b" stroke-width="3"/><path d="M76,14 A12,12 0 1 0 90,30 A9,9 0 1 1 76,14Z" fill="#f6e7a8"/>`,
+wave:()=>`<rect x="0" y="0" width="100" height="100" rx="18" fill="#bfe6ff"/><path d="M0,46 q12,-14 25,0 t25,0 t25,0 t25,0 V100 H0Z" fill="#3aa0d8"/><path d="M0,62 q12,-14 25,0 t25,0 t25,0 t25,0 V100 H0Z" fill="#1d79b5"/><path d="M0,80 q12,-14 25,0 t25,0 t25,0 t25,0 V100 H0Z" fill="#15598c"/><g transform="translate(60,64)"><ellipse cx="0" cy="0" rx="10" ry="6" fill="#f2992e"/><polygon points="9,0 18,-6 18,6" fill="#f2992e"/><circle cx="-5" cy="-1" r="1.6" fill="#15204a"/></g>`,
+lyre:()=>`<path d="M28,14 C10,30 18,62 36,72 L64,72 C82,62 90,30 72,14" fill="none" stroke="#e0a000" stroke-width="8" stroke-linecap="round"/><rect x="24" y="22" width="52" height="7" rx="3" fill="#b7791f"/><rect x="32" y="70" width="36" height="16" rx="5" fill="#e0a000"/><g stroke="#8a5a00" stroke-width="1.8"><line x1="40" y1="29" x2="40" y2="72"/><line x1="47" y1="29" x2="47" y2="72"/><line x1="53" y1="29" x2="53" y2="72"/><line x1="60" y1="29" x2="60" y2="72"/></g><g fill="#3d6fe0"><circle cx="86" cy="20" r="4"/><rect x="89" y="4" width="2.5" height="16"/></g>`,
+cyclops:()=>`<path d="M12,98 C14,76 30,70 50,70 C70,70 86,76 88,98Z" fill="#8a5a2e"/><circle cx="50" cy="44" r="30" fill="#9ccf8a"/><path d="M22,30 Q50,6 78,30 Q50,20 22,30Z" fill="#5d3a1a"/>
+<circle cx="50" cy="40" r="13" fill="#fff"/><circle cx="50" cy="41" r="7" fill="#3d6fe0"/><circle cx="50" cy="41" r="3.5" fill="#15204a"/><circle cx="53" cy="38" r="2" fill="#fff"/><path d="M36,26 Q50,22 64,26" stroke="#5d3a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M38,60 Q50,70 62,60" fill="#fff" stroke="#2f5b23" stroke-width="2.5"/><g transform="translate(70,58) rotate(-20)"><rect x="0" y="0" width="6" height="34" rx="2" fill="#8a5a2e"/><rect x="-8" y="-8" width="22" height="12" rx="3" fill="#6a7090"/></g>`
+};
+const svg=(k,label)=>`<svg viewBox="0 0 100 100"${label?` role="img" aria-label="${label}"`:' aria-hidden="true"'}>${P[k]()}</svg>`;
+const speaker=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+
+const PAGES=[
+{p:'zeus',t:'안녕, 나는 제우스!',x:'제우스는 그리스 신화에 나오는 신들의 왕이에요. 하얀 수염이 멋지고, 하늘과 날씨를 다스려요.'},
+{p:'mountain',t:'구름 위의 궁전',x:'제우스는 아주아주 높은 올림포스 산 꼭대기, 구름 위 황금 궁전에서 다른 신들과 함께 살아요.'},
+{p:'bolt',t:'번쩍! 번개 던지기',x:'제우스의 무기는 번개예요. 하늘에서 우르르 쾅쾅 천둥이 치면 사람들은 "제우스가 번개를 던졌나 봐!" 하고 생각했대요.'},
+{p:'cyclops',t:'번개를 만든 외눈 거인',x:'눈이 하나뿐인 거인 키클롭스는 대장장이였어요. 제우스가 도와준 고마움으로 멋진 번개를 만들어 선물했어요.'},
+{p:'eagle',t:'제우스의 친구, 독수리',x:'제우스 곁에는 언제나 커다란 독수리가 있어요. 독수리는 하늘을 가장 높이 나는 새라서 하늘의 왕과 딱 어울려요.'},
+{p:'trident',t:'바다의 왕 포세이돈',x:'제우스에게는 형들이 있어요. 포세이돈은 삼지창을 들고 바다를 다스리고, 하데스는 땅속 나라의 왕이 되었어요.'},
+{p:'peacock',t:'왕비 헤라와 공작새',x:'제우스의 아내는 신들의 여왕 헤라예요. 헤라는 깃털이 알록달록 예쁜 공작새를 좋아해요.'},
+{p:'owl',t:'머리에서 짠! 아테나',x:'제우스가 머리가 아프다고 했더니, 머리에서 갑옷 입은 딸 아테나가 짠 하고 나왔대요! 아테나는 지혜의 여신이고, 부엉이가 친구예요.'},
+{p:'planet',t:'하늘에 있는 제우스 별',x:'로마 사람들은 제우스를 "유피테르"라고 불렀어요. 태양계에서 가장 큰 행성인 목성의 영어 이름 "주피터"가 바로 제우스 이름이에요!'}
+];
+const Q=[
+{q:'제우스가 던지는 무기는 뭘까요?',a:['bolt','번개'],w:[['trident','삼지창'],['bow','활과 화살']]},
+{q:'제우스는 어디에 살까요?',a:['mountain','올림포스 산'],w:[['wave','바닷속'],['helmet','땅속 나라']]},
+{q:'제우스 곁에 있는 새 친구는?',a:['eagle','독수리'],w:[['owl','부엉이'],['peacock','공작새']]},
+{q:'제우스는 무엇을 다스리는 신일까요?',a:['cloud','하늘과 날씨'],w:[['wave','바다'],['lyre','음악']]},
+{q:'제우스에게 번개를 만들어 준 거인은?',a:['cyclops','외눈 거인 키클롭스'],w:[['eagle','독수리'],['sun','해님']]},
+{q:'바다의 왕, 포세이돈이 들고 있는 것은?',a:['trident','삼지창'],w:[['bolt','번개'],['lyre','하프']]},
+{q:'왕비 헤라가 좋아하는 새는?',a:['peacock','공작새'],w:[['eagle','독수리'],['owl','부엉이']]},
+{q:'제우스 머리에서 태어난 딸 아테나의 친구는?',a:['owl','부엉이'],w:[['peacock','공작새'],['moon','달님']]},
+{q:'땅속 나라의 왕 하데스가 쓰는 것은?',a:['helmet','투구'],w:[['trident','삼지창'],['bolt','번개']]},
+{q:'제우스 이름을 가진 아주 큰 행성은?',a:['planet','목성'],w:[['sun','해'],['moon','달']]}
+];
+
+const $=id=>document.getElementById(id);
+let st={mode:'story',page:0,qi:0,score:0,res:[],picked:null,order:null};
+
+function say(t){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.9;u.pitch=1.1;const v=s.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ko'));if(v)u.voice=v;s.speak(u)}catch(e){}}
+
+function setMode(m){st.mode=m;$('story').classList.toggle('hidden',m!=='story');$('quiz').classList.toggle('hidden',m!=='quiz');$('tab-story').setAttribute('aria-selected',m==='story');$('tab-quiz').setAttribute('aria-selected',m==='quiz');if(m==='quiz')renderQ();else goPage(st.page,false)}
+
+const book=$('book');
+book.innerHTML=PAGES.map((g,i)=>`<article class="page" aria-label="${i+1}장"><div class="art">${svg(g.p,g.t)}</div><div><h2>${g.t}</h2><p>${g.x}</p><button class="say" data-i="${i}">${speaker}읽어 주기</button></div></article>`).join('');
+$('dots').innerHTML=PAGES.map((_,i)=>`<button class="dot" data-i="${i}" aria-label="${i+1}장으로"></button>`).join('');
+function goPage(i,smooth=true){st.page=Math.max(0,Math.min(PAGES.length-1,i));const el=book.children[st.page];book.scrollTo({left:el.offsetLeft-book.offsetLeft,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'});mark()}
+function mark(){[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===st.page));$('prev').disabled=st.page===0;$('next').disabled=st.page===PAGES.length-1;$('toQuiz').classList.toggle('hidden',st.page!==PAGES.length-1)}
+let tmr;book.addEventListener('scroll',()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const i=Math.round(book.scrollLeft/book.clientWidth);if(i!==st.page){st.page=i;mark()}},80)});
+book.addEventListener('click',e=>{const b=e.target.closest('.say');if(b){const g=PAGES[+b.dataset.i];say(g.t+'. '+g.x)}});
+$('dots').addEventListener('click',e=>{const b=e.target.closest('.dot');if(b)goPage(+b.dataset.i)});
+$('prev').onclick=()=>goPage(st.page-1);$('next').onclick=()=>goPage(st.page+1);
+$('toQuiz').onclick=()=>setMode('quiz');
+$('tab-story').onclick=()=>setMode('story');$('tab-quiz').onclick=()=>setMode('quiz');
+document.addEventListener('keydown',e=>{if(st.mode!=='story')return;if(e.key==='ArrowRight')goPage(st.page+1);if(e.key==='ArrowLeft')goPage(st.page-1)});
+
+const starRow=()=>`<div class="stars" aria-label="모은 번개 ${st.score}개">${Q.map((_,i)=>`<svg viewBox="0 0 100 100"><polygon points="58,6 22,56 46,56 36,94 80,38 54,38 66,6" fill="${st.res[i]===true?'#ffc93c':st.res[i]===false?'#9aa6c9':'none'}" stroke="${st.res[i]===true?'#b7791f':'#9aa6c9'}" stroke-width="6" stroke-linejoin="round"/></svg>`).join('')}</div>`;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function renderQ(){
+  const box=$('quiz');
+  if(st.qi>=Q.length){
+    const msg=st.score>=9?'번개 대장! 제우스도 깜짝 놀랐어요!':st.score>=6?'아주 잘했어요! 제우스 박사가 되어 가요!':'잘했어요! 이야기를 한 번 더 보고 다시 해 볼까?';
+    box.innerHTML=`<div class="end"><svg class="big" viewBox="0 0 100 100" role="img" aria-label="웃는 제우스">${P.zeus()}</svg><h2>번개 ${st.score}개를 모았어요!</h2><p>${msg}</p>${starRow()}<button class="go" id="again">다시 하기</button></div>`;
+    $('again').onclick=()=>{st.qi=0;st.score=0;st.res=[];st.picked=null;st.order=null;renderQ();say(Q[0].q)};
+    return;
+  }
+  const q=Q[st.qi];
+  if(!st.order)st.order=shuffle([q.a,...q.w]);
+  const done=st.picked!==null;
+  box.innerHTML=`<div class="qtop"><div><div class="qnum">${st.qi+1}번째 문제 / ${Q.length}</div><h2 class="q">${q.q}</h2></div><button class="say" id="sayQ" aria-label="문제 읽어 주기">${speaker}<span>듣기</span></button></div>
+  <div class="opts">${st.order.map((o,i)=>{let c='';if(done){if(o[0]===q.a[0])c='right';else if(i===st.picked)c='wrong'}return `<button class="opt ${c}" data-i="${i}" ${done?'disabled':''}>${svg(o[0])}<span>${o[1]}</span></button>`}).join('')}</div>
+  <div class="fb">${done?(st.res[st.qi]?`<p class="yes">딩동댕! 번쩍, 번개 하나 획득!</p>`:`<p class="nope">아쉬워요! 정답은 "${q.a[1]}"이에요.</p>`)+`<button class="next" id="nextQ">${st.qi===Q.length-1?'결과 보기':'다음 문제'}</button>`:`<p>그림을 눌러서 골라 보세요.</p>`}</div>
+  ${starRow()}`;
+  $('sayQ').onclick=()=>say(q.q+' '+st.order.map(o=>o[1]).join(', '));
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i,b));
+  const n=$('nextQ');if(n)n.onclick=()=>{st.qi++;st.picked=null;st.order=null;renderQ();if(st.qi<Q.length)say(Q[st.qi].q)};
+}
+function pick(i,btn){
+  const q=Q[st.qi];if(st.picked!==null)return;
+  const r=btn.getBoundingClientRect(),br=$('quiz').getBoundingClientRect();
+  const cx=r.left-br.left+r.width/2,cy=r.top-br.top+r.height/2;
+  st.picked=i;const ok=st.order[i][0]===q.a[0];st.res[st.qi]=ok;if(ok)st.score++;
+  renderQ();
+  if(ok){say('딩동댕! 맞았어요!');burst(cx,cy)}else say('아쉬워요. 정답은 '+q.a[1]+'이에요.');
+}
+function burst(x,y){const box=$('quiz');for(let k=0;k<10;k++){const a=k/10*Math.PI*2,d=90+Math.random()*60;const s=document.createElement('div');s.className='spark';s.style.left=(x-20)+'px';s.style.top=(y-20)+'px';s.style.setProperty('--dx',(Math.cos(a)*d).toFixed(0)+'px');s.style.setProperty('--dy',(Math.sin(a)*d).toFixed(0)+'px');s.innerHTML=svg('bolt');box.appendChild(s);setTimeout(()=>s.remove(),1000)}}
+
+window.claude?.hot?.snapshot?.(()=>({mode:st.mode,page:st.page,qi:st.qi,score:st.score,res:st.res}));
+function start(d){d=d||{};Object.assign(st,{page:d.page|0,qi:d.qi|0,score:d.score|0,res:Array.isArray(d.res)?d.res:[]});const m=d.mode||(location.hash==='#quiz'?'quiz':'story');setMode(m)}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
