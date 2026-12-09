@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>꼬마 박사 퀴즈</title>
-<meta name="claude:search" content="어린이를 위한 그림 이야기책과 그림 퀴즈 모음입니다. 그리스 신화의 제우스, 솔로몬 왕의 지혜로운 재판, 태양과 행성과 데네브 같은 큰 별을 주제별 이야기 카드로 넘겨 보고, 그림을 골라 답하는 퀴즈로 번개, 왕관, 별을 모읍니다. 큰 글씨와 소리로 읽어주기 버튼, 주제마다 바뀌는 하늘색, 보라색, 밤하늘 배경. 유아용 학습 게임, 그림 카드 퀴즈.">
+<meta name="claude:search" content="어린이를 위한 그림 이야기책과 그림 퀴즈 모음입니다. 그리스 신화의 제우스, 솔로몬 왕의 지혜로운 재판, 태양과 행성, 그리고 데네브, 안타레스, 시리우스, 북극성 같은 유명한 별의 크기 비교를 주제별 이야기 카드로 넘겨 보고, 그림을 골라 답하는 퀴즈로 번개, 왕관, 별을 모읍니다. 큰 글씨와 소리로 읽어주기 버튼, 주제마다 바뀌는 하늘색, 보라색, 밤하늘 배경. 유아용 학습 게임, 그림 카드 퀴즈.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
@@ -22,13 +22,13 @@
 html,body{margin:0}
 body{--bg:light-dark(#2f62dc,#0c1842);--bg2:light-dark(#2453c4,#091233);word-break:keep-all;background:linear-gradient(180deg,var(--bg),var(--bg2));min-height:100svh;color:#fff;font:18px/1.5 "Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
 body[data-th=solomon]{--bg:light-dark(#7a2f9e,#2a0f3d);--bg2:light-dark(#5a1f7d,#1a0828);--soft:light-dark(#f4ebff,#33204d);--card:light-dark(#fff,#24143a)}
-body[data-th=space]{--bg:#111a55;--bg2:#050824;--soft:light-dark(#e9ecff,#1c2560);--card:light-dark(#fff,#121a4a);background:radial-gradient(1.6px 1.6px at 30px 40px,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 140px 90px,#fff 60%,transparent),radial-gradient(1.8px 1.8px at 90px 170px,#ffe9a8 60%,transparent),radial-gradient(1.2px 1.2px at 200px 20px,#cfe0ff 60%,transparent),linear-gradient(180deg,var(--bg),var(--bg2));background-size:230px 210px,230px 210px,230px 210px,230px 210px,auto}
+body[data-th=space],body[data-th=stars]{--bg:#111a55;--bg2:#050824;--soft:light-dark(#e9ecff,#1c2560);--card:light-dark(#fff,#121a4a);background:radial-gradient(1.6px 1.6px at 30px 40px,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 140px 90px,#fff 60%,transparent),radial-gradient(1.8px 1.8px at 90px 170px,#ffe9a8 60%,transparent),radial-gradient(1.2px 1.2px at 200px 20px,#cfe0ff 60%,transparent),linear-gradient(180deg,var(--bg),var(--bg2));background-size:230px 210px,230px 210px,230px 210px,230px 210px,auto}
 button{font:inherit;cursor:pointer;color:inherit}
 button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 .wrap{max-width:900px;margin:0 auto;padding:18px max(16px,4vw) 40px}
 h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 14px;font-weight:400;display:flex;align-items:center;gap:10px}
 h1 svg{width:46px;height:46px;flex:none}
-.books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.books{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .book-b{display:flex;align-items:center;gap:8px;border:3px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);border-radius:20px;padding:6px 12px 6px 6px;font-size:21px;min-height:60px}
 .book-b svg{width:46px;height:46px;flex:none;background:#fff;border-radius:14px;padding:3px}
 .book-b[aria-pressed=true]{border-color:var(--gold);background:rgba(255,201,60,.25)}
@@ -86,7 +86,8 @@ h1 svg{width:46px;height:46px;flex:none}
 .opts{grid-template-columns:minmax(0,1fr)}
 .opt{flex-direction:row;justify-content:flex-start;gap:16px;padding:8px 14px;text-align:start}
 .opt svg{width:76px;flex:none}
-.book-b{flex-direction:column;padding:6px;gap:2px;font-size:17px}
+.book-b{flex-direction:column;padding:6px 2px;gap:2px;font-size:16px}
+.book-b svg{width:40px;height:40px}
 .tab{padding:8px 16px;font-size:18px}
 }
 </style>
@@ -141,6 +142,17 @@ const heartP=(t,c)=>`<path transform="${t||''}" d="M50,86 C20,64 8,46 16,30 C24,
 function orb(x,y,r,c1,c2,extra){const g='g'+(uid++),k='k'+(uid++);return `<defs><radialGradient id="${g}" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient><clipPath id="${k}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath></defs><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${g})"/>${extra?`<g clip-path="url(#${k})">${extra}</g>`:''}`}
 const T=(x,y,s,txt,c,anchor)=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c||'#15204a'}" text-anchor="${anchor||'middle'}" font-family="Jua,sans-serif" paint-order="stroke" stroke="${c==='#fff'||c==='#ffe27a'?'#0d1446':'#fff'}" stroke-width="2.5">${txt}</text>`;
 
+
+const SKY='<rect width="100" height="100" fill="#0d1446"/>';
+const SUN1='#ffe27a',SUN2='#f2a20c';
+const glowStar=(x,y,r,c1,c2)=>`<circle cx="${x}" cy="${y}" r="${(r*1.45).toFixed(1)}" fill="${c1}" opacity=".18"/>`+orb(x,y,r,c1,c2)+`<path d="M${x},${y-r*1.7} L${x},${y+r*1.7} M${x-r*1.7},${y} L${x+r*1.7},${y}" stroke="${c1}" stroke-width="${Math.max(.6,r*.08).toFixed(2)}" opacity=".6"/>`;
+const sic=(c1,c2,r)=>`<rect width="100" height="100" rx="16" fill="#0d1446"/><circle cx="14" cy="18" r="1" fill="#fff"/><circle cx="84" cy="82" r="1" fill="#fff"/><circle cx="86" cy="14" r=".8" fill="#fff"/>`+glowStar(50,50,r||24,c1,c2);
+function cmp(R,c1,c2,name,cap){let s=SKY;
+ if(R<=3){const big=28,rs=R>=1?big:big*R,ru=R>=1?big/R:big;s+=orb(24,48,ru,SUN1,SUN2)+orb(68,48,rs,c1,c2)+T(24,82,8,'태양','#fff')+T(68,82,8,name,'#fff')}
+ else if(R<=60){const ru=36/R;s+=orb(60,50,36,c1,c2)+orb(10,50,Math.max(ru,.7),SUN1,SUN2)+`<circle cx="10" cy="50" r="5" fill="none" stroke="#ffe27a" stroke-width="1" stroke-dasharray="2 2"/>`+T(10,40,7,'태양','#ffe27a')+T(60,54,10,name,'#fff')}
+ else{s+=orb(50,172,132,c1,c2)+`<circle cx="50" cy="24" r="${Math.max(.6,132/R).toFixed(2)}" fill="#ffe27a"/><circle cx="50" cy="24" r="5" fill="none" stroke="#ffe27a" stroke-width="1" stroke-dasharray="2 2"/>`+T(50,14,8,'이 점이 태양!','#ffe27a')+T(50,74,13,name,'#fff')}
+ return s+T(50,R>60?88:95,7.5,cap,'#ffe27a')}
+const LADDER=[['프록시마',.15,'#ff7a5a','0.15배'],['태양',1,'#ffe27a','1배'],['시리우스',1.7,'#e9f2ff','약 1.7배'],['견우성',2,'#f4f7ff','약 2배'],['아크투르스',25,'#ffb35a','약 25배'],['북극성',40,'#fff3c4','약 40배'],['알데바란',45,'#ff9a4a','약 45배'],['리겔',80,'#a9c8ff','약 80배'],['데네브',200,'#e3eeff','약 200배'],['안타레스',700,'#ff5a3a','약 700배'],['방패자리 UY',1000,'#ff6a4a','1000배 넘게']];
 const P={
 bolt:()=>BOLT+'<polygon points="58,6 22,56 34,56 62,10" fill="#fff3c4" opacity=".7"/>',
 zeus:()=>`<path d="M14,98 C16,76 30,68 50,68 C70,68 84,76 86,98Z" fill="#f4f6ff" stroke="#b9c3e6" stroke-width="2"/><path d="M18,98 C22,82 30,76 38,74 L30,98Z" fill="#3d6fe0"/><circle cx="50" cy="42" r="21" fill="#f2c79b"/><g fill="#fff" stroke="#c9d2ee" stroke-width="1.5"><circle cx="31" cy="36" r="8"/><circle cx="69" cy="36" r="8"/><circle cx="32" cy="50" r="8"/><circle cx="68" cy="50" r="8"/><circle cx="36" cy="62" r="9"/><circle cx="64" cy="62" r="9"/><circle cx="50" cy="68" r="11"/><circle cx="43" cy="60" r="8"/><circle cx="57" cy="60" r="8"/></g><path d="M41,54 Q50,49 59,54 Q50,58 41,54Z" fill="#fff" stroke="#c9d2ee" stroke-width="1.5"/><path d="M44,59 Q50,63 56,59" fill="none" stroke="#a24a3a" stroke-width="2.5" stroke-linecap="round"/><circle cx="42" cy="42" r="2.8" fill="#15204a"/><circle cx="58" cy="42" r="2.8" fill="#15204a"/><path d="M36,36 L46,34 M54,34 L64,36" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M30,26 L34,10 L42,20 L50,6 L58,20 L66,10 L70,26Z" fill="#ffc93c" stroke="#b7791f" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="20" r="3" fill="#e2493b"/><g transform="translate(70,50) scale(.36)">${BOLT}</g>`,
@@ -176,6 +188,31 @@ temple:()=>`<path d="M10,36 L50,10 L90,36Z" fill="#ffc93c" stroke="#b7791f" stro
 pyramid:()=>`<rect width="100" height="100" rx="16" fill="#ffe7b0"/><circle cx="78" cy="22" r="10" fill="#ffc93c"/><path d="M14,84 L46,30 L78,84Z" fill="#e3b45c"/><path d="M46,30 L78,84 L58,84Z" fill="#c99642"/><path d="M60,84 L78,56 L96,84Z" fill="#d6a24a"/><rect x="0" y="84" width="100" height="16" fill="#f2cf85"/>`,
 boat:()=>`<rect width="100" height="100" rx="16" fill="#cdeaff"/><path d="M50,14 L50,62 L22,62Z" fill="#fff" stroke="#9fb3d9" stroke-width="2"/><path d="M54,22 L54,62 L76,62Z" fill="#ffe9a8" stroke="#d4b955" stroke-width="2"/><rect x="49" y="12" width="4" height="54" fill="#6b3f1d"/><path d="M14,64 H86 L76,80 H24Z" fill="#8a5a2e"/><path d="M0,82 q12,-8 25,0 t25,0 t25,0 t25,0 V100 H0Z" fill="#3aa0d8"/>`,
 songs:()=>`<path d="M20,20 H74 C80,20 84,24 84,30 V86 H30 C24,86 20,82 20,76Z" fill="#fff3d6" stroke="#d6b36a" stroke-width="2"/><g stroke="#d6b36a" stroke-width="2"><line x1="30" y1="40" x2="74" y2="40"/><line x1="30" y1="52" x2="74" y2="52"/><line x1="30" y1="64" x2="74" y2="64"/><line x1="30" y1="76" x2="60" y2="76"/></g><g fill="#7a2f9e"><ellipse cx="38" cy="30" rx="5" ry="4"/><rect x="42" y="8" width="2.5" height="22"/><ellipse cx="64" cy="26" rx="5" ry="4"/><rect x="68" y="4" width="2.5" height="22"/><rect x="42" y="8" width="28" height="4"/></g>${spark(88,12,6)}`,
+
+colors:()=>SKY+[['#9ec2ff','#3a6fe0',14],['#f4f7ff','#b9c8e8',12],['#ffe27a','#f2a20c',11],['#ffb35a','#d9731f',11],['#ff6a4a','#b8321e',12]].map((c,i)=>glowStar(12+i*19,44,c[2]*.55,c[0],c[1])).join('')+`<path d="M8,70 H92" stroke="url(#)" stroke-width="0"/><rect x="8" y="66" width="84" height="5" rx="2.5" fill="#fff" opacity=".25"/><polygon points="8,68.5 14,64 14,73" fill="#9ec2ff"/><polygon points="92,68.5 86,64 86,73" fill="#ff6a4a"/>`+T(14,84,7,'가장 뜨거워','#fff')+T(86,84,7,'덜 뜨거워','#fff')+T(50,20,8,'별의 색은 온도!','#ffe27a'),
+sirius:()=>cmp(1.7,'#f4f8ff','#9ec2ff','시리우스','밤하늘에서 가장 밝은 별'),
+polaris:()=>SKY+`<g stroke="#ffe27a" stroke-width=".8" opacity=".6" fill="none">${[14,24,34,44].map(r=>`<circle cx="50" cy="40" r="${r}" stroke-dasharray="1 3"/>`).join('')}</g>`+glowStar(50,40,6,'#fff6d0','#e9c75a')+`<path d="M50,64 V86 M44,80 L50,88 L56,80" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" transform="rotate(180 50 76)"/>`+T(50,96,8,'북쪽은 여기!','#ffe27a')+T(50,22,8,'북극성','#fff'),
+couple:()=>SKY+`<path d="M0,20 C30,40 70,50 100,80 L100,100 C70,70 30,62 0,42Z" fill="#9ab0ff" opacity=".18"/>`+glowStar(22,66,5,'#f4f7ff','#b9c8e8')+`<g transform="translate(78,30) scale(1.25,.95)">${glowStar(0,0,5,'#fff6e0','#e8d8a8')}</g>`+`<path d="M24,58 Q50,30 76,36" stroke="#fff" stroke-width="1" fill="none" stroke-dasharray="2 2"/>`+T(22,84,8,'직녀성(베가)','#fff')+T(78,50,8,'견우성','#fff')+T(50,20,7,'칠월 칠석에 만나요','#ffe27a'),
+proxima:()=>cmp(.15,'#ff8a6a','#c23a22','프록시마','태양보다 훨씬 작은 꼬마 별'),
+arcturus:()=>cmp(25,'#ffc27a','#d9731f','아크투르스','태양보다 약 25배'),
+aldebaran:()=>cmp(45,'#ffad6a','#d2581f','알데바란','태양보다 약 45배'),
+rigel:()=>cmp(80,'#d6e6ff','#5a8ef0','리겔','태양보다 약 80배'),
+antares:()=>cmp(700,'#ff8a5a','#c42a18','안타레스','태양보다 약 700배'),
+uy:()=>SKY+orb(50,560,520,'#ff9a6a','#b8321e')+`<circle cx="50" cy="20" r=".6" fill="#ffe27a"/><circle cx="50" cy="20" r="4" fill="none" stroke="#ffe27a" stroke-width="1" stroke-dasharray="2 2"/>`+T(50,11,8,'태양은 이 점보다 작아요!','#ffe27a')+T(50,74,12,'방패자리 UY','#fff')+T(50,88,8,'태양보다 1000배 넘게!','#fff'),
+ladder:()=>SKY+LADDER.map(([n,R,c,v],i)=>{const y=8+i*8.6;return `<circle cx="7" cy="${y}" r="${(1.2+Math.log10(R*10)*1.1).toFixed(2)}" fill="${c}"/>`+T(16,y+2.2,6,n,'#fff','start')+T(96,y+2.2,6,v,'#ffe27a','end')}).join(''),
+giantIco:()=>`<rect width="100" height="100" rx="16" fill="#0d1446"/>`+orb(62,62,40,'#ff9a6a','#c42a18')+orb(16,22,5,SUN1,SUN2),
+blueStar:()=>sic('#cfe0ff','#3a6fe0'),
+redStar:()=>sic('#ff9a7a','#b8321e'),
+yellowStar:()=>sic('#fff0a0','#f2a20c'),
+siriusI:()=>sic('#ffffff','#9ec2ff',20)+T(50,92,9,'','#fff'),
+polarisI:()=>sic('#fff6d0','#e9c75a',16)+`<path d="M50,12 L44,24 H56Z" fill="#ffe27a"/>`,
+antaresI:()=>sic('#ff8a5a','#c42a18',30),
+proximaI:()=>sic('#ff8a6a','#c23a22',8),
+rigelI:()=>sic('#d6e6ff','#5a8ef0',24),
+aldebaranI:()=>sic('#ffad6a','#d2581f',22),
+flatStar:()=>`<rect width="100" height="100" rx="16" fill="#0d1446"/><g transform="translate(50,50) scale(1.35,.85)">${orb(0,0,26,'#ffffff','#b9c8e8')}</g>`,
+boxStar:()=>`<rect width="100" height="100" rx="16" fill="#0d1446"/><rect x="24" y="24" width="52" height="52" rx="4" fill="#e9eefc"/>`,
+triStar:()=>`<rect width="100" height="100" rx="16" fill="#0d1446"/><polygon points="50,18 84,80 16,80" fill="#e9eefc"/>`,
 sunEarth:()=>`<rect width="100" height="100" fill="#0d1446"/>`+orb(30,50,44,'#ffe27a','#f28a0c')+`<circle cx="88" cy="50" r="1.4" fill="#3aa0ff"/><circle cx="88" cy="50" r="5" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="2 2"/>`+T(88,66,8,'지구','#fff')+T(30,54,10,'태양','#7a3a00'),
 row:()=>{const L=[['수',2.5,'#b9b4ac','#7d7871'],['금',4,'#f3d9a0','#c99a50'],['지',4.2,'#6fc0ff','#1d5fb5'],['화',3.2,'#f08a5a','#b0432a'],['목',10,'#f3dcbc','#c98a52'],['토',8.5,'#f5e2a8','#c9a35a'],['천',6,'#bff0f5','#5fbfcc'],['해',6,'#7aa4ff','#2a4fc8']];let g='',x=0;L.forEach(([n,r,c1,c2])=>{const ext=n==='토'?r*1.8:r;x+=ext;if(n==='토')g+=`<ellipse cx="${x}" cy="0" rx="${r*1.8}" ry="${r*.45}" fill="none" stroke="#e8d39a" stroke-width="1.6"/>`;g+=orb(x,0,r,c1,c2)+`@${x}@`;x+=ext+2.4});const k=78/x;g=g.replace(/@([\d.]+)@/g,(m,v)=>T(+v,22,8,'',''));let i=0;g=g.replace(/<text([^>]*)><\/text>/g,(m,a)=>`<text${a}>${L[i++][0]}</text>`).replace(/fill="#15204a"/g,'fill="#fff"').replace(/stroke="#fff" stroke-width="2.5"/g,'stroke="#0d1446" stroke-width="2.5"');return `<rect width="100" height="100" fill="#0d1446"/><path d="M0,10 A60,60 0 0 1 0,90" fill="#ffc93c"/>${T(6,54,7,'태양','#7a3a00')}<g transform="translate(19,46) scale(${k.toFixed(3)})">${g}</g>`},
 earth:()=>orb(50,50,40,'#6fc0ff','#1d5fb5','<path d="M20,30 C30,18 46,22 44,34 C42,46 28,44 24,54 C18,50 14,40 20,30Z M56,52 C66,44 82,50 80,62 C78,76 64,82 58,72 C54,66 50,58 56,52Z M60,14 C68,12 74,18 70,22 C64,24 58,20 60,14Z" fill="#43b05c"/><ellipse cx="50" cy="12" rx="22" ry="5" fill="#fff" opacity=".8"/>'),
@@ -189,7 +226,7 @@ triangle:()=>`<rect width="100" height="100" fill="#0d1446"/><path d="M26,22 L76
 betel:()=>`<rect width="100" height="100" fill="#0d1446"/>`+orb(50,190,150,'#ffb36b','#d2452a')+`<circle cx="50" cy="26" r=".5" fill="#ffe27a"/><circle cx="50" cy="26" r="5" fill="none" stroke="#ffe27a" stroke-width="1" stroke-dasharray="2 2"/>`+T(50,15,8,'태양은 여기 콩알만큼!','#ffe27a')+T(50,74,13,'베텔게우스','#fff')+T(50,88,8,'태양보다 약 700배 커요','#fff')
 };
 const NUM=t=>`<rect x="6" y="14" width="88" height="72" rx="18" fill="#fff" stroke="#d6b36a" stroke-width="3"/><text x="50" y="${t.length>4?60:64}" font-size="${t.length>4?24:32}" text-anchor="middle" fill="#7a2f9e" font-family="Jua,sans-serif">${t}</text>`;
-const DARK=new Set(['sunEarth','row','deneb','triangle','betel','dream']);
+const DARK=new Set(['sunEarth','row','deneb','triangle','betel','dream','colors','sirius','polaris','couple','proxima','arcturus','aldebaran','rigel','antares','uy','ladder']);
 const svg=(k,label)=>`<svg viewBox="0 0 100 100"${label?` role="img" aria-label="${label}"`:' aria-hidden="true"'}>${k.startsWith('#')?NUM(k.slice(1)):P[k]()}</svg>`;
 const speaker=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 
@@ -255,7 +292,32 @@ quiz:[
 {q:'태양은 무엇일까요?',a:['star','스스로 빛나는 별'],w:[['earth','행성'],['moon','달']]},
 {q:'태양에서 가장 가까운 행성은?',a:['mercury','수성'],w:[['neptune','해왕성'],['jupiter','목성']]},
 {q:'데네브는 태양보다 약 몇 배 클까요?',a:['#200배','약 200배'],w:[['#2배','2배'],['#똑같아요','똑같아요']]},
-{q:'직녀성, 견우성과 여름밤 큰 삼각형을 만드는 별은?',a:['deneb','데네브'],w:[['moon','달'],['sun','태양']]}]}
+{q:'직녀성, 견우성과 여름밤 큰 삼각형을 만드는 별은?',a:['deneb','데네브'],w:[['moon','달'],['sun','태양']]}]},
+stars:{name:'큰 별',title:'별 크기 대장 퀴즈',ico:'giantIco',prize:'별',mark:'star',end:'giantIco',
+pages:[
+{p:'colors',t:'별의 색깔 비밀',x:'밤하늘의 별은 모두 아주 멀리 있는 태양이에요. 파란 별은 가장 뜨겁고, 노란 별은 태양처럼 알맞고, 빨간 별은 조금 덜 뜨거워요. 가스레인지 불꽃도 파란 부분이 더 뜨겁답니다.'},
+{p:'sirius',t:'가장 반짝이는 별, 시리우스',x:'시리우스는 밤하늘에서 가장 밝게 보이는 별이에요. 겨울밤 큰개자리에 있어서 "개의 별"이라고도 해요. 태양보다 조금 더 커요. 가까이 있어서 더 밝게 보여요.'},
+{p:'polaris',t:'길을 알려 주는 북극성',x:'북극성은 늘 북쪽 하늘에 가만히 있어서, 옛날 뱃사람들이 길을 찾을 때 보던 별이에요. 다른 별들은 북극성 둘레를 빙글빙글 돌아요. 작아 보여도 사실 태양보다 약 40배나 큰 별이에요.'},
+{p:'couple',t:'견우별과 직녀별',x:'칠월 칠석에 까치가 놓은 다리에서 만나는 견우와 직녀, 기억나요? 직녀별은 베가, 견우별은 알타이르예요. 견우별은 아주 빨리 빙글빙글 돌아서 옆으로 살짝 납작한 모양이래요.'},
+{p:'proxima',t:'가장 가까운 꼬마 별',x:'태양 다음으로 우리와 가장 가까운 별은 프록시마 센타우리예요. 그래도 빛이 4년 넘게 달려가야 닿을 만큼 멀어요. 태양보다 훨씬 작은 빨간 꼬마 별이에요.'},
+{p:'arcturus',t:'봄밤의 주황별, 아크투르스',x:'아크투르스는 봄 하늘 목동자리에서 주황색으로 빛나는 별이에요. 태양보다 약 25배 커요.'},
+{p:'aldebaran',t:'황소의 눈, 알데바란',x:'겨울 하늘 황소자리에서 황소의 빨간 눈처럼 빛나는 별이 알데바란이에요. 태양보다 약 45배 커요.'},
+{p:'rigel',t:'파란 거인, 리겔',x:'리겔은 오리온자리 발에 있는 파랗게 빛나는 큰 별이에요. 태양보다 약 80배 크고, 빛은 태양보다 10만 배 넘게 밝아요. 파란 별이라 아주 뜨거워요!'},
+{p:'deneb',t:'백조 꼬리, 데네브',x:'데네브는 여름 백조자리 꼬리에 있는 하얀 별이에요. 태양보다 약 200배 커요. 아주 멀리 있어서 지금 보는 빛은 천 년도 더 전에 출발했어요.'},
+{p:'antares',t:'전갈의 심장, 안타레스',x:'여름밤 전갈자리 한가운데서 빨갛게 빛나는 별이 안타레스예요. 태양보다 약 700배 커요. 화성처럼 빨개서 이름이 "화성의 라이벌"이라는 뜻이에요. 그리스 신화에서 화성은 제우스의 아들 아레스랍니다.'},
+{p:'uy',t:'어마어마한 방패자리 UY',x:'방패자리 UY는 지금까지 알려진 별 중에서 가장 큰 별 가운데 하나예요. 태양보다 1000배 넘게 크다고 해요. 너무 커서 재는 방법마다 크기가 조금씩 달라요.'},
+{p:'ladder',t:'별 크기 순서',x:'작은 별부터 큰 별까지 줄을 세워 봤어요. 우리 태양은 생각보다 중간쯤이에요! 하지만 우리에게는 가장 소중한 별이지요.'}],
+quiz:[
+{q:'밤하늘에서 가장 밝게 보이는 별은?',a:['siriusI','시리우스'],w:[['polarisI','북극성'],['proximaI','프록시마']]},
+{q:'늘 북쪽에 있어서 길을 알려 주는 별은?',a:['polarisI','북극성'],w:[['siriusI','시리우스'],['antaresI','안타레스']]},
+{q:'가장 뜨거운 별은 무슨 색일까요?',a:['blueStar','파란 별'],w:[['yellowStar','노란 별'],['redStar','빨간 별']]},
+{q:'전갈자리 심장에서 빨갛게 빛나는 별은?',a:['antaresI','안타레스'],w:[['rigelI','리겔'],['siriusI','시리우스']]},
+{q:'태양 다음으로 우리와 가장 가까운 별은?',a:['proximaI','프록시마 센타우리'],w:[['deneb','데네브'],['antaresI','안타레스']]},
+{q:'오리온자리 발에서 파랗게 빛나는 별은?',a:['rigelI','리겔'],w:[['aldebaranI','알데바란'],['proximaI','프록시마']]},
+{q:'황소자리에서 황소의 눈처럼 빛나는 별은?',a:['aldebaranI','알데바란'],w:[['polarisI','북극성'],['rigelI','리겔']]},
+{q:'안타레스는 태양보다 약 몇 배 클까요?',a:['#700배','약 700배'],w:[['#7배','7배'],['#절반','태양의 절반']]},
+{q:'아주 빨리 도는 견우별은 어떤 모양일까요?',a:['flatStar','옆으로 납작'],w:[['boxStar','네모'],['triStar','세모']]},
+{q:'이 중에서 가장 큰 별은?',a:['uy','방패자리 UY'],w:[['yellowStar','태양'],['siriusI','시리우스']]}]}
 };
 
 const $=id=>document.getElementById(id);
