@@ -3,60 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>제우스 번개 퀴즈</title>
-<meta name="claude:search" content="어린이를 위한 그리스 신화 제우스 그림 이야기책과 그림 퀴즈입니다. 넘기면서 보는 이야기 카드 8장으로 제우스와 번개, 독수리, 올림포스 산, 형제 포세이돈과 하데스, 아테나를 배우고, 그림을 골라 답하는 10문제 퀴즈로 번개 별을 모읍니다. 파란 하늘과 금색 번개, 큰 글씨, 소리로 읽어주기 버튼이 있습니다. 유아용 신화 학습 게임, 그림 카드 퀴즈.">
+<title>꼬마 박사 퀴즈</title>
+<meta name="claude:search" content="어린이를 위한 그림 이야기책과 그림 퀴즈 모음입니다. 그리스 신화의 제우스, 솔로몬 왕의 지혜로운 재판, 태양과 행성과 데네브 같은 큰 별을 주제별 이야기 카드로 넘겨 보고, 그림을 골라 답하는 퀴즈로 번개, 왕관, 별을 모읍니다. 큰 글씨와 소리로 읽어주기 버튼, 주제마다 바뀌는 하늘색, 보라색, 밤하늘 배경. 유아용 학습 게임, 그림 카드 퀴즈.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a picture book and game for a six-year-old, bright and friendly
-   IDEA a storybook page of the sky over Mount Olympus, where Zeus's lightning is the reward
-   PICTURE big drawn cards (Zeus, eagle, mountain, trident...) on story pages and quiz answer tiles
-   COLOUR sky blue ground, white cloud cards, lightning gold accent, night sky in dark theme
+   IDEA a stack of three storybooks (sky of Olympus, a royal court, the night sky), each ending in a quiz
+   PICTURE big drawn cards on story pages and quiz answer tiles; size-compare drawings for the stars
+   COLOUR each book has its own ground: sky blue, royal purple, starry night; gold accent throughout
    TYPE Jua (rounded Korean display) for everything, large sizes
-   LAYOUT tabs on top, then one big card that fills the screen; answers 3 across, stacked on narrow phones */
-:root{color-scheme:light dark;--bg:light-dark(#2f62dc,#0c1842);--bg2:light-dark(#2453c4,#091233);--card:light-dark(#ffffff,#17265e);--ink:light-dark(#15204a,#f1f4ff);--soft:light-dark(#e8efff,#22357a);--gold:#ffc93c;--gold2:#e0a000;--ok:#1f9d55;--no:#e2493b}
+   LAYOUT book chips, then story/quiz tabs, then one big card; answers 3 across, stacked on narrow phones */
+:root{color-scheme:light dark;--card:light-dark(#ffffff,#17265e);--ink:light-dark(#15204a,#f1f4ff);--soft:light-dark(#e8efff,#22357a);--gold:#ffc93c;--gold2:#e0a000;--ok:#1f9d55;--no:#e2493b}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{word-break:keep-all;background:linear-gradient(180deg,var(--bg),var(--bg2));min-height:100svh;color:#fff;font:18px/1.5 "Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+body{--bg:light-dark(#2f62dc,#0c1842);--bg2:light-dark(#2453c4,#091233);word-break:keep-all;background:linear-gradient(180deg,var(--bg),var(--bg2));min-height:100svh;color:#fff;font:18px/1.5 "Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+body[data-th=solomon]{--bg:light-dark(#7a2f9e,#2a0f3d);--bg2:light-dark(#5a1f7d,#1a0828);--soft:light-dark(#f4ebff,#33204d);--card:light-dark(#fff,#24143a)}
+body[data-th=space]{--bg:#111a55;--bg2:#050824;--soft:light-dark(#e9ecff,#1c2560);--card:light-dark(#fff,#121a4a);background:radial-gradient(1.6px 1.6px at 30px 40px,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 140px 90px,#fff 60%,transparent),radial-gradient(1.8px 1.8px at 90px 170px,#ffe9a8 60%,transparent),radial-gradient(1.2px 1.2px at 200px 20px,#cfe0ff 60%,transparent),linear-gradient(180deg,var(--bg),var(--bg2));background-size:230px 210px,230px 210px,230px 210px,230px 210px,auto}
 button{font:inherit;cursor:pointer;color:inherit}
 button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 .wrap{max-width:900px;margin:0 auto;padding:18px max(16px,4vw) 40px}
-header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
-h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0;font-weight:400;letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
-h1 svg{width:44px;height:44px;flex:none}
-.tabs{display:flex;gap:8px;background:rgba(0,0,0,.18);padding:6px;border-radius:999px}
-.tab{border:0;background:transparent;padding:10px 20px;border-radius:999px;font-size:20px;min-height:48px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 14px;font-weight:400;display:flex;align-items:center;gap:10px}
+h1 svg{width:46px;height:46px;flex:none}
+.books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.book-b{display:flex;align-items:center;gap:8px;border:3px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);border-radius:20px;padding:6px 12px 6px 6px;font-size:21px;min-height:60px}
+.book-b svg{width:46px;height:46px;flex:none;background:#fff;border-radius:14px;padding:3px}
+.book-b[aria-pressed=true]{border-color:var(--gold);background:rgba(255,201,60,.25)}
+.tabs{display:flex;gap:8px;background:rgba(0,0,0,.2);padding:6px;border-radius:999px;margin-top:14px;width:max-content;max-width:100%}
+.tab{border:0;background:transparent;padding:10px 22px;border-radius:999px;font-size:20px;min-height:48px}
 .tab[aria-selected=true]{background:var(--gold);color:#2b1d00}
-.card{background:var(--card);color:var(--ink);border-radius:28px;margin-top:18px;padding:clamp(16px,3vw,28px);box-shadow:0 10px 0 rgba(0,0,0,.15)}
-.hidden{display:none}
-/* story */
-.book{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none}
-.book::-webkit-scrollbar{display:none}
+.card{background:var(--card);color:var(--ink);border-radius:28px;margin-top:16px;padding:clamp(16px,3vw,28px);box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.hidden{display:none !important}
+.pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none}
+.pages::-webkit-scrollbar{display:none}
 .page{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
-.art{background:var(--soft);border-radius:22px;aspect-ratio:1;display:grid;place-items:center;padding:8%}
+.art{background:var(--soft);border-radius:22px;aspect-ratio:1;display:grid;place-items:center;padding:6%;overflow:hidden}
+.art.dark{background:#0d1446}
 .art svg{width:100%;height:100%}
 .page h2{font-size:clamp(28px,4.4vw,38px);line-height:1.1;margin:0 0 10px;font-weight:400}
 .page p{font-size:clamp(20px,2.8vw,24px);margin:0 0 16px;line-height:1.5}
 .say{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;border:0;background:var(--gold);color:#2b1d00;border-radius:999px;padding:10px 20px;font-size:20px;min-height:48px}
 .say svg{width:24px;height:24px}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
-.arrow{width:60px;height:60px;border-radius:50%;border:0;background:var(--bg);color:#fff;font-size:30px;display:grid;place-items:center}
+.arrow{flex:none;width:60px;height:60px;border-radius:50%;border:0;background:var(--bg);color:#fff;font-size:30px;display:grid;place-items:center}
 .arrow:disabled{opacity:.3;cursor:default}
 .dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .dot{width:14px;height:14px;border-radius:50%;background:var(--soft);border:0;padding:0}
 .dot.on{background:var(--gold2)}
 .go{display:block;margin:20px auto 0;border:0;background:var(--gold);color:#2b1d00;border-radius:20px;padding:14px 28px;font-size:24px;min-height:56px}
-/* quiz */
 .stars{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-top:16px}
 .stars svg{width:30px;height:30px}
 .qtop{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .qnum{font-size:18px;color:var(--gold2)}
 .q{font-size:clamp(26px,4.4vw,36px);line-height:1.2;margin:4px 0 18px;font-weight:400;text-wrap:balance}
 .opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.opt{border:4px solid transparent;background:var(--soft);border-radius:22px;padding:12px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(18px,2.6vw,22px);transition:transform .15s}
+.opt{border:4px solid transparent;background:var(--soft);border-radius:22px;padding:12px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:clamp(18px,2.6vw,22px);transition:transform .15s;text-align:center;line-height:1.25}
 .opt svg{width:100%;max-width:150px;aspect-ratio:1}
 .opt:hover:not(:disabled){transform:translateY(-4px)}
 .opt:disabled{cursor:default}
@@ -64,39 +68,40 @@ h1 svg{width:44px;height:44px;flex:none}
 .opt.wrong{border-color:var(--no);opacity:.75}
 .fb{min-height:64px;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .fb p{margin:0;font-size:clamp(20px,3vw,26px)}
-.fb .yes{color:var(--ok)}.fb .nope{color:var(--no)}
+.fb .yes{color:var(--ok)}
+.fb .nope{color:var(--no)}
 .next{border:0;background:var(--bg);color:#fff;border-radius:18px;padding:12px 26px;font-size:22px;min-height:56px}
 .end{text-align:center}
-.end svg.big{width:min(260px,70%);height:auto}
+.end svg.big{width:min(240px,64%);height:auto}
 .end h2{font-size:clamp(32px,6vw,48px);margin:6px 0;font-weight:400}
 .end p{font-size:22px;margin:0 0 6px}
 .qcard{position:relative;overflow:hidden}
 .spark{position:absolute;width:40px;height:40px;pointer-events:none;animation:fly .9s ease-out forwards}
 @keyframes fly{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(30deg);opacity:0}}
-@media (prefers-reduced-motion:reduce){.spark{display:none}.opt{transition:none}.book{scroll-behavior:auto}}
-.note{font-size:14px;opacity:.8;text-align:center;margin-top:18px}
+@media (prefers-reduced-motion:reduce){.spark{display:none}.opt{transition:none}}
+.note{font-size:14px;opacity:.85;text-align:center;margin-top:18px}
 @media(max-width:600px){
 .page{grid-template-columns:minmax(0,1fr);gap:14px}
-.art{aspect-ratio:4/3;padding:5%}
+.art{aspect-ratio:4/3;padding:4%}
 .opts{grid-template-columns:minmax(0,1fr)}
-.opt{flex-direction:row;justify-content:flex-start;gap:16px;padding:8px 14px}
+.opt{flex-direction:row;justify-content:flex-start;gap:16px;padding:8px 14px;text-align:start}
 .opt svg{width:76px;flex:none}
-.tab{padding:8px 14px;font-size:18px}
+.book-b{flex-direction:column;padding:6px;gap:2px;font-size:17px}
+.tab{padding:8px 16px;font-size:18px}
 }
 </style>
 </head>
-<body>
+<body data-th="zeus">
 <div class="wrap">
-<header>
-  <h1><svg viewBox="0 0 100 100" aria-hidden="true"><polygon points="58,6 22,56 46,56 36,94 80,38 54,38 66,6" fill="#ffc93c" stroke="#b7791f" stroke-width="4" stroke-linejoin="round"/></svg>제우스 번개 퀴즈</h1>
-  <div class="tabs" role="tablist">
-    <button class="tab" id="tab-story" role="tab" aria-selected="true">이야기 보기</button>
-    <button class="tab" id="tab-quiz" role="tab" aria-selected="false">퀴즈 하기</button>
-  </div>
-</header>
+<h1 id="ttl"><span id="ttlIco"></span><span id="ttlTxt">제우스 번개 퀴즈</span></h1>
+<div class="books" id="books" aria-label="이야기책 고르기"></div>
+<div class="tabs" role="tablist">
+  <button class="tab" id="tab-story" role="tab" aria-selected="true">이야기 보기</button>
+  <button class="tab" id="tab-quiz" role="tab" aria-selected="false">퀴즈 하기</button>
+</div>
 
-<section id="story" class="card" aria-label="제우스 이야기">
-  <div class="book" id="book"></div>
+<section id="storyCard" class="card" aria-label="이야기">
+  <div class="pages" id="pages"></div>
   <div class="nav">
     <button class="arrow" id="prev" aria-label="앞 장">&#8249;</button>
     <div class="dots" id="dots"></div>
@@ -105,76 +110,102 @@ h1 svg{width:44px;height:44px;flex:none}
   <button class="go hidden" id="toQuiz">이제 퀴즈 풀어 볼까?</button>
 </section>
 
-<section id="quiz" class="card qcard hidden" aria-label="퀴즈"></section>
+<section id="quizCard" class="card qcard hidden" aria-label="퀴즈"></section>
 
-<p class="note">소리 버튼을 누르면 기기에 있는 한국어 목소리로 읽어 줘요. 그리스 신화를 아이 눈높이에 맞게 순하게 바꿔 썼어요.</p>
+<p class="note">소리 버튼을 누르면 기기에 있는 한국어 목소리로 읽어 줘요. 신화와 성경 이야기는 아이 눈높이에 맞게 순하게 고쳐 썼고, 별 크기는 과학자들이 잰 대략의 값이에요.</p>
 </div>
 
 <script>
 {
 let uid=0;
+const BOLT='<polygon points="58,6 22,56 46,56 36,94 80,38 54,38 66,6" fill="#ffc93c" stroke="#b7791f" stroke-width="3" stroke-linejoin="round"/>';
+const star5=(x,y,r,c,st)=>{let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;p.push((x+Math.cos(a)*rr).toFixed(1)+','+(y+Math.sin(a)*rr).toFixed(1))}return `<polygon points="${p.join(' ')}" fill="${c}"${st?` stroke="${st}" stroke-width="2" stroke-linejoin="round"`:''}/>`};
+const spark=(x,y,r)=>`<path d="M${x},${y-r} Q${x},${y} ${x+r},${y} Q${x},${y} ${x},${y+r} Q${x},${y} ${x-r},${y} Q${x},${y} ${x},${y-r}Z" fill="#ffc93c"/>`;
+const crownP='<path d="M34,28 L36,13 L43,21 L50,9 L57,21 L64,13 L66,28Z" fill="#ffc93c" stroke="#b7791f" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="22" r="2.6" fill="#e2493b"/>';
+function person(o){o=Object.assign({skin:'#f2c79b',hair:'#3b2414',robe:'#3d6fe0',ex:'smile'},o);let s='';
+ if(o.veil)s+=`<path d="M24,52 C22,16 78,16 76,52 L84,90 L66,74 C68,46 32,46 34,74 L16,90Z" fill="${o.veil}"/>`;
+ if(o.long)s+=`<path d="M30,40 C26,62 30,74 38,78 L40,48Z M70,40 C74,62 70,74 62,78 L60,48Z" fill="${o.hair}"/>`;
+ s+=`<path d="M14,100 C16,78 32,70 50,70 C68,70 84,78 86,100Z" fill="${o.robe}"/><path d="M42,70 L50,82 L58,70Z" fill="${o.skin}"/>`;
+ s+=`<circle cx="50" cy="45" r="20" fill="${o.skin}"/>`;
+ if(!o.veil)s+=`<path d="M30,46 C27,20 73,20 70,46 C66,33 34,33 30,46Z" fill="${o.hair}"/>`;
+ if(o.beard)s+=`<path d="M32,48 C34,74 66,74 68,48 C62,58 38,58 32,48Z" fill="${o.beard}"/>`;
+ if(o.ex==='sleep')s+=`<path d="M38,46 q4,4 8,0 M54,46 q4,4 8,0" stroke="#15204a" stroke-width="2.5" fill="none" stroke-linecap="round"/><text x="74" y="26" font-size="14" fill="#7a8fbf" font-family="Jua,sans-serif">z</text><text x="82" y="14" font-size="10" fill="#7a8fbf" font-family="Jua,sans-serif">z</text>`;
+ else s+=`<circle cx="42" cy="45" r="2.8" fill="#15204a"/><circle cx="58" cy="45" r="2.8" fill="#15204a"/>`;
+ if(o.ex==='angry')s+=`<path d="M36,37 L46,41 M64,37 L54,41" stroke="#15204a" stroke-width="3" stroke-linecap="round"/><path d="M43,60 Q50,54 57,60" stroke="#a24a3a" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ else if(o.ex==='sad')s+=`<path d="M37,39 L46,37 M63,39 L54,37" stroke="#15204a" stroke-width="2.5" stroke-linecap="round"/><path d="M44,60 Q50,56 56,60" stroke="#a24a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M60,50 q2,4 0,6 q-2,-2 0,-6Z" fill="#5aa0ff"/>`;
+ else if(o.ex!=='sleep')s+=`<path d="M43,${o.beard?55:56} Q50,${o.beard?60:62} 57,${o.beard?55:56}" stroke="#a24a3a" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+ if(o.crown)s+=crownP;
+ return o.t?`<g transform="${o.t}">${s}</g>`:s}
+const baby=(t)=>`<g transform="${t||''}"><ellipse cx="50" cy="66" rx="22" ry="16" fill="#cfe3ff" stroke="#9fb3d9" stroke-width="2"/><path d="M30,62 Q50,72 70,62" stroke="#9fb3d9" stroke-width="2" fill="none"/><circle cx="50" cy="44" r="15" fill="#f7d3b0"/><path d="M44,44 q2,2 4,0 M52,44 q2,2 4,0" stroke="#15204a" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M46,50 q4,3 8,0" stroke="#a24a3a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="41" cy="49" r="2.5" fill="#f4a3a3"/><circle cx="59" cy="49" r="2.5" fill="#f4a3a3"/><path d="M48,30 q2,-5 5,-2" stroke="#8a5a2e" stroke-width="2" fill="none"/></g>`;
+const heartP=(t,c)=>`<path transform="${t||''}" d="M50,86 C20,64 8,46 16,30 C24,14 44,16 50,30 C56,16 76,14 84,30 C92,46 80,64 50,86Z" fill="${c||'#ef4f6a'}"/>`;
+function orb(x,y,r,c1,c2,extra){const g='g'+(uid++),k='k'+(uid++);return `<defs><radialGradient id="${g}" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient><clipPath id="${k}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath></defs><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${g})"/>${extra?`<g clip-path="url(#${k})">${extra}</g>`:''}`}
+const T=(x,y,s,txt,c,anchor)=>`<text x="${x}" y="${y}" font-size="${s}" fill="${c||'#15204a'}" text-anchor="${anchor||'middle'}" font-family="Jua,sans-serif" paint-order="stroke" stroke="${c==='#fff'||c==='#ffe27a'?'#0d1446':'#fff'}" stroke-width="2.5">${txt}</text>`;
+
 const P={
-bolt:()=>`<polygon points="58,6 22,56 46,56 36,94 80,38 54,38 66,6" fill="#ffc93c" stroke="#b7791f" stroke-width="3" stroke-linejoin="round"/><polygon points="58,6 22,56 34,56 62,10" fill="#fff3c4" opacity=".7"/>`,
-zeus:()=>`<path d="M14,98 C16,76 30,68 50,68 C70,68 84,76 86,98Z" fill="#f4f6ff" stroke="#b9c3e6" stroke-width="2"/>
-<path d="M18,98 C22,82 30,76 38,74 L30,98Z" fill="#3d6fe0"/>
-<circle cx="50" cy="42" r="21" fill="#f2c79b"/>
-<g fill="#fff" stroke="#c9d2ee" stroke-width="1.5"><circle cx="31" cy="36" r="8"/><circle cx="69" cy="36" r="8"/><circle cx="32" cy="50" r="8"/><circle cx="68" cy="50" r="8"/><circle cx="36" cy="62" r="9"/><circle cx="64" cy="62" r="9"/><circle cx="50" cy="68" r="11"/><circle cx="43" cy="60" r="8"/><circle cx="57" cy="60" r="8"/></g>
-<path d="M41,54 Q50,49 59,54 Q50,58 41,54Z" fill="#fff" stroke="#c9d2ee" stroke-width="1.5"/>
-<path d="M44,59 Q50,63 56,59" fill="none" stroke="#a24a3a" stroke-width="2.5" stroke-linecap="round"/>
-<circle cx="42" cy="42" r="2.8" fill="#15204a"/><circle cx="58" cy="42" r="2.8" fill="#15204a"/>
-<path d="M36,36 L46,34 M54,34 L64,36" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
-<path d="M30,26 L34,10 L42,20 L50,6 L58,20 L66,10 L70,26Z" fill="#ffc93c" stroke="#b7791f" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="50" cy="20" r="3" fill="#e2493b"/>
-<g transform="translate(70,50) scale(.36)"><polygon points="58,6 22,56 46,56 36,94 80,38 54,38 66,6" fill="#ffc93c" stroke="#b7791f" stroke-width="5" stroke-linejoin="round"/></g>`,
-mountain:()=>`<path d="M2,96 L36,34 L48,50 L62,22 L98,96Z" fill="#7a8fbf"/><path d="M62,22 L98,96 L70,96 L58,40Z" fill="#5d72a6"/><path d="M36,34 L43,47 L36,45 L30,46Z M62,22 L69,36 L62,34 L55,37Z" fill="#fff"/>
-<g fill="#fff"><ellipse cx="24" cy="70" rx="20" ry="8"/><ellipse cx="44" cy="74" rx="18" ry="8"/><ellipse cx="76" cy="68" rx="20" ry="8"/></g>
-<g transform="translate(51,4)" fill="#ffc93c" stroke="#b7791f" stroke-width="1.5"><polygon points="0,9 11,2 22,9"/><rect x="2" y="9" width="18" height="2.5"/><rect x="3" y="12" width="2.5" height="8"/><rect x="9.8" y="12" width="2.5" height="8"/><rect x="16.5" y="12" width="2.5" height="8"/><rect x="1" y="20" width="20" height="3"/></g>`,
-cloud:()=>`<g fill="#fff" stroke="#9fb3d9" stroke-width="2"><circle cx="32" cy="44" r="16"/><circle cx="54" cy="34" r="20"/><circle cx="74" cy="46" r="14"/><rect x="18" y="42" width="66" height="18" rx="9"/></g><rect x="20" y="44" width="62" height="14" fill="#fff"/>
-<g transform="translate(34,52) scale(.42)"><polygon points="58,6 22,56 46,56 36,94 80,38 54,38 66,6" fill="#ffc93c" stroke="#b7791f" stroke-width="5" stroke-linejoin="round"/></g>
-<g stroke="#5aa0ff" stroke-width="3" stroke-linecap="round"><path d="M26,68 l-3,9"/><path d="M70,68 l-3,9"/><path d="M80,66 l-3,9"/></g>`,
-eagle:()=>`<path d="M48,46 C34,22 14,22 2,34 C12,36 16,40 18,44 C10,44 6,48 4,52 C20,50 32,54 44,60Z" fill="#6b3f1d"/>
-<path d="M52,46 C66,22 86,22 98,34 C88,36 84,40 82,44 C90,44 94,48 96,52 C80,50 68,54 56,60Z" fill="#6b3f1d"/>
-<path d="M14,40 C24,34 34,36 42,46" fill="none" stroke="#8d5a2e" stroke-width="3"/><path d="M86,40 C76,34 66,36 58,46" fill="none" stroke="#8d5a2e" stroke-width="3"/>
-<ellipse cx="50" cy="62" rx="12" ry="20" fill="#7b4a22"/><path d="M42,80 L50,94 L58,80Z" fill="#fff"/>
-<circle cx="50" cy="38" r="11" fill="#fff"/><path d="M57,36 L68,40 L58,45Z" fill="#ffc93c" stroke="#b7791f" stroke-width="1.5"/><circle cx="53" cy="35" r="2.2" fill="#15204a"/>
-<path d="M44,82 l-3,8 M56,82 l3,8" stroke="#ffc93c" stroke-width="3" stroke-linecap="round"/>`,
-owl:()=>`<path d="M28,30 L32,14 L42,26Z M72,30 L68,14 L58,26Z" fill="#8a7458"/><ellipse cx="50" cy="58" rx="28" ry="34" fill="#8a7458"/><ellipse cx="50" cy="68" rx="17" ry="20" fill="#d9c8a6"/>
-<g fill="#b9a27f"><path d="M42,62 q3,4 6,0"/><path d="M52,62 q3,4 6,0"/><path d="M46,72 q3,4 6,0"/></g>
-<circle cx="38" cy="42" r="12" fill="#fff"/><circle cx="62" cy="42" r="12" fill="#fff"/><circle cx="38" cy="43" r="6" fill="#15204a"/><circle cx="62" cy="43" r="6" fill="#15204a"/><circle cx="40" cy="41" r="2" fill="#fff"/><circle cx="64" cy="41" r="2" fill="#fff"/>
-<path d="M46,50 L54,50 L50,58Z" fill="#f2992e"/><path d="M38,92 l4,-5 l4,5 M54,92 l4,-5 l4,5" stroke="#f2992e" stroke-width="3" fill="none" stroke-linecap="round"/>`,
-peacock:()=>{let s='';for(let i=0;i<9;i++){const a=(-160+i*17.5)*Math.PI/180,x=50+Math.cos(a)*40,y=62+Math.sin(a)*40;s+=`<line x1="50" y1="62" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#1d8a6b" stroke-width="3"/><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="8" ry="10" fill="#21a07a"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="#1d4fd6"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2" fill="#ffc93c"/>`}
-return s+`<ellipse cx="50" cy="72" rx="12" ry="18" fill="#1f5fd8"/><path d="M50,56 C46,46 46,38 50,34" stroke="#1f5fd8" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="51" cy="32" r="7" fill="#1f5fd8"/><path d="M57,32 L63,34 L57,36Z" fill="#f2992e"/><circle cx="53" cy="31" r="1.8" fill="#fff"/><g stroke="#1f5fd8" stroke-width="1.5"><line x1="50" y1="25" x2="46" y2="17"/><line x1="51" y1="25" x2="51" y2="16"/><line x1="52" y1="25" x2="56" y2="17"/></g><g fill="#ffc93c"><circle cx="46" cy="17" r="2"/><circle cx="51" cy="16" r="2"/><circle cx="56" cy="17" r="2"/></g><path d="M45,90 l-2,6 M55,90 l2,6" stroke="#8a6a3a" stroke-width="3" stroke-linecap="round"/>`},
-trident:()=>`<path d="M2,82 q12,-10 24,0 t24,0 t24,0 t24,0 V100 H2Z" fill="#3aa0d8"/><path d="M2,90 q12,-10 24,0 t24,0 t24,0 t24,0 V100 H2Z" fill="#1d79b5"/>
-<rect x="46" y="30" width="8" height="58" rx="3" fill="#1b8fa6"/><path d="M26,10 L26,30 Q26,40 50,40 Q74,40 74,30 L74,10" fill="none" stroke="#1b8fa6" stroke-width="7" stroke-linecap="round"/><rect x="46" y="6" width="8" height="34" fill="#1b8fa6"/>
-<g fill="#1b8fa6"><polygon points="20,12 26,0 32,12"/><polygon points="44,8 50,-4 56,8"/><polygon points="68,12 74,0 80,12"/></g><rect x="42" y="38" width="16" height="6" rx="2" fill="#ffc93c"/>`,
-helmet:()=>`<path d="M50,8 C40,4 34,14 40,22 C30,18 28,8 22,10 C28,16 32,24 44,26Z" fill="#7a3fb5"/><path d="M50,8 C60,4 66,14 60,22 C70,18 72,8 78,10 C72,16 68,24 56,26Z" fill="#7a3fb5"/>
-<path d="M18,62 C18,36 32,24 50,24 C68,24 82,36 82,62 L82,90 L64,90 L62,64 L56,58 L56,86 L44,86 L44,58 L38,64 L36,90 L18,90Z" fill="#3a3f55"/>
-<path d="M24,58 C24,40 34,30 50,30" fill="none" stroke="#6a7090" stroke-width="4" stroke-linecap="round"/><path d="M44,40 L56,40 L56,58 L44,58Z" fill="#3a3f55"/><rect x="44" y="40" width="12" height="4" fill="#ffc93c"/>`,
-planet:()=>{const id='pl'+(uid++);return `<defs><clipPath id="${id}"><circle cx="50" cy="50" r="40"/></clipPath></defs><circle cx="50" cy="50" r="40" fill="#e9c79a"/><g clip-path="url(#${id})"><rect x="0" y="18" width="100" height="9" fill="#c98a52"/><rect x="0" y="34" width="100" height="6" fill="#f3dcbc"/><rect x="0" y="46" width="100" height="10" fill="#b9733f"/><rect x="0" y="62" width="100" height="6" fill="#d9a46d"/><rect x="0" y="74" width="100" height="9" fill="#c98a52"/><ellipse cx="64" cy="58" rx="9" ry="5" fill="#d2523a"/><circle cx="36" cy="40" r="40" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="10"/></g><g fill="#fff"><circle cx="8" cy="12" r="2"/><circle cx="92" cy="20" r="1.6"/><circle cx="88" cy="90" r="2"/><circle cx="12" cy="86" r="1.4"/></g>`},
+bolt:()=>BOLT+'<polygon points="58,6 22,56 34,56 62,10" fill="#fff3c4" opacity=".7"/>',
+zeus:()=>`<path d="M14,98 C16,76 30,68 50,68 C70,68 84,76 86,98Z" fill="#f4f6ff" stroke="#b9c3e6" stroke-width="2"/><path d="M18,98 C22,82 30,76 38,74 L30,98Z" fill="#3d6fe0"/><circle cx="50" cy="42" r="21" fill="#f2c79b"/><g fill="#fff" stroke="#c9d2ee" stroke-width="1.5"><circle cx="31" cy="36" r="8"/><circle cx="69" cy="36" r="8"/><circle cx="32" cy="50" r="8"/><circle cx="68" cy="50" r="8"/><circle cx="36" cy="62" r="9"/><circle cx="64" cy="62" r="9"/><circle cx="50" cy="68" r="11"/><circle cx="43" cy="60" r="8"/><circle cx="57" cy="60" r="8"/></g><path d="M41,54 Q50,49 59,54 Q50,58 41,54Z" fill="#fff" stroke="#c9d2ee" stroke-width="1.5"/><path d="M44,59 Q50,63 56,59" fill="none" stroke="#a24a3a" stroke-width="2.5" stroke-linecap="round"/><circle cx="42" cy="42" r="2.8" fill="#15204a"/><circle cx="58" cy="42" r="2.8" fill="#15204a"/><path d="M36,36 L46,34 M54,34 L64,36" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M30,26 L34,10 L42,20 L50,6 L58,20 L66,10 L70,26Z" fill="#ffc93c" stroke="#b7791f" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="20" r="3" fill="#e2493b"/><g transform="translate(70,50) scale(.36)">${BOLT}</g>`,
+mountain:()=>`<path d="M2,96 L36,34 L48,50 L62,22 L98,96Z" fill="#7a8fbf"/><path d="M62,22 L98,96 L70,96 L58,40Z" fill="#5d72a6"/><path d="M36,34 L43,47 L36,45 L30,46Z M62,22 L69,36 L62,34 L55,37Z" fill="#fff"/><g fill="#fff"><ellipse cx="24" cy="70" rx="20" ry="8"/><ellipse cx="44" cy="74" rx="18" ry="8"/><ellipse cx="76" cy="68" rx="20" ry="8"/></g><g transform="translate(51,4)" fill="#ffc93c" stroke="#b7791f" stroke-width="1.5"><polygon points="0,9 11,2 22,9"/><rect x="2" y="9" width="18" height="2.5"/><rect x="3" y="12" width="2.5" height="8"/><rect x="9.8" y="12" width="2.5" height="8"/><rect x="16.5" y="12" width="2.5" height="8"/><rect x="1" y="20" width="20" height="3"/></g>`,
+cloud:()=>`<g fill="#fff" stroke="#9fb3d9" stroke-width="2"><circle cx="32" cy="44" r="16"/><circle cx="54" cy="34" r="20"/><circle cx="74" cy="46" r="14"/><rect x="18" y="42" width="66" height="18" rx="9"/></g><rect x="20" y="44" width="62" height="14" fill="#fff"/><g transform="translate(34,52) scale(.42)">${BOLT}</g><g stroke="#5aa0ff" stroke-width="3" stroke-linecap="round"><path d="M26,68 l-3,9"/><path d="M70,68 l-3,9"/><path d="M80,66 l-3,9"/></g>`,
+eagle:()=>`<path d="M48,46 C34,22 14,22 2,34 C12,36 16,40 18,44 C10,44 6,48 4,52 C20,50 32,54 44,60Z" fill="#6b3f1d"/><path d="M52,46 C66,22 86,22 98,34 C88,36 84,40 82,44 C90,44 94,48 96,52 C80,50 68,54 56,60Z" fill="#6b3f1d"/><ellipse cx="50" cy="62" rx="12" ry="20" fill="#7b4a22"/><path d="M42,80 L50,94 L58,80Z" fill="#fff"/><circle cx="50" cy="38" r="11" fill="#fff"/><path d="M57,36 L68,40 L58,45Z" fill="#ffc93c" stroke="#b7791f" stroke-width="1.5"/><circle cx="53" cy="35" r="2.2" fill="#15204a"/>`,
+owl:()=>`<path d="M28,30 L32,14 L42,26Z M72,30 L68,14 L58,26Z" fill="#8a7458"/><ellipse cx="50" cy="58" rx="28" ry="34" fill="#8a7458"/><ellipse cx="50" cy="68" rx="17" ry="20" fill="#d9c8a6"/><circle cx="38" cy="42" r="12" fill="#fff"/><circle cx="62" cy="42" r="12" fill="#fff"/><circle cx="38" cy="43" r="6" fill="#15204a"/><circle cx="62" cy="43" r="6" fill="#15204a"/><circle cx="40" cy="41" r="2" fill="#fff"/><circle cx="64" cy="41" r="2" fill="#fff"/><path d="M46,50 L54,50 L50,58Z" fill="#f2992e"/>`,
+peacock:()=>{let s='';for(let i=0;i<9;i++){const a=(-160+i*17.5)*Math.PI/180,x=(50+Math.cos(a)*40).toFixed(1),y=(62+Math.sin(a)*40).toFixed(1);s+=`<line x1="50" y1="62" x2="${x}" y2="${y}" stroke="#1d8a6b" stroke-width="3"/><ellipse cx="${x}" cy="${y}" rx="8" ry="10" fill="#21a07a"/><circle cx="${x}" cy="${y}" r="4.5" fill="#1d4fd6"/><circle cx="${x}" cy="${y}" r="2" fill="#ffc93c"/>`}return s+`<ellipse cx="50" cy="72" rx="12" ry="18" fill="#1f5fd8"/><path d="M50,56 C46,46 46,38 50,34" stroke="#1f5fd8" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="51" cy="32" r="7" fill="#1f5fd8"/><path d="M57,32 L63,34 L57,36Z" fill="#f2992e"/><circle cx="53" cy="31" r="1.8" fill="#fff"/>`},
+trident:()=>`<path d="M2,82 q12,-10 24,0 t24,0 t24,0 t24,0 V100 H2Z" fill="#3aa0d8"/><rect x="46" y="30" width="8" height="58" rx="3" fill="#1b8fa6"/><path d="M26,10 L26,30 Q26,40 50,40 Q74,40 74,30 L74,10" fill="none" stroke="#1b8fa6" stroke-width="7" stroke-linecap="round"/><rect x="46" y="6" width="8" height="34" fill="#1b8fa6"/><g fill="#1b8fa6"><polygon points="20,12 26,0 32,12"/><polygon points="44,8 50,-4 56,8"/><polygon points="68,12 74,0 80,12"/></g><rect x="42" y="38" width="16" height="6" rx="2" fill="#ffc93c"/>`,
+helmet:()=>`<path d="M50,8 C40,4 34,14 40,22 C30,18 28,8 22,10 C28,16 32,24 44,26Z M50,8 C60,4 66,14 60,22 C70,18 72,8 78,10 C72,16 68,24 56,26Z" fill="#7a3fb5"/><path d="M18,62 C18,36 32,24 50,24 C68,24 82,36 82,62 L82,90 L64,90 L62,64 L56,58 L56,86 L44,86 L44,58 L38,64 L36,90 L18,90Z" fill="#3a3f55"/><rect x="44" y="40" width="12" height="4" fill="#ffc93c"/>`,
+jupiter:()=>orb(50,50,40,'#f3dcbc','#c98a52','<rect x="0" y="18" width="100" height="9" fill="#c98a52" opacity=".8"/><rect x="0" y="34" width="100" height="6" fill="#fff3e0" opacity=".7"/><rect x="0" y="46" width="100" height="10" fill="#b9733f" opacity=".8"/><rect x="0" y="62" width="100" height="6" fill="#d9a46d"/><rect x="0" y="74" width="100" height="9" fill="#c98a52"/><ellipse cx="64" cy="58" rx="9" ry="5" fill="#d2523a"/>'),
 sun:()=>{let s='';for(let i=0;i<12;i++){const a=i*30*Math.PI/180;s+=`<line x1="${(50+Math.cos(a)*30).toFixed(1)}" y1="${(50+Math.sin(a)*30).toFixed(1)}" x2="${(50+Math.cos(a)*44).toFixed(1)}" y2="${(50+Math.sin(a)*44).toFixed(1)}" stroke="#f2a20c" stroke-width="6" stroke-linecap="round"/>`}return s+`<circle cx="50" cy="50" r="25" fill="#ffc93c"/><circle cx="42" cy="46" r="3" fill="#8a5a00"/><circle cx="58" cy="46" r="3" fill="#8a5a00"/><path d="M41,57 Q50,64 59,57" fill="none" stroke="#8a5a00" stroke-width="3" stroke-linecap="round"/>`},
-moon:()=>`<path d="M62,10 A40,40 0 1 0 90,64 A32,32 0 1 1 62,10Z" fill="#f6e7a8" stroke="#d4b955" stroke-width="2"/><g fill="#fff"><circle cx="80" cy="22" r="3"/><circle cx="88" cy="40" r="2"/><circle cx="70" cy="86" r="2"/></g><circle cx="38" cy="54" r="5" fill="#e9d48a"/><circle cx="30" cy="36" r="3" fill="#e9d48a"/>`,
-bow:()=>`<path d="M30,8 C70,22 70,78 30,92" fill="none" stroke="#9a6a2e" stroke-width="7" stroke-linecap="round"/><line x1="30" y1="8" x2="30" y2="92" stroke="#cfd6ee" stroke-width="2"/><line x1="14" y1="50" x2="86" y2="50" stroke="#6b4a1f" stroke-width="4"/><polygon points="86,42 98,50 86,58" fill="#c0c8dd"/><path d="M14,50 l-8,-7 M14,50 l-8,7 M20,50 l-8,-7 M20,50 l-8,7" stroke="#e2493b" stroke-width="3"/><path d="M76,14 A12,12 0 1 0 90,30 A9,9 0 1 1 76,14Z" fill="#f6e7a8"/>`,
-wave:()=>`<rect x="0" y="0" width="100" height="100" rx="18" fill="#bfe6ff"/><path d="M0,46 q12,-14 25,0 t25,0 t25,0 t25,0 V100 H0Z" fill="#3aa0d8"/><path d="M0,62 q12,-14 25,0 t25,0 t25,0 t25,0 V100 H0Z" fill="#1d79b5"/><path d="M0,80 q12,-14 25,0 t25,0 t25,0 t25,0 V100 H0Z" fill="#15598c"/><g transform="translate(60,64)"><ellipse cx="0" cy="0" rx="10" ry="6" fill="#f2992e"/><polygon points="9,0 18,-6 18,6" fill="#f2992e"/><circle cx="-5" cy="-1" r="1.6" fill="#15204a"/></g>`,
-lyre:()=>`<path d="M28,14 C10,30 18,62 36,72 L64,72 C82,62 90,30 72,14" fill="none" stroke="#e0a000" stroke-width="8" stroke-linecap="round"/><rect x="24" y="22" width="52" height="7" rx="3" fill="#b7791f"/><rect x="32" y="70" width="36" height="16" rx="5" fill="#e0a000"/><g stroke="#8a5a00" stroke-width="1.8"><line x1="40" y1="29" x2="40" y2="72"/><line x1="47" y1="29" x2="47" y2="72"/><line x1="53" y1="29" x2="53" y2="72"/><line x1="60" y1="29" x2="60" y2="72"/></g><g fill="#3d6fe0"><circle cx="86" cy="20" r="4"/><rect x="89" y="4" width="2.5" height="16"/></g>`,
-cyclops:()=>`<path d="M12,98 C14,76 30,70 50,70 C70,70 86,76 88,98Z" fill="#8a5a2e"/><circle cx="50" cy="44" r="30" fill="#9ccf8a"/><path d="M22,30 Q50,6 78,30 Q50,20 22,30Z" fill="#5d3a1a"/>
-<circle cx="50" cy="40" r="13" fill="#fff"/><circle cx="50" cy="41" r="7" fill="#3d6fe0"/><circle cx="50" cy="41" r="3.5" fill="#15204a"/><circle cx="53" cy="38" r="2" fill="#fff"/><path d="M36,26 Q50,22 64,26" stroke="#5d3a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
-<path d="M38,60 Q50,70 62,60" fill="#fff" stroke="#2f5b23" stroke-width="2.5"/><g transform="translate(70,58) rotate(-20)"><rect x="0" y="0" width="6" height="34" rx="2" fill="#8a5a2e"/><rect x="-8" y="-8" width="22" height="12" rx="3" fill="#6a7090"/></g>`
+moon:()=>`<path d="M62,10 A40,40 0 1 0 90,64 A32,32 0 1 1 62,10Z" fill="#f6e7a8" stroke="#d4b955" stroke-width="2"/><circle cx="38" cy="54" r="5" fill="#e9d48a"/><circle cx="30" cy="36" r="3" fill="#e9d48a"/>`,
+bow:()=>`<path d="M30,8 C70,22 70,78 30,92" fill="none" stroke="#9a6a2e" stroke-width="7" stroke-linecap="round"/><line x1="30" y1="8" x2="30" y2="92" stroke="#9aa6c9" stroke-width="2"/><line x1="14" y1="50" x2="86" y2="50" stroke="#6b4a1f" stroke-width="4"/><polygon points="86,42 98,50 86,58" fill="#9aa6c9"/>`,
+wave:()=>`<rect x="0" y="0" width="100" height="100" rx="18" fill="#bfe6ff"/><path d="M0,46 q12,-14 25,0 t25,0 t25,0 t25,0 V100 H0Z" fill="#3aa0d8"/><path d="M0,62 q12,-14 25,0 t25,0 t25,0 t25,0 V100 H0Z" fill="#1d79b5"/><path d="M0,80 q12,-14 25,0 t25,0 t25,0 t25,0 V100 H0Z" fill="#15598c"/>`,
+lyre:()=>`<path d="M28,14 C10,30 18,62 36,72 L64,72 C82,62 90,30 72,14" fill="none" stroke="#e0a000" stroke-width="8" stroke-linecap="round"/><rect x="24" y="22" width="52" height="7" rx="3" fill="#b7791f"/><rect x="32" y="70" width="36" height="16" rx="5" fill="#e0a000"/><g stroke="#8a5a00" stroke-width="1.8"><line x1="40" y1="29" x2="40" y2="72"/><line x1="47" y1="29" x2="47" y2="72"/><line x1="53" y1="29" x2="53" y2="72"/><line x1="60" y1="29" x2="60" y2="72"/></g>`,
+cyclops:()=>`<path d="M12,98 C14,76 30,70 50,70 C70,70 86,76 88,98Z" fill="#8a5a2e"/><circle cx="50" cy="44" r="30" fill="#9ccf8a"/><path d="M22,30 Q50,6 78,30 Q50,20 22,30Z" fill="#5d3a1a"/><circle cx="50" cy="40" r="13" fill="#fff"/><circle cx="50" cy="41" r="7" fill="#3d6fe0"/><circle cx="50" cy="41" r="3.5" fill="#15204a"/><circle cx="53" cy="38" r="2" fill="#fff"/><path d="M38,60 Q50,70 62,60" fill="#fff" stroke="#2f5b23" stroke-width="2.5"/><g transform="translate(70,58) rotate(-20)"><rect x="0" y="0" width="6" height="34" rx="2" fill="#8a5a2e"/><rect x="-8" y="-8" width="22" height="12" rx="3" fill="#6a7090"/></g>`,
+solomon:()=>person({skin:'#e8b58a',hair:'#3b2414',beard:'#3b2414',crown:1,robe:'#7a3fb5'})+'<path d="M14,100 C16,86 24,78 34,74 L40,100Z" fill="#ffc93c" opacity=".9"/>',
+david:()=>person({skin:'#e8b58a',hair:'#c9c9d6',beard:'#e4e4ee',crown:1,robe:'#2f62dc',t:'translate(-12,6) scale(.9)'})+'<g transform="translate(52,40) scale(.5)"><path d="M28,14 C10,30 18,62 36,72 L64,72 C82,62 90,30 72,14" fill="none" stroke="#e0a000" stroke-width="9" stroke-linecap="round"/><rect x="24" y="22" width="52" height="8" rx="3" fill="#b7791f"/><g stroke="#8a5a00" stroke-width="2.5"><line x1="40" y1="30" x2="40" y2="72"/><line x1="50" y1="30" x2="50" y2="72"/><line x1="60" y1="30" x2="60" y2="72"/></g></g>',
+dream:()=>`<rect width="100" height="100" fill="#1c2560"/>${star5(14,14,4,'#ffe9a8')}${star5(30,26,2.5,'#fff')}${star5(86,44,3,'#fff')}<path d="M80,6 A16,16 0 1 0 94,30 A12,12 0 1 1 80,6Z" fill="#f6e7a8"/>`+person({skin:'#e8b58a',hair:'#3b2414',beard:'#3b2414',crown:1,robe:'#7a3fb5',ex:'sleep',t:'translate(6,24) scale(.76)'})+`<g transform="translate(58,6) scale(.26)">${heartP('','#ff8fa3')}</g>${spark(56,8,4)}`,
+heart:()=>heartP()+'<path d="M26,32 C30,24 40,24 44,32" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>'+spark(14,14,7)+spark(86,12,6)+spark(90,70,5)+spark(10,66,4),
+treasure:()=>`<g fill="#ffc93c" stroke="#b7791f" stroke-width="1.5"><circle cx="28" cy="40" r="8"/><circle cx="44" cy="34" r="8"/><circle cx="60" cy="36" r="8"/><circle cx="74" cy="42" r="8"/><circle cx="36" cy="28" r="7"/><circle cx="54" cy="24" r="7"/></g><path d="M14,48 H86 V88 H14Z" fill="#8a5a2e"/><path d="M14,48 H86 V58 H14Z" fill="#6b3f1d"/><rect x="44" y="54" width="12" height="14" rx="2" fill="#ffc93c" stroke="#b7791f" stroke-width="1.5"/><rect x="14" y="70" width="72" height="4" fill="#b7791f"/>${spark(84,22,6)}<circle cx="68" cy="26" r="4" fill="#4fc3f7"/><circle cx="30" cy="22" r="4" fill="#e2493b"/>`,
+hourglass:()=>`<rect x="24" y="8" width="52" height="8" rx="3" fill="#8a5a2e"/><rect x="24" y="84" width="52" height="8" rx="3" fill="#8a5a2e"/><path d="M30,16 H70 C70,36 54,44 54,50 C54,56 70,64 70,84 H30 C30,64 46,56 46,50 C46,44 30,36 30,16Z" fill="#e8f3ff" stroke="#9fb3d9" stroke-width="2"/><path d="M36,26 H64 C62,36 52,42 50,48 C48,42 38,36 36,26Z" fill="#f2c063"/><path d="M34,84 C36,72 46,68 50,66 C54,68 64,72 66,84Z" fill="#f2c063"/><line x1="50" y1="48" x2="50" y2="66" stroke="#f2c063" stroke-width="2"/>`,
+baby:()=>baby('translate(-8,-10) scale(1.16)'),
+crown:()=>`<path d="M12,76 L16,30 L34,52 L50,18 L66,52 L84,30 L88,76Z" fill="#ffc93c" stroke="#b7791f" stroke-width="3" stroke-linejoin="round"/><rect x="12" y="74" width="76" height="12" rx="3" fill="#e0a000" stroke="#b7791f" stroke-width="2"/><circle cx="50" cy="62" r="6" fill="#e2493b"/><circle cx="30" cy="66" r="4" fill="#4fc3f7"/><circle cx="70" cy="66" r="4" fill="#21a07a"/><circle cx="16" cy="28" r="4" fill="#ffc93c"/><circle cx="50" cy="16" r="4" fill="#ffc93c"/><circle cx="84" cy="28" r="4" fill="#ffc93c"/>`,
+mothers:()=>person({skin:'#f2c79b',hair:'#5a3a1a',long:1,robe:'#e2493b',ex:'angry',t:'translate(-6,8) scale(.55)'})+person({skin:'#e8b58a',hair:'#2a1a0a',long:1,robe:'#21a07a',ex:'sad',t:'translate(51,8) scale(.55)'})+baby('translate(25,44) scale(.55)')+T(22,16,10,'내 아기야!','#c0392b')+T(78,16,10,'내 아기야!','#1d8a6b'),
+scales:()=>`<rect x="47" y="20" width="6" height="64" fill="#b7791f"/><path d="M30,92 H70 L64,82 H36Z" fill="#b7791f"/><rect x="14" y="22" width="72" height="5" rx="2" fill="#e0a000"/><circle cx="50" cy="18" r="6" fill="#ffc93c" stroke="#b7791f" stroke-width="2"/><g stroke="#b7791f" stroke-width="1.5"><line x1="18" y1="27" x2="10" y2="54"/><line x1="18" y1="27" x2="28" y2="54"/><line x1="82" y1="27" x2="72" y2="54"/><line x1="82" y1="27" x2="90" y2="54"/></g><path d="M6,54 H32 Q19,68 6,54Z M68,54 H94 Q81,68 68,54Z" fill="#ffc93c" stroke="#b7791f" stroke-width="2"/>${spark(50,6,5)}`,
+mother:()=>person({skin:'#e8b58a',hair:'#2a1a0a',long:1,robe:'#21a07a'})+baby('translate(22,40) scale(.56)')+`<g transform="translate(68,2) scale(.3)">${heartP()}</g><g transform="translate(6,8) scale(.22)">${heartP('','#ff8fa3')}</g>`,
+angry:()=>person({skin:'#f2c79b',hair:'#5a3a1a',long:1,robe:'#e2493b',ex:'angry'}),
+sleep:()=>person({skin:'#f2c79b',hair:'#5a3a1a',long:1,robe:'#7a8fbf',ex:'sleep'}),
+queen:()=>person({skin:'#9a6644',hair:'#1a0f08',robe:'#1b8fa6',veil:'#ffc93c',crown:1})+T(14,30,18,'?','#7a2f9e')+T(88,44,14,'?','#7a2f9e')+T(86,20,11,'?','#7a2f9e'),
+temple:()=>`<path d="M10,36 L50,10 L90,36Z" fill="#ffc93c" stroke="#b7791f" stroke-width="2" stroke-linejoin="round"/><rect x="12" y="36" width="76" height="7" fill="#e0a000"/>${[18,32,46,60,74].map(x=>`<rect x="${x}" y="43" width="8" height="34" fill="#fff3d6" stroke="#d6b36a" stroke-width="1.5"/>`).join('')}<rect x="8" y="77" width="84" height="6" fill="#e0a000"/><rect x="4" y="83" width="92" height="7" fill="#d6b36a"/><circle cx="50" cy="26" r="4" fill="#fff"/>`,
+pyramid:()=>`<rect width="100" height="100" rx="16" fill="#ffe7b0"/><circle cx="78" cy="22" r="10" fill="#ffc93c"/><path d="M14,84 L46,30 L78,84Z" fill="#e3b45c"/><path d="M46,30 L78,84 L58,84Z" fill="#c99642"/><path d="M60,84 L78,56 L96,84Z" fill="#d6a24a"/><rect x="0" y="84" width="100" height="16" fill="#f2cf85"/>`,
+boat:()=>`<rect width="100" height="100" rx="16" fill="#cdeaff"/><path d="M50,14 L50,62 L22,62Z" fill="#fff" stroke="#9fb3d9" stroke-width="2"/><path d="M54,22 L54,62 L76,62Z" fill="#ffe9a8" stroke="#d4b955" stroke-width="2"/><rect x="49" y="12" width="4" height="54" fill="#6b3f1d"/><path d="M14,64 H86 L76,80 H24Z" fill="#8a5a2e"/><path d="M0,82 q12,-8 25,0 t25,0 t25,0 t25,0 V100 H0Z" fill="#3aa0d8"/>`,
+songs:()=>`<path d="M20,20 H74 C80,20 84,24 84,30 V86 H30 C24,86 20,82 20,76Z" fill="#fff3d6" stroke="#d6b36a" stroke-width="2"/><g stroke="#d6b36a" stroke-width="2"><line x1="30" y1="40" x2="74" y2="40"/><line x1="30" y1="52" x2="74" y2="52"/><line x1="30" y1="64" x2="74" y2="64"/><line x1="30" y1="76" x2="60" y2="76"/></g><g fill="#7a2f9e"><ellipse cx="38" cy="30" rx="5" ry="4"/><rect x="42" y="8" width="2.5" height="22"/><ellipse cx="64" cy="26" rx="5" ry="4"/><rect x="68" y="4" width="2.5" height="22"/><rect x="42" y="8" width="28" height="4"/></g>${spark(88,12,6)}`,
+sunEarth:()=>`<rect width="100" height="100" fill="#0d1446"/>`+orb(30,50,44,'#ffe27a','#f28a0c')+`<circle cx="88" cy="50" r="1.4" fill="#3aa0ff"/><circle cx="88" cy="50" r="5" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="2 2"/>`+T(88,66,8,'지구','#fff')+T(30,54,10,'태양','#7a3a00'),
+row:()=>{const L=[['수',2.5,'#b9b4ac','#7d7871'],['금',4,'#f3d9a0','#c99a50'],['지',4.2,'#6fc0ff','#1d5fb5'],['화',3.2,'#f08a5a','#b0432a'],['목',10,'#f3dcbc','#c98a52'],['토',8.5,'#f5e2a8','#c9a35a'],['천',6,'#bff0f5','#5fbfcc'],['해',6,'#7aa4ff','#2a4fc8']];let g='',x=0;L.forEach(([n,r,c1,c2])=>{const ext=n==='토'?r*1.8:r;x+=ext;if(n==='토')g+=`<ellipse cx="${x}" cy="0" rx="${r*1.8}" ry="${r*.45}" fill="none" stroke="#e8d39a" stroke-width="1.6"/>`;g+=orb(x,0,r,c1,c2)+`@${x}@`;x+=ext+2.4});const k=78/x;g=g.replace(/@([\d.]+)@/g,(m,v)=>T(+v,22,8,'',''));let i=0;g=g.replace(/<text([^>]*)><\/text>/g,(m,a)=>`<text${a}>${L[i++][0]}</text>`).replace(/fill="#15204a"/g,'fill="#fff"').replace(/stroke="#fff" stroke-width="2.5"/g,'stroke="#0d1446" stroke-width="2.5"');return `<rect width="100" height="100" fill="#0d1446"/><path d="M0,10 A60,60 0 0 1 0,90" fill="#ffc93c"/>${T(6,54,7,'태양','#7a3a00')}<g transform="translate(19,46) scale(${k.toFixed(3)})">${g}</g>`},
+earth:()=>orb(50,50,40,'#6fc0ff','#1d5fb5','<path d="M20,30 C30,18 46,22 44,34 C42,46 28,44 24,54 C18,50 14,40 20,30Z M56,52 C66,44 82,50 80,62 C78,76 64,82 58,72 C54,66 50,58 56,52Z M60,14 C68,12 74,18 70,22 C64,24 58,20 60,14Z" fill="#43b05c"/><ellipse cx="50" cy="12" rx="22" ry="5" fill="#fff" opacity=".8"/>'),
+mars:()=>orb(50,50,40,'#f5a070','#b0432a','<circle cx="36" cy="40" r="7" fill="#9c3a24" opacity=".6"/><circle cx="64" cy="62" r="9" fill="#9c3a24" opacity=".5"/><circle cx="62" cy="30" r="4" fill="#9c3a24" opacity=".5"/><ellipse cx="50" cy="12" rx="12" ry="4" fill="#fff" opacity=".85"/>'),
+saturn:()=>`<g transform="rotate(-16 50 50)"><path d="M6,50 A44,12 0 0 1 94,50" fill="none" stroke="#e8d39a" stroke-width="5"/></g>`+orb(50,50,28,'#fbeab8','#c9a35a','<rect x="0" y="40" width="100" height="5" fill="#d9b86a" opacity=".7"/><rect x="0" y="54" width="100" height="4" fill="#d9b86a" opacity=".6"/>')+`<g transform="rotate(-16 50 50)"><path d="M6,50 A44,12 0 0 0 94,50" fill="none" stroke="#e8d39a" stroke-width="5"/><path d="M12,50 A38,9 0 0 0 88,50" fill="none" stroke="#c9a35a" stroke-width="2"/></g>`,
+mercury:()=>orb(50,50,30,'#cfcac2','#7d7871','<circle cx="40" cy="40" r="5" fill="#8f8a82"/><circle cx="60" cy="58" r="7" fill="#8f8a82"/><circle cx="58" cy="34" r="3" fill="#8f8a82"/><circle cx="38" cy="62" r="3" fill="#8f8a82"/>')+`<circle cx="0" cy="50" r="22" fill="#ffc93c"/>`,
+neptune:()=>orb(50,50,34,'#9ab8ff','#2a4fc8','<rect x="0" y="40" width="100" height="4" fill="#c9d9ff" opacity=".5"/><ellipse cx="40" cy="58" rx="7" ry="4" fill="#1a3590" opacity=".7"/>'),
+star:()=>star5(50,52,40,'#ffc93c','#b7791f')+`<circle cx="42" cy="50" r="3" fill="#8a5a00"/><circle cx="58" cy="50" r="3" fill="#8a5a00"/><path d="M44,60 Q50,65 56,60" stroke="#8a5a00" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+deneb:()=>`<rect width="100" height="100" fill="#0d1446"/>`+orb(50,172,132,'#ffffff','#7fb2ff')+`<circle cx="50" cy="22" r="1.4" fill="#ffc93c"/><circle cx="50" cy="22" r="5" fill="none" stroke="#ffc93c" stroke-width="1" stroke-dasharray="2 2"/>`+T(50,12,8,'이 점이 태양!','#ffe27a')+T(50,74,14,'데네브','#1d4fd6')+T(50,88,8,'태양보다 약 200배 커요','#15204a'),
+triangle:()=>`<rect width="100" height="100" fill="#0d1446"/><path d="M26,22 L76,34 L50,84Z" fill="#ffc93c" fill-opacity=".08" stroke="#ffc93c" stroke-width="1.2" stroke-dasharray="3 2"/>`+star5(26,22,6,'#fff')+star5(76,34,6,'#cfe0ff')+star5(50,84,5,'#fff6d6')+T(26,40,8,'직녀성','#fff')+T(76,50,8,'데네브','#fff')+T(50,98,7,'견우성','#fff')+`<circle cx="14" cy="70" r=".8" fill="#fff"/><circle cx="88" cy="80" r=".8" fill="#fff"/><circle cx="60" cy="10" r=".8" fill="#fff"/>`,
+betel:()=>`<rect width="100" height="100" fill="#0d1446"/>`+orb(50,190,150,'#ffb36b','#d2452a')+`<circle cx="50" cy="26" r=".5" fill="#ffe27a"/><circle cx="50" cy="26" r="5" fill="none" stroke="#ffe27a" stroke-width="1" stroke-dasharray="2 2"/>`+T(50,15,8,'태양은 여기 콩알만큼!','#ffe27a')+T(50,74,13,'베텔게우스','#fff')+T(50,88,8,'태양보다 약 700배 커요','#fff')
 };
-const svg=(k,label)=>`<svg viewBox="0 0 100 100"${label?` role="img" aria-label="${label}"`:' aria-hidden="true"'}>${P[k]()}</svg>`;
+const NUM=t=>`<rect x="6" y="14" width="88" height="72" rx="18" fill="#fff" stroke="#d6b36a" stroke-width="3"/><text x="50" y="${t.length>4?60:64}" font-size="${t.length>4?24:32}" text-anchor="middle" fill="#7a2f9e" font-family="Jua,sans-serif">${t}</text>`;
+const DARK=new Set(['sunEarth','row','deneb','triangle','betel','dream']);
+const svg=(k,label)=>`<svg viewBox="0 0 100 100"${label?` role="img" aria-label="${label}"`:' aria-hidden="true"'}>${k.startsWith('#')?NUM(k.slice(1)):P[k]()}</svg>`;
 const speaker=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 
-const PAGES=[
+const BOOKS={
+zeus:{name:'제우스',title:'제우스 번개 퀴즈',ico:'bolt',prize:'번개',mark:'bolt',end:'zeus',
+pages:[
 {p:'zeus',t:'안녕, 나는 제우스!',x:'제우스는 그리스 신화에 나오는 신들의 왕이에요. 하얀 수염이 멋지고, 하늘과 날씨를 다스려요.'},
 {p:'mountain',t:'구름 위의 궁전',x:'제우스는 아주아주 높은 올림포스 산 꼭대기, 구름 위 황금 궁전에서 다른 신들과 함께 살아요.'},
 {p:'bolt',t:'번쩍! 번개 던지기',x:'제우스의 무기는 번개예요. 하늘에서 우르르 쾅쾅 천둥이 치면 사람들은 "제우스가 번개를 던졌나 봐!" 하고 생각했대요.'},
 {p:'cyclops',t:'번개를 만든 외눈 거인',x:'눈이 하나뿐인 거인 키클롭스는 대장장이였어요. 제우스가 도와준 고마움으로 멋진 번개를 만들어 선물했어요.'},
-{p:'eagle',t:'제우스의 친구, 독수리',x:'제우스 곁에는 언제나 커다란 독수리가 있어요. 독수리는 하늘을 가장 높이 나는 새라서 하늘의 왕과 딱 어울려요.'},
+{p:'eagle',t:'제우스의 친구, 독수리',x:'제우스 곁에는 언제나 커다란 독수리가 있어요. 하늘 높이 나는 새라서 하늘의 왕과 딱 어울려요.'},
 {p:'trident',t:'바다의 왕 포세이돈',x:'제우스에게는 형들이 있어요. 포세이돈은 삼지창을 들고 바다를 다스리고, 하데스는 땅속 나라의 왕이 되었어요.'},
 {p:'peacock',t:'왕비 헤라와 공작새',x:'제우스의 아내는 신들의 여왕 헤라예요. 헤라는 깃털이 알록달록 예쁜 공작새를 좋아해요.'},
 {p:'owl',t:'머리에서 짠! 아테나',x:'제우스가 머리가 아프다고 했더니, 머리에서 갑옷 입은 딸 아테나가 짠 하고 나왔대요! 아테나는 지혜의 여신이고, 부엉이가 친구예요.'},
-{p:'planet',t:'하늘에 있는 제우스 별',x:'로마 사람들은 제우스를 "유피테르"라고 불렀어요. 태양계에서 가장 큰 행성인 목성의 영어 이름 "주피터"가 바로 제우스 이름이에요!'}
-];
-const Q=[
+{p:'jupiter',t:'하늘에 있는 제우스 별',x:'로마 사람들은 제우스를 "유피테르"라고 불렀어요. 태양계에서 가장 큰 행성인 목성의 영어 이름 "주피터"가 바로 제우스 이름이에요!'}],
+quiz:[
 {q:'제우스가 던지는 무기는 뭘까요?',a:['bolt','번개'],w:[['trident','삼지창'],['bow','활과 화살']]},
 {q:'제우스는 어디에 살까요?',a:['mountain','올림포스 산'],w:[['wave','바닷속'],['helmet','땅속 나라']]},
 {q:'제우스 곁에 있는 새 친구는?',a:['eagle','독수리'],w:[['owl','부엉이'],['peacock','공작새']]},
@@ -184,63 +215,116 @@ const Q=[
 {q:'왕비 헤라가 좋아하는 새는?',a:['peacock','공작새'],w:[['eagle','독수리'],['owl','부엉이']]},
 {q:'제우스 머리에서 태어난 딸 아테나의 친구는?',a:['owl','부엉이'],w:[['peacock','공작새'],['moon','달님']]},
 {q:'땅속 나라의 왕 하데스가 쓰는 것은?',a:['helmet','투구'],w:[['trident','삼지창'],['bolt','번개']]},
-{q:'제우스 이름을 가진 아주 큰 행성은?',a:['planet','목성'],w:[['sun','해'],['moon','달']]}
-];
+{q:'제우스 이름을 가진 아주 큰 행성은?',a:['jupiter','목성'],w:[['sun','해'],['moon','달']]}]},
+solomon:{name:'솔로몬',title:'솔로몬 지혜 퀴즈',ico:'crown',prize:'왕관',mark:'crown',end:'solomon',
+pages:[
+{p:'solomon',t:'지혜로운 왕, 솔로몬',x:'솔로몬은 아주 옛날 이스라엘 나라의 왕이었어요. 아빠는 하프를 잘 켜던 다윗 왕이에요. 성경에 나오는 이야기예요.'},
+{p:'dream',t:'꿈속의 질문',x:'어느 날 밤 꿈에 하나님이 물으셨어요. "무엇을 줄까?" 솔로몬은 금은보화도, 오래 사는 것도 아닌 "백성을 잘 돌보는 지혜로운 마음"을 달라고 했어요.'},
+{p:'heart',t:'지혜에 덤까지!',x:'하나님은 그 대답을 아주 기뻐하셨어요. 그래서 지혜로운 마음에 더해 부자가 되는 복과 영광까지 덤으로 주셨대요.'},
+{p:'mothers',t:'"내 아기예요!"',x:'어느 날 두 엄마가 아기 한 명을 데리고 왔어요. 두 사람 모두 "이 아기는 내 아기예요!" 하고 우겼어요. 누가 진짜 엄마일까요?'},
+{p:'scales',t:'솔로몬의 꾀',x:'솔로몬은 진짜 엄마를 알아내려고 일부러 "그럼 아기를 반씩 나눠 가져라!" 하고 말했어요. 정말 그러려는 게 아니라 엄마들 마음을 알아보려는 꾀였어요.'},
+{p:'mother',t:'진짜 엄마를 찾았다!',x:'한 엄마가 깜짝 놀라 "안 돼요! 아기를 저 사람에게 주세요. 아기만 다치지 않게 해 주세요!" 하고 외쳤어요. 솔로몬은 "아기를 사랑해서 양보한 이 사람이 진짜 엄마다!" 하고 아기를 돌려주었어요.'},
+{p:'queen',t:'수수께끼를 들고 온 여왕',x:'멀리 스바 나라의 여왕이 솔로몬이 정말 지혜로운지 보려고 어려운 수수께끼를 잔뜩 가지고 왔어요. 솔로몬은 하나도 빠짐없이 다 대답했어요!'},
+{p:'songs',t:'노래 1005개, 지혜의 말 3000개',x:'솔로몬은 노래를 1005개나 지었고, 지혜로운 말을 3000개나 했대요. 나무, 새, 물고기, 동물에 대해서도 아주 많이 알았어요.'},
+{p:'temple',t:'반짝반짝 성전',x:'솔로몬은 예루살렘에 금으로 꾸민 아름다운 성전을 지었어요. 사람들이 모여서 하나님께 기도하는 곳이에요.'}],
+quiz:[
+{q:'솔로몬의 아빠는 누구일까요?',a:['david','다윗 왕'],w:[['zeus','제우스'],['cyclops','키클롭스']]},
+{q:'솔로몬이 꿈에서 달라고 한 것은?',a:['heart','지혜로운 마음'],w:[['treasure','금은보화'],['hourglass','오래 사는 것']]},
+{q:'두 엄마가 서로 "내 거야!" 한 것은?',a:['baby','아기'],w:[['crown','왕관'],['treasure','보물 상자']]},
+{q:'진짜 엄마는 어떻게 했을까요?',a:['mother','아기를 위해 양보했어요'],w:[['angry','화내며 싸웠어요'],['sleep','쿨쿨 잠만 잤어요']]},
+{q:'솔로몬에게 수수께끼를 내러 온 사람은?',a:['queen','스바 나라 여왕'],w:[['owl','부엉이'],['cyclops','외눈 거인']]},
+{q:'솔로몬이 예루살렘에 지은 것은?',a:['temple','성전'],w:[['pyramid','피라미드'],['boat','큰 배']]},
+{q:'솔로몬이 지은 노래는 몇 개일까요?',a:['#1005개','1005개'],w:[['#3개','3개'],['#10개','10개']]},
+{q:'솔로몬은 어떤 왕으로 유명할까요?',a:['crown','지혜로운 왕'],w:[['bolt','번개 던지는 왕'],['trident','바다의 왕']]}]},
+space:{name:'우주',title:'우주 별 퀴즈',ico:'star',prize:'별',mark:'star',end:'star',
+pages:[
+{p:'sunEarth',t:'태양은 엄청 커!',x:'태양은 스스로 빛나는 별이에요. 지구를 109개 나란히 세워야 태양 한 줄이 돼요. 태양 속에는 지구가 약 130만 개나 들어가요!'},
+{p:'row',t:'태양 가족 행성 8개',x:'태양 둘레를 도는 행성은 8개예요. 가까운 순서대로 "수, 금, 지, 화, 목, 토, 천, 해!" 수성, 금성, 지구, 화성, 목성, 토성, 천왕성, 해왕성이에요.'},
+{p:'earth',t:'우리 집, 지구',x:'지구는 태양에서 세 번째 행성이에요. 물과 공기가 있어서 사람, 동물, 나무가 살 수 있어요.'},
+{p:'mars',t:'빨간 행성, 화성',x:'화성은 흙에 녹슨 쇠가 섞여 있어서 빨갛게 보여요. 지금도 로봇 탐사차가 화성을 돌아다니며 사진을 찍고 있어요.'},
+{p:'jupiter',t:'가장 큰 행성, 목성',x:'목성은 행성 중에서 가장 커요. 지구가 1300개 넘게 들어갈 수 있어요. 빨간 점은 지구보다 큰 거대한 폭풍이에요. 이름 "주피터"는 제우스의 로마 이름이에요!'},
+{p:'saturn',t:'고리가 멋진 토성',x:'토성은 얼음과 돌멩이로 된 커다란 고리를 두르고 있어요. 아주 가벼워서, 엄청 큰 욕조가 있다면 물 위에 둥둥 뜰 거래요.'},
+{p:'deneb',t:'거대한 별, 데네브',x:'데네브는 백조자리 꼬리에 있는 하얀 별이에요. 크기가 태양보다 약 200배나 크고, 수만 배 넘게 밝아요. 아주 멀리 있어서 지금 보는 빛은 천 년도 더 전에 출발한 빛이에요.'},
+{p:'triangle',t:'여름밤 큰 삼각형',x:'여름밤 하늘을 보면 데네브, 직녀성, 견우성이 커다란 삼각형을 만들어요. 견우와 직녀 이야기에 나오는 그 별들이에요!'},
+{p:'betel',t:'더 큰 별도 있어요',x:'오리온자리 어깨에 있는 빨간 별 베텔게우스는 태양보다 약 700배나 커요. 우주에는 이렇게 어마어마한 별이 많아요.'}],
+quiz:[
+{q:'행성 중에서 가장 큰 행성은?',a:['jupiter','목성'],w:[['mars','화성'],['earth','지구']]},
+{q:'멋진 고리를 두른 행성은?',a:['saturn','토성'],w:[['mars','화성'],['neptune','해왕성']]},
+{q:'빨갛게 보이는 행성은?',a:['mars','화성'],w:[['saturn','토성'],['earth','지구']]},
+{q:'우리가 사는 행성은?',a:['earth','지구'],w:[['mars','화성'],['jupiter','목성']]},
+{q:'태양은 무엇일까요?',a:['star','스스로 빛나는 별'],w:[['earth','행성'],['moon','달']]},
+{q:'태양에서 가장 가까운 행성은?',a:['mercury','수성'],w:[['neptune','해왕성'],['jupiter','목성']]},
+{q:'데네브는 태양보다 약 몇 배 클까요?',a:['#200배','약 200배'],w:[['#2배','2배'],['#똑같아요','똑같아요']]},
+{q:'직녀성, 견우성과 여름밤 큰 삼각형을 만드는 별은?',a:['deneb','데네브'],w:[['moon','달'],['sun','태양']]}]}
+};
 
 const $=id=>document.getElementById(id);
-let st={mode:'story',page:0,qi:0,score:0,res:[],picked:null,order:null};
+let st={th:'zeus',mode:'story',page:0,qi:0,score:0,res:[],picked:null,order:null};
+const B=()=>BOOKS[st.th];
 
 function say(t){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.9;u.pitch=1.1;const v=s.getVoices().find(v=>v.lang&&v.lang.toLowerCase().startsWith('ko'));if(v)u.voice=v;s.speak(u)}catch(e){}}
 
-function setMode(m){st.mode=m;$('story').classList.toggle('hidden',m!=='story');$('quiz').classList.toggle('hidden',m!=='quiz');$('tab-story').setAttribute('aria-selected',m==='story');$('tab-quiz').setAttribute('aria-selected',m==='quiz');if(m==='quiz')renderQ();else goPage(st.page,false)}
+$('books').innerHTML=Object.entries(BOOKS).map(([k,b])=>`<button class="book-b" data-k="${k}" aria-pressed="false">${svg(b.ico)}<span>${b.name}</span></button>`).join('');
+$('books').addEventListener('click',e=>{const b=e.target.closest('.book-b');if(b&&b.dataset.k!==st.th){say(BOOKS[b.dataset.k].name+' 이야기');setBook(b.dataset.k,'story',true)}});
 
-const book=$('book');
-book.innerHTML=PAGES.map((g,i)=>`<article class="page" aria-label="${i+1}장"><div class="art">${svg(g.p,g.t)}</div><div><h2>${g.t}</h2><p>${g.x}</p><button class="say" data-i="${i}">${speaker}읽어 주기</button></div></article>`).join('');
-$('dots').innerHTML=PAGES.map((_,i)=>`<button class="dot" data-i="${i}" aria-label="${i+1}장으로"></button>`).join('');
-function goPage(i,smooth=true){st.page=Math.max(0,Math.min(PAGES.length-1,i));const el=book.children[st.page];book.scrollTo({left:el.offsetLeft-book.offsetLeft,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'});mark()}
-function mark(){[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===st.page));$('prev').disabled=st.page===0;$('next').disabled=st.page===PAGES.length-1;$('toQuiz').classList.toggle('hidden',st.page!==PAGES.length-1)}
-let tmr;book.addEventListener('scroll',()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const i=Math.round(book.scrollLeft/book.clientWidth);if(i!==st.page){st.page=i;mark()}},80)});
-book.addEventListener('click',e=>{const b=e.target.closest('.say');if(b){const g=PAGES[+b.dataset.i];say(g.t+'. '+g.x)}});
+function setBook(k,mode,reset){
+  st.th=BOOKS[k]?k:'zeus';if(reset){st.page=0;st.qi=0;st.score=0;st.res=[];st.picked=null;st.order=null}
+  const b=B();document.body.dataset.th=st.th;$('ttlTxt').textContent=b.title;$('ttlIco').innerHTML=svg(b.ico);
+  [...$('books').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===st.th));
+  $('pages').innerHTML=b.pages.map((g,i)=>`<article class="page" aria-label="${i+1}장"><div class="art${DARK.has(g.p)?' dark':''}">${svg(g.p,g.t)}</div><div><h2>${g.t}</h2><p>${g.x}</p><button class="say" data-i="${i}">${speaker}읽어 주기</button></div></article>`).join('');
+  $('dots').innerHTML=b.pages.map((_,i)=>`<button class="dot" data-i="${i}" aria-label="${i+1}장으로"></button>`).join('');
+  setMode(mode||'story');
+}
+function setMode(m){st.mode=m;$('storyCard').classList.toggle('hidden',m!=='story');$('quizCard').classList.toggle('hidden',m!=='quiz');$('tab-story').setAttribute('aria-selected',m==='story');$('tab-quiz').setAttribute('aria-selected',m==='quiz');if(m==='quiz')renderQ();else goPage(st.page,false);try{if(location.hash!=='#'+st.th)history.replaceState(null,'','#'+st.th)}catch(e){}}
+
+const pages=$('pages');
+function goPage(i,smooth=true){const n=B().pages.length;st.page=Math.max(0,Math.min(n-1,i));const el=pages.children[st.page];if(!el)return;pages.scrollTo({left:el.offsetLeft-pages.offsetLeft,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'auto'});mark()}
+function mark(){const n=B().pages.length;[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===st.page));$('prev').disabled=st.page===0;$('next').disabled=st.page===n-1;$('toQuiz').classList.toggle('hidden',st.page!==n-1)}
+let tmr;pages.addEventListener('scroll',()=>{clearTimeout(tmr);tmr=setTimeout(()=>{const i=Math.round(pages.scrollLeft/pages.clientWidth);if(i!==st.page){st.page=i;mark()}},80)});
+pages.addEventListener('click',e=>{const b=e.target.closest('.say');if(b){const g=B().pages[+b.dataset.i];say(g.t+'. '+g.x)}});
 $('dots').addEventListener('click',e=>{const b=e.target.closest('.dot');if(b)goPage(+b.dataset.i)});
 $('prev').onclick=()=>goPage(st.page-1);$('next').onclick=()=>goPage(st.page+1);
-$('toQuiz').onclick=()=>setMode('quiz');
+$('toQuiz').onclick=()=>{setMode('quiz');const q=B().quiz[st.qi];if(q)say(q.q)};
 $('tab-story').onclick=()=>setMode('story');$('tab-quiz').onclick=()=>setMode('quiz');
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(BOOKS[h]&&h!==st.th)setBook(h,'story',true)});
 document.addEventListener('keydown',e=>{if(st.mode!=='story')return;if(e.key==='ArrowRight')goPage(st.page+1);if(e.key==='ArrowLeft')goPage(st.page-1)});
 
-const starRow=()=>`<div class="stars" aria-label="모은 번개 ${st.score}개">${Q.map((_,i)=>`<svg viewBox="0 0 100 100"><polygon points="58,6 22,56 46,56 36,94 80,38 54,38 66,6" fill="${st.res[i]===true?'#ffc93c':st.res[i]===false?'#9aa6c9':'none'}" stroke="${st.res[i]===true?'#b7791f':'#9aa6c9'}" stroke-width="6" stroke-linejoin="round"/></svg>`).join('')}</div>`;
+const markIcon=(k,state)=>{const on=state===true,off=state===false,f=on?'#ffc93c':off?'#9aa6c9':'none',s=on?'#b7791f':'#9aa6c9';
+  if(k==='bolt')return `<polygon points="58,6 22,56 46,56 36,94 80,38 54,38 66,6" fill="${f}" stroke="${s}" stroke-width="6" stroke-linejoin="round"/>`;
+  if(k==='crown')return `<path d="M12,80 L16,30 L34,52 L50,16 L66,52 L84,30 L88,80Z" fill="${f}" stroke="${s}" stroke-width="6" stroke-linejoin="round"/>`;
+  let p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?19:44;p.push((50+Math.cos(a)*r).toFixed(1)+','+(54+Math.sin(a)*r).toFixed(1))}return `<polygon points="${p.join(' ')}" fill="${f}" stroke="${s}" stroke-width="6" stroke-linejoin="round"/>`};
+const starRow=()=>{const Q=B().quiz;return `<div class="stars" aria-label="모은 ${B().prize} ${st.score}개">${Q.map((_,i)=>`<svg viewBox="0 0 100 100" aria-hidden="true">${markIcon(B().mark,st.res[i])}</svg>`).join('')}</div>`};
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
 function renderQ(){
-  const box=$('quiz');
+  const box=$('quizCard'),b=B(),Q=b.quiz;
   if(st.qi>=Q.length){
-    const msg=st.score>=9?'번개 대장! 제우스도 깜짝 놀랐어요!':st.score>=6?'아주 잘했어요! 제우스 박사가 되어 가요!':'잘했어요! 이야기를 한 번 더 보고 다시 해 볼까?';
-    box.innerHTML=`<div class="end"><svg class="big" viewBox="0 0 100 100" role="img" aria-label="웃는 제우스">${P.zeus()}</svg><h2>번개 ${st.score}개를 모았어요!</h2><p>${msg}</p>${starRow()}<button class="go" id="again">다시 하기</button></div>`;
+    const r=st.score/Q.length,msg=r>=.9?`${b.prize} 대장! 정말 똑똑해요!`:r>=.6?'아주 잘했어요! 꼬마 박사가 되어 가요!':'잘했어요! 이야기를 한 번 더 보고 다시 해 볼까?';
+    box.innerHTML=`<div class="end"><svg class="big" viewBox="0 0 100 100" role="img" aria-label="축하">${P[b.end]()}</svg><h2>${b.prize} ${st.score}개를 모았어요!</h2><p>${msg}</p>${starRow()}<button class="go" id="again">다시 하기</button></div>`;
     $('again').onclick=()=>{st.qi=0;st.score=0;st.res=[];st.picked=null;st.order=null;renderQ();say(Q[0].q)};
     return;
   }
-  const q=Q[st.qi];
-  if(!st.order)st.order=shuffle([q.a,...q.w]);
+  const q=Q[st.qi];if(!st.order)st.order=shuffle([q.a,...q.w]);
   const done=st.picked!==null;
   box.innerHTML=`<div class="qtop"><div><div class="qnum">${st.qi+1}번째 문제 / ${Q.length}</div><h2 class="q">${q.q}</h2></div><button class="say" id="sayQ" aria-label="문제 읽어 주기">${speaker}<span>듣기</span></button></div>
   <div class="opts">${st.order.map((o,i)=>{let c='';if(done){if(o[0]===q.a[0])c='right';else if(i===st.picked)c='wrong'}return `<button class="opt ${c}" data-i="${i}" ${done?'disabled':''}>${svg(o[0])}<span>${o[1]}</span></button>`}).join('')}</div>
-  <div class="fb">${done?(st.res[st.qi]?`<p class="yes">딩동댕! 번쩍, 번개 하나 획득!</p>`:`<p class="nope">아쉬워요! 정답은 "${q.a[1]}"이에요.</p>`)+`<button class="next" id="nextQ">${st.qi===Q.length-1?'결과 보기':'다음 문제'}</button>`:`<p>그림을 눌러서 골라 보세요.</p>`}</div>
+  <div class="fb">${done?(st.res[st.qi]?`<p class="yes">딩동댕! ${b.prize} 하나 획득!</p>`:`<p class="nope">아쉬워요! 정답은 "${q.a[1]}"이에요.</p>`)+`<button class="next" id="nextQ">${st.qi===Q.length-1?'결과 보기':'다음 문제'}</button>`:`<p>그림을 눌러서 골라 보세요.</p>`}</div>
   ${starRow()}`;
   $('sayQ').onclick=()=>say(q.q+' '+st.order.map(o=>o[1]).join(', '));
-  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i,b));
+  box.querySelectorAll('.opt').forEach(x=>x.onclick=()=>pick(+x.dataset.i,x));
   const n=$('nextQ');if(n)n.onclick=()=>{st.qi++;st.picked=null;st.order=null;renderQ();if(st.qi<Q.length)say(Q[st.qi].q)};
 }
 function pick(i,btn){
-  const q=Q[st.qi];if(st.picked!==null)return;
-  const r=btn.getBoundingClientRect(),br=$('quiz').getBoundingClientRect();
-  const cx=r.left-br.left+r.width/2,cy=r.top-br.top+r.height/2;
+  const q=B().quiz[st.qi];if(st.picked!==null)return;
+  const r=btn.getBoundingClientRect(),br=$('quizCard').getBoundingClientRect(),cx=r.left-br.left+r.width/2,cy=r.top-br.top+r.height/2;
   st.picked=i;const ok=st.order[i][0]===q.a[0];st.res[st.qi]=ok;if(ok)st.score++;
   renderQ();
   if(ok){say('딩동댕! 맞았어요!');burst(cx,cy)}else say('아쉬워요. 정답은 '+q.a[1]+'이에요.');
 }
-function burst(x,y){const box=$('quiz');for(let k=0;k<10;k++){const a=k/10*Math.PI*2,d=90+Math.random()*60;const s=document.createElement('div');s.className='spark';s.style.left=(x-20)+'px';s.style.top=(y-20)+'px';s.style.setProperty('--dx',(Math.cos(a)*d).toFixed(0)+'px');s.style.setProperty('--dy',(Math.sin(a)*d).toFixed(0)+'px');s.innerHTML=svg('bolt');box.appendChild(s);setTimeout(()=>s.remove(),1000)}}
+function burst(x,y){const box=$('quizCard'),k=B().mark;for(let j=0;j<10;j++){const a=j/10*Math.PI*2,d=90+Math.random()*60,s=document.createElement('div');s.className='spark';s.style.left=(x-20)+'px';s.style.top=(y-20)+'px';s.style.setProperty('--dx',(Math.cos(a)*d).toFixed(0)+'px');s.style.setProperty('--dy',(Math.sin(a)*d).toFixed(0)+'px');s.innerHTML=`<svg viewBox="0 0 100 100">${markIcon(k,true)}</svg>`;box.appendChild(s);setTimeout(()=>s.remove(),1000)}}
 
-window.claude?.hot?.snapshot?.(()=>({mode:st.mode,page:st.page,qi:st.qi,score:st.score,res:st.res}));
-function start(d){d=d||{};Object.assign(st,{page:d.page|0,qi:d.qi|0,score:d.score|0,res:Array.isArray(d.res)?d.res:[]});const m=d.mode||(location.hash==='#quiz'?'quiz':'story');setMode(m)}
+window.claude?.hot?.snapshot?.(()=>({th:st.th,mode:st.mode,page:st.page,qi:st.qi,score:st.score,res:st.res}));
+function start(d){d=d||{};const h=location.hash.slice(1);const th=d.th||(BOOKS[h]?h:'zeus');Object.assign(st,{page:d.page|0,qi:d.qi|0,score:d.score|0,res:Array.isArray(d.res)?d.res:[]});setBook(th,d.mode||'story',false)}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
