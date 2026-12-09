@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>꼬마 박사 퀴즈</title>
-<meta name="claude:search" content="어린이를 위한 그림 이야기책과 그림 퀴즈 모음입니다. 그리스 신화의 제우스, 솔로몬 왕의 지혜로운 재판, 태양과 행성, 그리고 데네브, 안타레스, 시리우스, 북극성 같은 유명한 별의 크기 비교를 주제별 이야기 카드로 넘겨 보고, 그림을 골라 답하는 퀴즈로 번개, 왕관, 별을 모읍니다. 큰 글씨와 소리로 읽어주기 버튼, 주제마다 바뀌는 하늘색, 보라색, 밤하늘 배경. 유아용 학습 게임, 그림 카드 퀴즈.">
+<meta name="claude:search" content="어린이를 위한 그림 이야기책과 그림 퀴즈 모음입니다. 그리스 신화의 제우스, 솔로몬 왕의 지혜로운 재판, 태양과 행성, 블랙홀, 달의 모양 변화, 별자리 그림 맞추기, 그리고 데네브, 안타레스, 시리우스, 북극성 같은 유명한 별의 크기 비교를 주제별 이야기 카드로 넘겨 보고, 그림을 골라 답하는 퀴즈로 번개, 왕관, 별을 모읍니다. 큰 글씨와 소리로 읽어주기 버튼, 주제마다 바뀌는 하늘색, 보라색, 밤하늘 배경. 유아용 학습 게임, 그림 카드 퀴즈.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@
 html,body{margin:0}
 body{--bg:light-dark(#2f62dc,#0c1842);--bg2:light-dark(#2453c4,#091233);word-break:keep-all;background:linear-gradient(180deg,var(--bg),var(--bg2));min-height:100svh;color:#fff;font:18px/1.5 "Jua","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
 body[data-th=solomon]{--bg:light-dark(#7a2f9e,#2a0f3d);--bg2:light-dark(#5a1f7d,#1a0828);--soft:light-dark(#f4ebff,#33204d);--card:light-dark(#fff,#24143a)}
-body[data-th=space],body[data-th=stars]{--bg:#111a55;--bg2:#050824;--soft:light-dark(#e9ecff,#1c2560);--card:light-dark(#fff,#121a4a);background:radial-gradient(1.6px 1.6px at 30px 40px,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 140px 90px,#fff 60%,transparent),radial-gradient(1.8px 1.8px at 90px 170px,#ffe9a8 60%,transparent),radial-gradient(1.2px 1.2px at 200px 20px,#cfe0ff 60%,transparent),linear-gradient(180deg,var(--bg),var(--bg2));background-size:230px 210px,230px 210px,230px 210px,230px 210px,auto}
+body[data-th=space],body[data-th=stars],body[data-th=blackhole],body[data-th=moon],body[data-th=const]{--bg:#111a55;--bg2:#050824;--soft:light-dark(#e9ecff,#1c2560);--card:light-dark(#fff,#121a4a);background:radial-gradient(1.6px 1.6px at 30px 40px,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 140px 90px,#fff 60%,transparent),radial-gradient(1.8px 1.8px at 90px 170px,#ffe9a8 60%,transparent),radial-gradient(1.2px 1.2px at 200px 20px,#cfe0ff 60%,transparent),linear-gradient(180deg,var(--bg),var(--bg2));background-size:230px 210px,230px 210px,230px 210px,230px 210px,auto}
 button{font:inherit;cursor:pointer;color:inherit}
 button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 .wrap{max-width:900px;margin:0 auto;padding:18px max(16px,4vw) 40px}
@@ -153,6 +153,26 @@ function cmp(R,c1,c2,name,cap){let s=SKY;
  else{s+=orb(50,172,132,c1,c2)+`<circle cx="50" cy="24" r="${Math.max(.6,132/R).toFixed(2)}" fill="#ffe27a"/><circle cx="50" cy="24" r="5" fill="none" stroke="#ffe27a" stroke-width="1" stroke-dasharray="2 2"/>`+T(50,14,8,'이 점이 태양!','#ffe27a')+T(50,74,13,name,'#fff')}
  return s+T(50,R>60?88:95,7.5,cap,'#ffe27a')}
 const LADDER=[['프록시마',.15,'#ff7a5a','0.15배'],['태양',1,'#ffe27a','1배'],['시리우스',1.7,'#e9f2ff','약 1.7배'],['견우성',2,'#f4f7ff','약 2배'],['아크투르스',25,'#ffb35a','약 25배'],['북극성',40,'#fff3c4','약 40배'],['알데바란',45,'#ff9a4a','약 45배'],['리겔',80,'#a9c8ff','약 80배'],['데네브',200,'#e3eeff','약 200배'],['안타레스',700,'#ff5a3a','약 700배'],['방패자리 UY',1000,'#ff6a4a','1000배 넘게']];
+
+const DK='#2a3160',LT='#fff3c4';
+function moonDisk(cx,cy,r,k){let s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${DK}" stroke="#4a5590" stroke-width="${(r*.03).toFixed(2)}"/>`;
+ const cr=f=>`M${cx},${cy-r} A${r},${r} 0 0 1 ${cx},${cy+r} A${(r*f).toFixed(2)},${r} 0 0 ${f>=0?0:1} ${cx},${cy-r}Z`;
+ let p='';if(k==='full')p=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${LT}"/><circle cx="${cx-r*.3}" cy="${cy-r*.2}" r="${r*.16}" fill="#efe0a8"/><circle cx="${cx+r*.25}" cy="${cy+r*.3}" r="${r*.2}" fill="#efe0a8"/><circle cx="${cx+r*.35}" cy="${cy-r*.35}" r="${r*.1}" fill="#efe0a8"/>`;
+ else if(k==='waxC')p=`<path d="${cr(.55)}" fill="${LT}"/>`;else if(k==='first')p=`<path d="M${cx},${cy-r} A${r},${r} 0 0 1 ${cx},${cy+r}Z" fill="${LT}"/>`;
+ else if(k==='last')p=`<path d="M${cx},${cy-r} A${r},${r} 0 0 0 ${cx},${cy+r}Z" fill="${LT}"/>`;else if(k==='wanC')p=`<g transform="translate(${2*cx},0) scale(-1,1)"><path d="${cr(.55)}" fill="${LT}"/></g>`;
+ return s+p}
+const mtile=(k,cap)=>SKY+`<circle cx="16" cy="16" r=".9" fill="#fff"/><circle cx="84" cy="22" r=".8" fill="#fff"/><circle cx="80" cy="86" r=".9" fill="#fff"/>`+moonDisk(50,cap?44:50,cap?30:34,k)+(cap?T(50,92,9,cap,'#ffe27a'):'');
+function con(st,ln,hl,cap,extra){let s=SKY+(extra||'')+`<g stroke="#9ec2ff" stroke-width="1.1" opacity=".75">`+ln.map(([a,b])=>`<line x1="${st[a][0]}" y1="${st[a][1]}" x2="${st[b][0]}" y2="${st[b][1]}"/>`).join('')+'</g>';
+ s+=st.map(([x,y,c,r])=>`<circle cx="${x}" cy="${y}" r="${(r||2.2)*2}" fill="${c||'#fff'}" opacity=".2"/><circle cx="${x}" cy="${y}" r="${r||2.2}" fill="${c||'#fff'}"/>`).join('');
+ return s+(cap?T(50,96,8,cap,'#ffe27a'):'')}
+const DIP=[[10,40],[24,34],[36,36],[48,42],[52,58],[74,62],[76,40]],DIPL=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]];
+const CAS=[[10,40],[28,62],[46,44],[66,64],[88,36]],CASL=[[0,1],[1,2],[2,3],[3,4]];
+const ORI=[[30,18,'#ffa060',3.2],[68,22],[42,50],[50,48],[58,46],[34,80],[70,82,'#a9c8ff',3.2]],ORIL=[[0,1],[0,2],[1,4],[2,3],[3,4],[2,5],[4,6]];
+const CYG=[[50,10,'#e3eeff',3],[50,40],[50,86],[16,32],[84,48]],CYGL=[[0,1],[1,2],[3,1],[1,4]];
+const SCO=[[58,8],[66,16],[68,26],[52,22],[40,30,'#ff5a3a',3.2],[34,42],[32,56],[36,70],[46,80],[60,82],[70,74],[74,64],[68,58]],SCOL=[[0,3],[1,3],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,10],[10,11],[11,12]];
+const LEO=[[28,64,'#e3eeff',3],[30,48],[38,36],[50,30],[58,36],[48,52],[70,50],[88,62],[68,66]],LEOL=[[0,1],[1,2],[2,3],[3,4],[1,5],[5,6],[6,7],[7,8],[8,5]];
+const bhP=(cx,cy,r)=>`<g transform="translate(${cx},${cy})"><ellipse rx="${r*2.3}" ry="${r*.55}" fill="none" stroke="#ff9a3a" stroke-width="${r*.32}" opacity=".9"/><ellipse rx="${r*1.7}" ry="${r*.38}" fill="none" stroke="#ffe27a" stroke-width="${r*.12}"/><circle r="${r*1.12}" fill="none" stroke="#ffcf6a" stroke-width="${r*.14}"/><circle r="${r}" fill="#000"/><path d="M${-r*2.3},0 A${r*2.3},${r*.55} 0 0 0 ${r*2.3},0" fill="none" stroke="#ffb04a" stroke-width="${r*.32}"/></g>`;
+const kid=(t)=>person({skin:'#f2c79b',hair:'#3b2414',robe:'#ffc93c',t});
 const P={
 bolt:()=>BOLT+'<polygon points="58,6 22,56 34,56 62,10" fill="#fff3c4" opacity=".7"/>',
 zeus:()=>`<path d="M14,98 C16,76 30,68 50,68 C70,68 84,76 86,98Z" fill="#f4f6ff" stroke="#b9c3e6" stroke-width="2"/><path d="M18,98 C22,82 30,76 38,74 L30,98Z" fill="#3d6fe0"/><circle cx="50" cy="42" r="21" fill="#f2c79b"/><g fill="#fff" stroke="#c9d2ee" stroke-width="1.5"><circle cx="31" cy="36" r="8"/><circle cx="69" cy="36" r="8"/><circle cx="32" cy="50" r="8"/><circle cx="68" cy="50" r="8"/><circle cx="36" cy="62" r="9"/><circle cx="64" cy="62" r="9"/><circle cx="50" cy="68" r="11"/><circle cx="43" cy="60" r="8"/><circle cx="57" cy="60" r="8"/></g><path d="M41,54 Q50,49 59,54 Q50,58 41,54Z" fill="#fff" stroke="#c9d2ee" stroke-width="1.5"/><path d="M44,59 Q50,63 56,59" fill="none" stroke="#a24a3a" stroke-width="2.5" stroke-linecap="round"/><circle cx="42" cy="42" r="2.8" fill="#15204a"/><circle cx="58" cy="42" r="2.8" fill="#15204a"/><path d="M36,36 L46,34 M54,34 L64,36" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M30,26 L34,10 L42,20 L50,6 L58,20 L66,10 L70,26Z" fill="#ffc93c" stroke="#b7791f" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="20" r="3" fill="#e2493b"/><g transform="translate(70,50) scale(.36)">${BOLT}</g>`,
@@ -213,6 +233,42 @@ aldebaranI:()=>sic('#ffad6a','#d2581f',22),
 flatStar:()=>`<rect width="100" height="100" rx="16" fill="#0d1446"/><g transform="translate(50,50) scale(1.35,.85)">${orb(0,0,26,'#ffffff','#b9c8e8')}</g>`,
 boxStar:()=>`<rect width="100" height="100" rx="16" fill="#0d1446"/><rect x="24" y="24" width="52" height="52" rx="4" fill="#e9eefc"/>`,
 triStar:()=>`<rect width="100" height="100" rx="16" fill="#0d1446"/><polygon points="50,18 84,80 16,80" fill="#e9eefc"/>`,
+
+bh:()=>SKY+`<circle cx="12" cy="14" r=".9" fill="#fff"/><circle cx="88" cy="80" r=".9" fill="#fff"/><circle cx="84" cy="12" r=".7" fill="#fff"/>`+bhP(50,50,17),
+bhBorn:()=>SKY+star5(24,46,20,'#ffcf6a')+orb(24,46,9,'#fff','#ffb04a')+`<path d="M46,46 H60 M54,40 L60,46 L54,52" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>`+bhP(80,46,7)+T(24,80,8,'큰 별 쾅!','#ffe27a')+T(80,80,8,'블랙홀','#fff'),
+marble:()=>SKY+orb(26,44,20,'#6fc0ff','#1d5fb5','<path d="M10,36 C18,26 30,30 28,40 C26,48 16,46 12,52Z M30,48 C38,44 44,52 40,60 C36,64 30,58 30,48Z" fill="#43b05c"/>')+`<path d="M52,44 H66 M60,38 L66,44 L60,50" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>`+orb(80,44,3,'#555','#000')+`<circle cx="80" cy="44" r="7" fill="none" stroke="#ffe27a" stroke-width="1" stroke-dasharray="2 2"/>`+T(26,78,8,'지구','#fff')+T(80,62,8,'구슬만큼!','#ffe27a'),
+horizon:()=>SKY+`<circle cx="50" cy="50" r="30" fill="none" stroke="#e2493b" stroke-width="1.4" stroke-dasharray="3 2"/>`+bhP(50,50,12)+`<g transform="translate(86,20) rotate(45)"><path d="M0,-8 C4,-4 4,4 3,8 H-3 C-4,4 -4,-4 0,-8Z" fill="#fff"/><path d="M-3,8 L-5,12 L0,10 L5,12 L3,8Z" fill="#ffc93c"/><circle cy="-2" r="1.6" fill="#5aa0ff"/></g>`+T(50,92,8,'이 선 안으로 가면 못 나와요','#ffe27a'),
+noodle:()=>SKY+bhP(80,50,9)+`<path d="M6,50 C14,40 22,60 30,50 S46,40 54,50 S62,58 66,50" stroke="#ffd2a0" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="8" cy="49" r="6" fill="#f2c79b"/><circle cx="6" cy="47" r="1.2" fill="#15204a"/><circle cx="10" cy="47" r="1.2" fill="#15204a"/><path d="M6,52 q2,2 4,0" stroke="#a24a3a" stroke-width="1" fill="none"/>`+T(40,82,8,'국수처럼 쭈욱~','#ffe27a'),
+galaxy:()=>{let s=SKY;for(let i=0;i<260;i++){const arm=i%2,t=(i/2)/130*4.2,r=4+t*10,a=t+arm*Math.PI;const x=50+Math.cos(a)*r*1.05+(Math.sin(i*12.9)*2.2),y=48+Math.sin(a)*r*.62+(Math.cos(i*7.3)*1.6);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(.5+((i*37)%10)/14).toFixed(2)}" fill="${i%5?'#cfe0ff':'#ffe9a8'}" opacity=".85"/>`}return s+`<circle cx="50" cy="48" r="8" fill="#ffe9a8" opacity=".35"/>`+bhP(50,48,2.6)+`<circle cx="76" cy="62" r="2" fill="#ffe27a"/><path d="M76,64 L80,74" stroke="#ffe27a" stroke-width=".8"/>`+T(84,80,7,'태양은 여기쯤','#ffe27a')+T(50,20,8,'우리 은하 한가운데','#fff')},
+donut:()=>{const g='dg'+(uid++);return SKY+`<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8461a"/><stop offset="1" stop-color="#ffd27a"/></linearGradient></defs><circle cx="50" cy="48" r="26" fill="none" stroke="#ff8a3a" stroke-width="16" opacity=".25"/><circle cx="50" cy="48" r="24" fill="none" stroke="url(#${g})" stroke-width="11"/><circle cx="50" cy="48" r="17" fill="#000"/>`+T(50,90,8,'2019년 첫 블랙홀 사진','#ffe27a')},
+safeEarth:()=>SKY+orb(42,52,30,'#6fc0ff','#1d5fb5','<path d="M20,36 C30,26 42,30 40,40 C38,50 26,48 22,56Z M48,58 C58,52 70,58 66,70 C62,78 52,74 48,58Z" fill="#43b05c"/>')+`<circle cx="34" cy="48" r="2.4" fill="#15204a"/><circle cx="50" cy="48" r="2.4" fill="#15204a"/><path d="M34,58 Q42,66 50,58" stroke="#15204a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`+bhP(88,14,2.4)+T(78,30,7,'아주 멀리','#ffe27a'),
+balloon:()=>`<rect width="100" height="100" rx="16" fill="#cdeaff"/><ellipse cx="50" cy="42" rx="24" ry="28" fill="#ef4f6a"/><path d="M46,70 L54,70 L50,76Z" fill="#c23a52"/><path d="M50,76 C46,84 56,88 50,96" stroke="#7a8fbf" stroke-width="2" fill="none"/><ellipse cx="40" cy="32" rx="5" ry="8" fill="#fff" opacity=".5"/>`,
+kidIco:()=>`<rect width="100" height="100" rx="16" fill="#e8efff"/>`+kid(''),
+house:()=>`<rect width="100" height="100" rx="16" fill="#cdeaff"/><path d="M14,50 L50,18 L86,50Z" fill="#e2493b"/><rect x="22" y="50" width="56" height="38" fill="#fff3d6"/><rect x="44" y="64" width="14" height="24" fill="#8a5a2e"/><rect x="28" y="58" width="12" height="12" fill="#9ec2ff"/>`,
+marbleI:()=>`<rect width="100" height="100" rx="16" fill="#0d1446"/>`+orb(50,50,22,'#9ec2ff','#1d4fd6','<path d="M30,40 C44,30 60,60 72,48" stroke="#fff" stroke-width="5" fill="none" opacity=".6"/>'),
+reflect:()=>SKY+orb(0,50,22,SUN1,SUN2)+`<g stroke="#ffe27a" stroke-width="1.2" stroke-dasharray="3 2"><line x1="24" y1="40" x2="70" y2="26"/><line x1="24" y1="56" x2="70" y2="30"/></g><path d="M70,34 L42,70" stroke="#fff3c4" stroke-width="1.4" stroke-dasharray="3 2"/>`+moonDisk(74,28,10,'first')+orb(38,76,10,'#6fc0ff','#1d5fb5')+T(10,80,8,'태양','#ffe27a')+T(74,50,8,'달','#fff')+T(38,96,8,'지구','#fff'),
+cycle:()=>SKY+[['waxC','초승달'],['first','상현달'],['full','보름달'],['last','하현달'],['wanC','그믐달']].map(([k,n],i)=>moonDisk(12+i*19,42,8,k)+T(12+i*19,62,6.5,n,'#fff')).join('')+`<path d="M8,74 H92 M86,70 L92,74 L86,78" stroke="#ffe27a" stroke-width="1.4" fill="none"/>`+T(50,88,8,'약 한 달마다 다시 처음부터','#ffe27a'),
+mWaxC:()=>mtile('waxC','저녁 서쪽 하늘'),
+mFirst:()=>mtile('first','오른쪽이 밝은 반달'),
+mFull:()=>mtile('full','동그란 보름달'),
+mLast:()=>mtile('last','왼쪽이 밝은 반달'),
+mWanC:()=>mtile('wanC','새벽 동쪽 하늘'),
+mNew:()=>mtile('new','달이 안 보여요'),
+qWaxC:()=>mtile('waxC'),qFirst:()=>mtile('first'),qFull:()=>mtile('full'),qLast:()=>mtile('last'),
+rabbitMoon:()=>SKY+moonDisk(50,48,38,'full')+`<g fill="#c9b67a"><ellipse cx="40" cy="58" rx="9" ry="7"/><circle cx="36" cy="48" r="5"/><ellipse cx="33" cy="37" rx="1.8" ry="7" transform="rotate(-15 33 37)"/><ellipse cx="38" cy="37" rx="1.8" ry="7" transform="rotate(8 38 37)"/><rect x="58" y="56" width="10" height="10" rx="2"/><rect x="48" y="38" width="2" height="22" transform="rotate(30 49 49)"/></g>`,
+rabbit:()=>`<rect width="100" height="100" rx="16" fill="#e8efff"/><g fill="#fff" stroke="#c9d2ee" stroke-width="2"><ellipse cx="40" cy="22" rx="6" ry="18"/><ellipse cx="58" cy="22" rx="6" ry="18"/><ellipse cx="50" cy="72" rx="24" ry="20"/><circle cx="50" cy="44" r="16"/></g><ellipse cx="40" cy="22" rx="3" ry="12" fill="#ffc2cc"/><ellipse cx="58" cy="22" rx="3" ry="12" fill="#ffc2cc"/><circle cx="44" cy="42" r="2.2" fill="#15204a"/><circle cx="56" cy="42" r="2.2" fill="#15204a"/><circle cx="50" cy="48" r="2" fill="#f28a9a"/>`,
+astronaut:()=>`<rect width="100" height="100" rx="16" fill="#0d1446"/><path d="M0,82 Q50,70 100,82 V100 H0Z" fill="#b9bcc6"/><circle cx="20" cy="88" r="3" fill="#9a9da8"/><rect x="72" y="30" width="2" height="44" fill="#ccc"/><rect x="74" y="30" width="18" height="12" fill="#e2493b"/><rect x="74" y="30" width="8" height="6" fill="#2f62dc"/><rect x="34" y="48" width="28" height="30" rx="6" fill="#fff"/><rect x="28" y="50" width="8" height="18" rx="3" fill="#eee"/><rect x="60" y="50" width="8" height="18" rx="3" fill="#eee"/><rect x="36" y="76" width="10" height="10" rx="2" fill="#eee"/><rect x="50" y="76" width="10" height="10" rx="2" fill="#eee"/><circle cx="48" cy="36" r="15" fill="#fff"/><rect x="38" y="30" width="20" height="12" rx="6" fill="#e0a000"/><rect x="41" y="32" width="6" height="3" rx="1.5" fill="#fff6c0"/>`,
+bulb:()=>`<rect width="100" height="100" rx="16" fill="#fff6d6"/><circle cx="50" cy="40" r="22" fill="#ffe27a" stroke="#e0a000" stroke-width="2"/><rect x="40" y="60" width="20" height="16" rx="3" fill="#9aa6c9"/><path d="M42,66 H58 M42,71 H58" stroke="#6a7090" stroke-width="2"/><path d="M44,44 L48,36 L52,44 L56,36" stroke="#b7791f" stroke-width="2" fill="none"/>`,
+fire:()=>`<rect width="100" height="100" rx="16" fill="#ffe7d6"/><path d="M50,12 C62,30 76,40 72,62 C68,82 32,82 28,62 C26,46 40,40 42,28 C48,38 52,40 50,12Z" fill="#ff7a2a"/><path d="M50,40 C56,52 64,58 60,70 C56,80 44,80 40,70 C38,62 46,58 50,40Z" fill="#ffd23a"/>`,
+conIdea:()=>con([[20,30],[36,22],[52,30],[64,48],[80,40],[58,70],[30,64]],[[0,1],[1,2],[2,3],[3,4],[3,5],[2,6]],0,'별을 이으면 그림이 돼요')+`<path d="M18,72 Q40,60 70,78" stroke="#fff" stroke-width=".6" fill="none" opacity="0"/>`,
+dipper:()=>con(DIP,DIPL,0,'북두칠성 (국자 모양)'),
+dipperPol:()=>con([...DIP,[78,6,'#fff6d0',3]],DIPL,0,'북극성 찾기',`<line x1="74" y1="62" x2="78" y2="6" stroke="#ffe27a" stroke-width="1" stroke-dasharray="2 2"/>`)+T(88,10,7,'북극성','#fff'),
+cassio:()=>con(CAS,CASL,0,'카시오페이아 (W 모양)'),
+orion:()=>con(ORI,ORIL,0,'오리온 (허리띠 별 셋)')+T(22,12,6.5,'베텔게우스','#ffa060')+T(82,80,6.5,'리겔','#a9c8ff'),
+scorpius:()=>con(SCO,SCOL,0,'전갈자리 (S 모양)')+T(22,30,6.5,'안타레스','#ff8a6a'),
+cygnus:()=>con(CYG,CYGL,0,'백조자리 (십자가 모양)')+T(66,12,6.5,'데네브','#fff'),
+leo:()=>con(LEO,LEOL,0,'사자자리 (거꾸로 물음표)')+T(16,74,6.5,'레굴루스','#fff'),
+cDip:()=>con(DIP,DIPL),cCas:()=>con(CAS,CASL),cOri:()=>con(ORI,ORIL),cSco:()=>con(SCO,SCOL),cCyg:()=>con(CYG,CYGL),cLeo:()=>con(LEO,LEOL),
 sunEarth:()=>`<rect width="100" height="100" fill="#0d1446"/>`+orb(30,50,44,'#ffe27a','#f28a0c')+`<circle cx="88" cy="50" r="1.4" fill="#3aa0ff"/><circle cx="88" cy="50" r="5" fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="2 2"/>`+T(88,66,8,'지구','#fff')+T(30,54,10,'태양','#7a3a00'),
 row:()=>{const L=[['수',2.5,'#b9b4ac','#7d7871'],['금',4,'#f3d9a0','#c99a50'],['지',4.2,'#6fc0ff','#1d5fb5'],['화',3.2,'#f08a5a','#b0432a'],['목',10,'#f3dcbc','#c98a52'],['토',8.5,'#f5e2a8','#c9a35a'],['천',6,'#bff0f5','#5fbfcc'],['해',6,'#7aa4ff','#2a4fc8']];let g='',x=0;L.forEach(([n,r,c1,c2])=>{const ext=n==='토'?r*1.8:r;x+=ext;if(n==='토')g+=`<ellipse cx="${x}" cy="0" rx="${r*1.8}" ry="${r*.45}" fill="none" stroke="#e8d39a" stroke-width="1.6"/>`;g+=orb(x,0,r,c1,c2)+`@${x}@`;x+=ext+2.4});const k=78/x;g=g.replace(/@([\d.]+)@/g,(m,v)=>T(+v,22,8,'',''));let i=0;g=g.replace(/<text([^>]*)><\/text>/g,(m,a)=>`<text${a}>${L[i++][0]}</text>`).replace(/fill="#15204a"/g,'fill="#fff"').replace(/stroke="#fff" stroke-width="2.5"/g,'stroke="#0d1446" stroke-width="2.5"');return `<rect width="100" height="100" fill="#0d1446"/><path d="M0,10 A60,60 0 0 1 0,90" fill="#ffc93c"/>${T(6,54,7,'태양','#7a3a00')}<g transform="translate(19,46) scale(${k.toFixed(3)})">${g}</g>`},
 earth:()=>orb(50,50,40,'#6fc0ff','#1d5fb5','<path d="M20,30 C30,18 46,22 44,34 C42,46 28,44 24,54 C18,50 14,40 20,30Z M56,52 C66,44 82,50 80,62 C78,76 64,82 58,72 C54,66 50,58 56,52Z M60,14 C68,12 74,18 70,22 C64,24 58,20 60,14Z" fill="#43b05c"/><ellipse cx="50" cy="12" rx="22" ry="5" fill="#fff" opacity=".8"/>'),
@@ -225,8 +281,8 @@ deneb:()=>`<rect width="100" height="100" fill="#0d1446"/>`+orb(50,172,132,'#fff
 triangle:()=>`<rect width="100" height="100" fill="#0d1446"/><path d="M26,22 L76,34 L50,84Z" fill="#ffc93c" fill-opacity=".08" stroke="#ffc93c" stroke-width="1.2" stroke-dasharray="3 2"/>`+star5(26,22,6,'#fff')+star5(76,34,6,'#cfe0ff')+star5(50,84,5,'#fff6d6')+T(26,40,8,'직녀성','#fff')+T(76,50,8,'데네브','#fff')+T(50,98,7,'견우성','#fff')+`<circle cx="14" cy="70" r=".8" fill="#fff"/><circle cx="88" cy="80" r=".8" fill="#fff"/><circle cx="60" cy="10" r=".8" fill="#fff"/>`,
 betel:()=>`<rect width="100" height="100" fill="#0d1446"/>`+orb(50,190,150,'#ffb36b','#d2452a')+`<circle cx="50" cy="26" r=".5" fill="#ffe27a"/><circle cx="50" cy="26" r="5" fill="none" stroke="#ffe27a" stroke-width="1" stroke-dasharray="2 2"/>`+T(50,15,8,'태양은 여기 콩알만큼!','#ffe27a')+T(50,74,13,'베텔게우스','#fff')+T(50,88,8,'태양보다 약 700배 커요','#fff')
 };
-const NUM=t=>`<rect x="6" y="14" width="88" height="72" rx="18" fill="#fff" stroke="#d6b36a" stroke-width="3"/><text x="50" y="${t.length>4?60:64}" font-size="${t.length>4?24:32}" text-anchor="middle" fill="#7a2f9e" font-family="Jua,sans-serif">${t}</text>`;
-const DARK=new Set(['sunEarth','row','deneb','triangle','betel','dream','colors','sirius','polaris','couple','proxima','arcturus','aldebaran','rigel','antares','uy','ladder']);
+const NUM=t=>`<rect x="6" y="14" width="88" height="72" rx="18" fill="#fff" stroke="#d6b36a" stroke-width="3"/><text x="50" y="${(50+Math.min(32,76/t.length)*.36).toFixed(1)}" font-size="${Math.min(32,76/t.length).toFixed(1)}" text-anchor="middle" fill="#7a2f9e" font-family="Jua,sans-serif">${t}</text>`;
+const DARK=new Set(['bh','bhBorn','marble','horizon','noodle','galaxy','donut','safeEarth','reflect','cycle','mWaxC','mFirst','mFull','mLast','mWanC','mNew','rabbitMoon','conIdea','dipper','dipperPol','cassio','orion','scorpius','cygnus','leo','sunEarth','row','deneb','triangle','betel','dream','colors','sirius','polaris','couple','proxima','arcturus','aldebaran','rigel','antares','uy','ladder']);
 const svg=(k,label)=>`<svg viewBox="0 0 100 100"${label?` role="img" aria-label="${label}"`:' aria-hidden="true"'}>${k.startsWith('#')?NUM(k.slice(1)):P[k]()}</svg>`;
 const speaker=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 
@@ -317,7 +373,65 @@ quiz:[
 {q:'황소자리에서 황소의 눈처럼 빛나는 별은?',a:['aldebaranI','알데바란'],w:[['polarisI','북극성'],['rigelI','리겔']]},
 {q:'안타레스는 태양보다 약 몇 배 클까요?',a:['#700배','약 700배'],w:[['#7배','7배'],['#절반','태양의 절반']]},
 {q:'아주 빨리 도는 견우별은 어떤 모양일까요?',a:['flatStar','옆으로 납작'],w:[['boxStar','네모'],['triStar','세모']]},
-{q:'이 중에서 가장 큰 별은?',a:['uy','방패자리 UY'],w:[['yellowStar','태양'],['siriusI','시리우스']]}]}
+{q:'이 중에서 가장 큰 별은?',a:['uy','방패자리 UY'],w:[['yellowStar','태양'],['siriusI','시리우스']]}]},
+blackhole:{name:'블랙홀',title:'블랙홀 탐험 퀴즈',ico:'bh',prize:'별',mark:'star',end:'safeEarth',
+pages:[
+{p:'bh',t:'블랙홀이 뭐야?',x:'블랙홀은 구멍이 아니라, 아주아주 무거운 것이 꽉꽉 뭉쳐 있는 곳이에요. 끌어당기는 힘이 너무 세서 빛조차 빠져나오지 못해요. 그래서 까맣게 보여요.'},
+{p:'bhBorn',t:'블랙홀은 어떻게 생길까?',x:'태양보다 훨씬 큰 별이 나이가 들면 마지막에 쾅! 하고 폭발해요. 그때 남은 가운데 부분이 꽉 쪼그라들면 블랙홀이 될 수 있어요.'},
+{p:'marble',t:'지구를 구슬만큼 누르면?',x:'지구를 꾹꾹 눌러서 구슬(약 2센티미터)만큼 작게 만들면 블랙홀이 된대요. 그만큼 엄청나게 꽉 뭉쳐야 블랙홀이 돼요.'},
+{p:'horizon',t:'돌아올 수 없는 선',x:'블랙홀 둘레에는 "사건의 지평선"이라는 보이지 않는 선이 있어요. 이 선 안으로 들어가면 빛도, 로켓도 다시는 나올 수 없어요.'},
+{p:'noodle',t:'국수처럼 쭈욱~',x:'블랙홀에 아주 가까이 가면 가까운 쪽이 훨씬 세게 당겨져서, 몸이 국수처럼 길쭉하게 늘어난대요. 과학자들은 이걸 "스파게티 효과"라고 불러요.'},
+{p:'galaxy',t:'우리 은하 한가운데',x:'우리 태양이 사는 우리 은하 한가운데에도 커다란 블랙홀이 있어요. 이름은 "궁수자리 A별"이고, 태양 약 400만 개만큼 무거워요.'},
+{p:'donut',t:'블랙홀 사진을 찍었어요!',x:'2019년, 전 세계 여러 망원경이 힘을 합쳐 처음으로 블랙홀 사진을 찍었어요. 가운데는 까맣고 둘레는 반짝이는 도넛 모양이었어요.'},
+{p:'safeEarth',t:'걱정하지 않아도 돼요',x:'블랙홀은 아주아주 멀리 있어서 지구를 빨아들이지 않아요. 그리고 우리 태양은 블랙홀이 되기에는 너무 가벼워서 블랙홀이 되지 않아요.'}],
+quiz:[
+{q:'블랙홀은 왜 까맣게 보일까요?',a:['bh','빛도 못 빠져나와서'],w:[['bulb','전구가 꺼져서'],['moon','밤이라서']]},
+{q:'블랙홀은 무엇에서 생길까요?',a:['bhBorn','아주 큰 별'],w:[['cloud','구름'],['qFull','달']]},
+{q:'처음 찍은 블랙홀 사진은 어떤 모양?',a:['donut','도넛 모양'],w:[['boxStar','네모'],['star','별 모양']]},
+{q:'블랙홀에 가까이 가면 몸이 어떻게 될까요?',a:['noodle','국수처럼 길쭉'],w:[['balloon','풍선처럼 둥글'],['kidIco','그대로']]},
+{q:'지구를 무엇만큼 누르면 블랙홀이 될까요?',a:['marbleI','구슬'],w:[['house','집'],['mountain','산']]},
+{q:'우리 은하 한가운데에는 무엇이 있을까요?',a:['galaxy','커다란 블랙홀'],w:[['qFull','커다란 달'],['wave','바다']]},
+{q:'우리 태양도 블랙홀이 될까요?',a:['#아니요','아니요, 너무 가벼워요'],w:[['#내일','내일 돼요'],['#벌써','벌써 됐어요']]}]},
+moon:{name:'달 모양',title:'달님 모양 퀴즈',ico:'qFull',prize:'별',mark:'star',end:'rabbitMoon',
+pages:[
+{p:'reflect',t:'달은 거울처럼 빛나요',x:'달은 스스로 빛나지 않아요. 태양 빛을 받아서 거울처럼 반사해서 밝게 보이는 거예요.'},
+{p:'cycle',t:'달 모양이 바뀌는 이유',x:'달은 약 한 달에 한 번 지구 둘레를 돌아요. 그때 햇빛 받는 쪽이 우리에게 얼마나 보이는지에 따라 모양이 달라 보여요.'},
+{p:'mNew',t:'달이 숨었어요',x:'달이 태양과 같은 쪽에 있으면 빛나는 쪽이 우리 반대편을 보고 있어서 달이 거의 안 보여요. 이 달을 "삭"이라고 해요.'},
+{p:'mWaxC',t:'눈썹 같은 초승달',x:'며칠 지나면 해 질 녘 서쪽 하늘에 손톱이나 눈썹처럼 가느다란 초승달이 떠요. 오른쪽이 밝아요.'},
+{p:'mFirst',t:'오른쪽 반달, 상현달',x:'약 일주일 뒤에는 오른쪽 반이 밝은 반달이 돼요. 이 달을 상현달이라고 해요.'},
+{p:'mFull',t:'동그란 보름달',x:'약 보름(15일)이 지나면 동그랗게 꽉 찬 보름달이 돼요. 추석과 정월 대보름에 보는 달이에요. 소원을 빌어 볼까요?'},
+{p:'mLast',t:'왼쪽 반달, 하현달',x:'보름달이 지나면 달이 다시 조금씩 작아져요. 왼쪽 반이 밝은 반달을 하현달이라고 해요. 늦은 밤과 새벽에 잘 보여요.'},
+{p:'mWanC',t:'새벽의 그믐달',x:'마지막에는 새벽 동쪽 하늘에 왼쪽이 밝은 가느다란 그믐달이 떠요. 그다음엔 다시 처음부터 시작해요.'},
+{p:'rabbitMoon',t:'달 속의 토끼',x:'옛날 우리 조상들은 보름달의 어두운 무늬를 보고 "토끼가 방아를 찧고 있네!" 했어요. 사실 어두운 부분은 아주 오래전에 생긴 평평하고 넓은 땅이에요.'},
+{p:'astronaut',t:'달에 간 사람들',x:'1969년, 아폴로 11호를 타고 간 닐 암스트롱이 처음으로 달에 발자국을 남겼어요. 달에는 바람이 없어서 그 발자국이 지금도 남아 있을 거래요.'}],
+quiz:[
+{q:'달은 어떻게 빛날까요?',a:['sun','햇빛을 받아서'],w:[['bulb','전구가 있어서'],['fire','불이 나서']]},
+{q:'동그랗게 꽉 찬 달은?',a:['qFull','보름달'],w:[['qFirst','상현달'],['qWaxC','초승달']]},
+{q:'눈썹처럼 가느다란 저녁 달은?',a:['qWaxC','초승달'],w:[['qFull','보름달'],['qLast','하현달']]},
+{q:'오른쪽이 밝은 반달, 상현달은?',a:['qFirst','상현달'],w:[['qLast','하현달'],['qFull','보름달']],hide:1},
+{q:'달 모양이 처음으로 돌아오려면 얼마나 걸릴까요?',a:['#약 한 달','약 한 달'],w:[['#하루','하루'],['#1년','1년']]},
+{q:'추석에 뜨는 달은?',a:['qFull','보름달'],w:[['qWaxC','초승달'],['qLast','하현달']]},
+{q:'우리 옛이야기에서 달 속에 사는 동물은?',a:['rabbit','토끼'],w:[['eagle','독수리'],['owl','부엉이']]},
+{q:'달에 처음 발자국을 남긴 사람은?',a:['astronaut','닐 암스트롱'],w:[['zeus','제우스'],['solomon','솔로몬']]}]},
+const:{name:'별자리',title:'별자리 그림 맞추기',ico:'cDip',prize:'별',mark:'star',end:'dipperPol',
+pages:[
+{p:'conIdea',t:'별자리가 뭐야?',x:'옛날 사람들은 밝은 별들을 선으로 이어서 곰, 사냥꾼, 전갈 같은 그림을 상상했어요. 이걸 별자리라고 해요. 지금 하늘에는 정해진 별자리가 88개 있어요.'},
+{p:'dipper',t:'국자 모양, 북두칠성',x:'일곱 개 별이 국자 모양으로 늘어선 북두칠성이에요. 사실은 큰곰자리의 꼬리와 엉덩이 부분이에요. 봄밤 북쪽 하늘 높이 보여요.'},
+{p:'dipperPol',t:'북두칠성으로 북극성 찾기',x:'국자 끝 두 별 사이 거리를 다섯 번 쭉 이어 가면 북극성이 나와요! 길을 잃었을 때 북쪽을 찾는 방법이에요.'},
+{p:'cassio',t:'W 모양, 카시오페이아',x:'알파벳 W처럼 생긴 별자리예요. 그리스 신화에서 "우리 딸이 세상에서 제일 예뻐!" 하고 자랑한 왕비 카시오페이아예요. 북극성을 사이에 두고 북두칠성과 마주 보고 있어요.'},
+{p:'orion',t:'겨울 사냥꾼, 오리온',x:'겨울밤의 사냥꾼 오리온이에요. 가운데 허리띠 별 세 개가 나란히 있어서 찾기 쉬워요. 어깨에는 빨간 베텔게우스, 발에는 파란 리겔이 빛나요.'},
+{p:'scorpius',t:'여름의 전갈자리',x:'S자처럼 꼬부라진 전갈이에요. 심장에서 빨간 안타레스가 빛나요. 신화에서 전갈이 오리온을 물었대요. 그래서 오리온은 전갈을 피해 겨울에만 나오고, 둘은 같이 볼 수 없어요.'},
+{p:'cygnus',t:'은하수 위의 백조자리',x:'여름 은하수 위를 날아가는 백조예요. 십자가 모양이라 "북쪽 십자가"라고도 불러요. 꼬리에서 데네브가 빛나요.'},
+{p:'leo',t:'봄의 사자자리',x:'물음표를 거꾸로 뒤집은 것 같은 모양이 사자 머리예요. 사자의 심장에는 밝은 별 레굴루스가 있어요.'}],
+quiz:[
+{q:'국자 모양 북두칠성을 찾아보세요!',a:['cDip','북두칠성'],w:[['cCas','카시오페이아'],['cCyg','백조자리']],hide:1},
+{q:'W 모양 카시오페이아는 어느 것?',a:['cCas','카시오페이아'],w:[['cDip','북두칠성'],['cOri','오리온']],hide:1},
+{q:'허리띠 별 세 개, 사냥꾼 오리온은?',a:['cOri','오리온'],w:[['cSco','전갈자리'],['cLeo','사자자리']],hide:1},
+{q:'S자로 꼬부라진 전갈자리는?',a:['cSco','전갈자리'],w:[['cCyg','백조자리'],['cCas','카시오페이아']],hide:1},
+{q:'십자가 모양 백조자리는?',a:['cCyg','백조자리'],w:[['cOri','오리온'],['cDip','북두칠성']],hide:1},
+{q:'북두칠성으로 찾을 수 있는 별은?',a:['polarisI','북극성'],w:[['siriusI','시리우스'],['antaresI','안타레스']]},
+{q:'하늘에 정해진 별자리는 모두 몇 개?',a:['#88개','88개'],w:[['#3개','3개'],['#1000개','1000개']]},
+{q:'전갈을 피해 겨울에만 나오는 별자리는?',a:['cOri','오리온'],w:[['cSco','전갈자리'],['cLeo','사자자리']],hide:1}]}
 };
 
 const $=id=>document.getElementById(id);
@@ -369,10 +483,10 @@ function renderQ(){
   const q=Q[st.qi];if(!st.order)st.order=shuffle([q.a,...q.w]);
   const done=st.picked!==null;
   box.innerHTML=`<div class="qtop"><div><div class="qnum">${st.qi+1}번째 문제 / ${Q.length}</div><h2 class="q">${q.q}</h2></div><button class="say" id="sayQ" aria-label="문제 읽어 주기">${speaker}<span>듣기</span></button></div>
-  <div class="opts">${st.order.map((o,i)=>{let c='';if(done){if(o[0]===q.a[0])c='right';else if(i===st.picked)c='wrong'}return `<button class="opt ${c}" data-i="${i}" ${done?'disabled':''}>${svg(o[0])}<span>${o[1]}</span></button>`}).join('')}</div>
-  <div class="fb">${done?(st.res[st.qi]?`<p class="yes">딩동댕! ${b.prize} 하나 획득!</p>`:`<p class="nope">아쉬워요! 정답은 "${q.a[1]}"이에요.</p>`)+`<button class="next" id="nextQ">${st.qi===Q.length-1?'결과 보기':'다음 문제'}</button>`:`<p>그림을 눌러서 골라 보세요.</p>`}</div>
+  <div class="opts">${st.order.map((o,i)=>{let c='';if(done){if(o[0]===q.a[0])c='right';else if(i===st.picked)c='wrong'}return `<button class="opt ${c}" data-i="${i}" ${done?'disabled':''}>${svg(o[0])}<span>${q.hide&&!done?'':o[1]}</span></button>`}).join('')}</div>
+  <div class="fb">${done?(st.res[st.qi]?`<p class="yes">딩동댕! ${b.prize} 하나 획득!</p>`:`<p class="nope">아쉬워요! 정답은 초록색 "${q.a[1]}"이에요.</p>`)+`<button class="next" id="nextQ">${st.qi===Q.length-1?'결과 보기':'다음 문제'}</button>`:`<p>그림을 눌러서 골라 보세요.</p>`}</div>
   ${starRow()}`;
-  $('sayQ').onclick=()=>say(q.q+' '+st.order.map(o=>o[1]).join(', '));
+  $('sayQ').onclick=()=>say(q.hide?q.q:q.q+' '+st.order.map(o=>o[1]).join(', '));
   box.querySelectorAll('.opt').forEach(x=>x.onclick=()=>pick(+x.dataset.i,x));
   const n=$('nextQ');if(n)n.onclick=()=>{st.qi++;st.picked=null;st.order=null;renderQ();if(st.qi<Q.length)say(Q[st.qi].q)};
 }
